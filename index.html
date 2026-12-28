@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="英语吃鸡" />
+<meta name="apple-mobile-web-app-title" content="全科吃鸡" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23173a6b'/%3E%3Cpath d='M50 12 L62 38 L90 40 L68 58 L76 86 L50 70 L24 86 L32 58 L10 40 L38 38 Z' fill='%23ffc93c'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23173a6b'/%3E%3Cpath d='M50 12 L62 38 L90 40 L68 58 L76 86 L50 70 L24 86 L32 58 L10 40 L38 38 Z' fill='%23ffc93c'/%3E%3C/svg%3E" />
-<title>英语小特种兵 · 吃鸡闯关</title>
+<title>全科小特种兵 · 吃鸡闯关</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
@@ -511,6 +511,60 @@
   .talk-done .td-sub { font-size: 20px; font-weight: 800; color: #5a718c; line-height: 1.65; margin: 8px 0 18px; }
   .fragment-ico { width: 84px; height: 84px; margin: 10px auto; background: linear-gradient(135deg, #ffd94d, #ff9a3c); clip-path: polygon(50% 0, 100% 38%, 78% 100%, 22% 100%, 0 38%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 34px; font-weight: 900; animation: starPop .6s ease both; }
 
+
+  /* ===== v5 三科切换 / 对话辅导 ===== */
+  .subject-switch { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
+  .subj-btn { border-radius:24px; padding:14px 8px; min-height:84px; color:#fff; box-shadow:0 6px 0 rgba(33,48,74,.3); opacity:.62; }
+  .subj-btn .sb-name { display:block; font-size:clamp(26px,4.5vw,36px); font-weight:900; letter-spacing:2px; }
+  .subj-btn .sb-sub { display:block; font-size:16px; font-weight:800; margin-top:2px; }
+  .subj-btn.active { opacity:1; outline:5px solid #fff; transform:scale(1.02); }
+  .subj-btn:active { transform:scale(.97); }
+  .sb-en { background:linear-gradient(135deg,#1c8fe0,#35b6ff); }
+  .sb-math { background:linear-gradient(135deg,#f2761d,#ffb03c); }
+  .sb-zh { background:linear-gradient(135deg,#c2183f,#ff5a7a); }
+  body.subj-math { background:linear-gradient(180deg,#ffb03c 0%,#ffd98a 42%,#fff0c9 76%,#b8e29a 100%); }
+  body.subj-zh { background:linear-gradient(180deg,#ff8fab 0%,#ffc2d1 42%,#ffe8ec 76%,#cdeac0 100%); }
+  .mb-math { background:linear-gradient(135deg,#f2761d,#e6531f); }
+  .mb-math2 { background:linear-gradient(135deg,#8b5cf6,#6d3fd4); }
+  .mb-zh { background:linear-gradient(135deg,#e0336b,#c2183f); }
+  .mb-zh2 { background:linear-gradient(135deg,#19b8a6,#0d9488); }
+  .tutor-box { margin-top:18px; background:linear-gradient(135deg,#eef6ff,#fff7dd); border:4px dashed #7cc4ff; border-radius:24px; padding:16px; }
+  .tutor-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .tutor-head .th-title { font-size:21px; font-weight:900; color:#173a6b; }
+  .btn-dunno { margin-left:auto; background:linear-gradient(180deg,#ff9a3c,#f2761d); color:#fff; font-size:23px; font-weight:900; padding:14px 30px; border-radius:999px; min-height:60px; box-shadow:0 5px 0 #c75a10; }
+  .btn-dunno:active { transform:translateY(3px); box-shadow:0 2px 0 #c75a10; }
+  .btn-dunno:disabled { background:#c9d8e8; box-shadow:none; }
+  .tutor-log { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
+  .tutor-log:empty { margin-top:0; }
+  .explain-box { margin-top:16px; background:#fff8ec; border:4px solid #ffc93c; border-radius:24px; padding:18px; }
+  .explain-box h3 { margin:0 0 10px; font-size:26px; color:#9a6a00; text-align:center; }
+  .explain-step { display:flex; gap:12px; align-items:flex-start; background:#fff; border-radius:18px; padding:13px 16px; margin-bottom:10px; font-size:clamp(19px,3.4vw,23px); font-weight:800; color:#21304a; line-height:1.55; text-align:left; }
+  .explain-step .es-num { flex:none; width:36px; height:36px; border-radius:50%; background:#f2761d; color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:19px; }
+  .explain-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+  .q-prompt { font-size:clamp(26px,5vw,40px); font-weight:900; color:#173a6b; line-height:1.45; word-break:break-word; }
+  .q-prompt .blank { color:#e0338a; border-bottom:5px dashed #e0338a; padding:0 16px; }
+  .q-figure { display:flex; justify-content:center; margin:10px 0; }
+  .q-figure svg { max-width:100%; height:auto; }
+  .passage { background:#fff8ec; border:3px solid #ffe1b8; border-radius:20px; padding:18px 20px; font-size:clamp(20px,3.6vw,25px); font-weight:700; line-height:1.75; color:#21304a; text-align:left; max-width:820px; margin:0 auto 14px; }
+  .passage .p-title { font-weight:900; color:#c2183f; text-align:center; margin-bottom:6px; font-size:clamp(22px,4vw,28px); }
+  .poem-box { background:#fff8ec; border:3px solid #ffe1b8; border-radius:20px; padding:16px; max-width:640px; margin:0 auto; font-size:clamp(23px,4.4vw,32px); font-weight:900; color:#173a6b; line-height:1.8; }
+  .pad-wrap { max-width:460px; margin:0 auto; }
+  .pad-display { min-height:78px; background:#173a6b; color:#ffd94d; border-radius:20px; font-size:44px; font-weight:900; display:flex; align-items:center; justify-content:center; letter-spacing:3px; padding:8px 14px; word-break:break-all; }
+  .pad-display .pad-ph { color:rgba(255,255,255,.55); font-size:22px; letter-spacing:0; }
+  .numpad { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+  .pad-key { background:#f2f8ff; border:4px solid #cfe6ff; border-radius:20px; font-size:36px; font-weight:900; color:#173a6b; min-height:76px; box-shadow:0 5px 0 #cfe6ff; }
+  .pad-key:active { transform:scale(.95); }
+  .pad-key.pad-del { background:#ffe1dc; border-color:#ffb3a6; box-shadow:0 5px 0 #ffb3a6; color:#c23a26; font-size:26px; }
+  .pad-key.pad-ok { background:linear-gradient(180deg,#3ecf6e,#25a34c); border-color:#25a34c; box-shadow:0 5px 0 #1a7a38; color:#fff; font-size:28px; }
+  .book-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .book-tab { border-radius:18px; padding:14px 6px; font-size:22px; font-weight:900; min-height:60px; background:#eef4fb; color:#3c5a7d; box-shadow:0 4px 0 #c3d4e6; }
+  .book-tab.active { background:linear-gradient(180deg,#35b6ff,#1c8fe0); color:#fff; box-shadow:0 4px 0 #1470b3; }
+  .wrong-row { flex-wrap:wrap; } .wrong-row .w-main { flex:1 1 230px; min-width:0; }
+  .wrong-row .w-q { font-size:21px; font-weight:900; color:#173a6b; line-height:1.45; word-break:break-word; }
+  .wrong-row .w-a { font-size:18px; font-weight:700; color:#5a718c; line-height:1.5; }
+  .btn-retry { flex:none; background:linear-gradient(180deg,#3ecf6e,#25a34c); color:#fff; font-size:19px; font-weight:900; padding:12px 20px; border-radius:999px; min-height:54px; box-shadow:0 4px 0 #1a7a38; }
+  @media (max-width:760px){ .book-tab{font-size:18px;padding:12px 4px} .subj-btn{min-height:74px} .btn-dunno{margin-left:0;width:100%} .pad-key{min-height:68px} }
+
   @media (max-width: 760px) {
     .map { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .level-card .monster-box { height: 104px; } .level-card .monster-box svg { height: 104px; }
@@ -537,6 +591,11 @@
 
   <!-- ===== 大厅 / 落点地图 ===== -->
   <section id="screen-map" class="screen active">
+    <div class="subject-switch" id="subject-switch">
+      <button type="button" class="subj-btn sb-en" data-subj="en"><span class="sb-name">英语</span><span class="sb-sub">单词句子 · 情景对话</span></button>
+      <button type="button" class="subj-btn sb-math" data-subj="math"><span class="sb-name">数学</span><span class="sb-sub">数字要塞 · 计算闯关</span></button>
+      <button type="button" class="subj-btn sb-zh" data-subj="zh"><span class="sb-name">语文</span><span class="sb-sub">文字江湖 · 古诗阅读</span></button>
+    </div>
     <div class="hud">
       <div class="hud-soldier" id="hud-soldier"></div>
       <div class="hud-main">
@@ -557,7 +616,7 @@
     <div class="toolbar">
       <button class="tool-btn tb-crate" id="btn-crate" type="button">开补给箱 · 60金币</button>
       <button class="tool-btn tb-armory" id="btn-armory" type="button">装备库</button>
-      <button class="tool-btn tb-book" id="btn-open-book" type="button">错词本</button>
+      <button class="tool-btn tb-book" id="btn-open-book" type="button">错题本</button>
       <button class="tool-btn tb-talk" id="btn-open-sentbook" type="button">错句本</button>
       <button class="tool-btn tb-parent" id="btn-parent" type="button">家长战报</button>
       <button class="tool-btn tb-desktop" id="btn-desktop" type="button">装到桌面</button>
@@ -565,10 +624,10 @@
       <button class="tool-btn tb-toggle" id="btn-vibrate" type="button">震动：开</button>
     </div>
 
-    <h1 class="title">英语小特种兵 · 吃鸡闯关</h1>
-    <p class="subtitle">选落点打怪兽学句子，或者去和 NPC 聊天对话！</p>
+    <h1 class="title" id="lobby-title">英语小特种兵 · 吃鸡闯关</h1>
+    <p class="subtitle" id="lobby-subtitle">选落点打怪兽学句子，或者去和 NPC 聊天对话！</p>
 
-    <div class="mode-row">
+    <div class="mode-row" id="mode-row">
       <button class="mode-btn mb-talk" id="btn-talk" type="button">
         <span class="mb-title">情景对话</span>
         <span class="mb-sub" id="talk-sub">12 个生活场景，和妈妈、朋友、警察叔叔用英语聊天，集情报碎片</span>
@@ -585,7 +644,7 @@
     </div>
 
     <div class="map" id="map"></div>
-    <p class="parent-tip">家长提示：建议每天打 1 关（优先「今日推荐」落点）+ 1 个情景对话，约 12 分钟；听力题和对话请打开平板声音，鼓励孩子点「跟读」开口读出声。本版（v4）按上次战报调优：拼写题明显增多（含听音拼写），单词选择题减少，多听整句；答错的词和句子会记进错词本、错句本反复出现，直到连对 2 次才毕业。王牌之上新增「战神」段位。点「家长战报」可以复制一份学习报告。</p>
+    <p class="parent-tip">家长提示：现在是三科版（v5）——顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
   </section>
 
   <!-- ===== 战斗 ===== -->
@@ -704,11 +763,16 @@
   <section id="screen-book" class="screen">
     <div class="battle-head">
       <button class="btn-back" data-back type="button">← 回大厅</button>
-      <span class="battle-title">错词本</span>
+      <span class="battle-title">错题本</span>
     </div>
     <div class="page-card">
-      <h2>我还要练的词</h2>
-      <div class="page-sub">点一点单词听发音。每个词连对 2 次就会从这里毕业！</div>
+      <h2>我还要练的题</h2>
+      <div class="page-sub">按学科分栏。英语点单词听发音；数学、语文点「重练同类题」马上再打一关同类题。连对 2 次就会从这里毕业！</div>
+      <div class="book-tabs" id="book-tabs">
+        <button type="button" class="book-tab" data-booktab="en">英语错词错句</button>
+        <button type="button" class="book-tab" data-booktab="math">数学错题</button>
+        <button type="button" class="book-tab" data-booktab="zh">语文错题</button>
+      </div>
       <div id="wrong-list"></div>
       <div class="btn-row" id="book-tools" style="margin-top:10px;">
         <button class="btn-clear" id="btn-clear-book" type="button">清空错词本</button>
@@ -868,7 +932,7 @@ var RANKS = [
 /* ============ 存档（兼容 v1，key 不变） ============ */
 var SAVE_KEY = "englishMonsterGameV1";
 function todayStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-function freshDaily() { return { date: todayStr(), games: 0, listen: 0, spell: 0, talk: 0, shadow: 0, rec: 0, claimed: {} }; }
+function freshDaily() { return { date: todayStr(), games: 0, listen: 0, spell: 0, talk: 0, shadow: 0, rec: 0, enGames: 0, mathGames: 0, zhGames: 0, claimed: {} }; }
 var save = {
   coins: 0, stars: {}, wrong: {}, sound: true, vibrate: true,
   wins: 0, totalGames: 0, inventory: ["w0", "h0", "b0"],
@@ -878,6 +942,9 @@ var save = {
   typeStats: { word: { r: 0, t: 0, ms: 0 }, listen: { r: 0, t: 0, ms: 0 }, spell: { r: 0, t: 0, ms: 0 }, sentence: { r: 0, t: 0, ms: 0 }, dialogue: { r: 0, t: 0, ms: 0 } },
   intel: {}, scenariosDone: {}, sentWrong: {}, sentStats: {}, patternStats: {},
   seenPatterns: {}, shadowCount: 0, translateViews: 0, campDone: 0,
+  subject: "en", starsMath: {}, starsZh: {}, mathStats: {}, zhStats: {},
+  mathWrong: {}, zhWrong: {},
+  tutor: { hints: 0, hintEn: 0, hintMath: 0, hintZh: 0, explains: 0, retryR: 0, retryT: 0 },
   daily: freshDaily()
 };
 try {
@@ -902,7 +969,16 @@ if (typeof save.wins !== "number") save.wins = 0;
 if (typeof save.totalGames !== "number") save.totalGames = 0;
 if (save.vibrate === undefined) save.vibrate = true;
 if (!save.daily || save.daily.date !== todayStr()) save.daily = freshDaily();
-["games", "listen", "spell", "talk", "shadow", "rec"].forEach(function (k) { if (typeof save.daily[k] !== "number") save.daily[k] = 0; });
+["games", "listen", "spell", "talk", "shadow", "rec", "enGames", "mathGames", "zhGames"].forEach(function (k) { if (typeof save.daily[k] !== "number") save.daily[k] = 0; });
+/* v5 三科迁移：旧存档原样保留，只补新学科字段 */
+if (["en", "math", "zh"].indexOf(save.subject) < 0) save.subject = "en";
+["starsMath", "starsZh", "mathStats", "zhStats", "mathWrong", "zhWrong"].forEach(function (k) {
+  if (!save[k] || typeof save[k] !== "object") save[k] = {};
+});
+if (!save.tutor || typeof save.tutor !== "object") save.tutor = {};
+["hints", "hintEn", "hintMath", "hintZh", "explains", "retryR", "retryT"].forEach(function (k) {
+  if (typeof save.tutor[k] !== "number") save.tutor[k] = 0;
+});
 if (!save.daily.claimed) save.daily.claimed = {};
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 persist();
@@ -930,12 +1006,17 @@ function buzz(pattern) {
   try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
 }
 function totalStars() { var s = 0; for (var k in save.stars) s += save.stars[k] || 0; return s; }
-function rankPoints() { return totalStars() * 2 + save.wins * 2 + save.totalGames; }
+function subjectStars(subj) {
+  var src = subj === "math" ? save.starsMath : subj === "zh" ? save.starsZh : save.stars;
+  var s = 0; for (var k in src) s += src[k] || 0; return s;
+}
+function allStars() { return subjectStars("en") + subjectStars("math") + subjectStars("zh"); }
+function rankPoints() { return allStars() * 2 + save.wins * 2 + save.totalGames; }
 function warlordGates() {
   var st = save.typeStats.sentence || { r: 0, t: 0 };
   return {
     pts: rankPoints(), ptsNeed: RANKS[6].need,
-    stars: totalStars(), starsNeed: 17,
+    stars: Math.max(totalStars(), allStars()), starsNeed: 17,
     scenes: Object.keys(save.scenariosDone).length, scenesNeed: 8,
     sentT: st.t, sentRate: st.t > 0 ? st.r / st.t : 0, sentRateNeed: 0.7, sentTNeed: 10
   };
@@ -1006,6 +1087,31 @@ function speakAlt(text) {
   if (!save.sound) return;
   if (enVoice) speakByAudio(text);
   else if (!speakBySynth(text)) speakByAudio(text);
+}
+var zhVoice = null;
+function findZhVoice() {
+  try {
+    var vs = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < vs.length; i++) if (/^zh/i.test(vs[i].lang)) { zhVoice = vs[i]; return; }
+  } catch (e) {}
+}
+if ("speechSynthesis" in window) {
+  findZhVoice();
+  try {
+    var prevVC = window.speechSynthesis.onvoiceschanged;
+    window.speechSynthesis.onvoiceschanged = function () { findVoice(); findZhVoice(); if (prevVC) prevVC(); };
+  } catch (e) {}
+}
+function speakChinese(text) {
+  if (!save.sound) return;
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN"; u.rate = 0.82;
+    if (zhVoice) u.voice = zhVoice;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
 }
 
 /* ============ 音效（WebAudio 合成） ============ */
@@ -1157,7 +1263,10 @@ var TASKS = [
   { id: "listen", name: "听力题答对 3 题（含听整句）", goal: 3, reward: 20, get: function () { return save.daily.listen; } },
   { id: "spell", name: "拼写题答对 4 题", goal: 4, reward: 25, get: function () { return save.daily.spell; } },
   { id: "talk", name: "完成 1 个情景对话或自由对话", goal: 1, reward: 30, get: function () { return save.daily.talk; } },
-  { id: "shadow", name: "跟读开口读 5 句", goal: 5, reward: 30, get: function () { return save.daily.shadow; } }
+  { id: "shadow", name: "跟读开口读 5 句", goal: 5, reward: 30, get: function () { return save.daily.shadow; } },
+  { id: "en1", name: "英语打完 1 关", goal: 1, reward: 20, get: function () { return save.daily.enGames; } },
+  { id: "math1", name: "数学打完 1 关（数字要塞）", goal: 1, reward: 25, get: function () { return save.daily.mathGames; } },
+  { id: "zh1", name: "语文打完 1 关（文字江湖）", goal: 1, reward: 25, get: function () { return save.daily.zhGames; } }
 ];
 function renderTasks() {
   if (save.daily.date !== todayStr()) { save.daily = freshDaily(); persist(); }
@@ -1194,7 +1303,61 @@ function recommendedUnit() {
   });
   return best;
 }
+var SUBJECT_META = {
+  en: { name: "英语", title: "英语小特种兵 · 吃鸡闯关", sub: "选落点打怪兽学句子，或者去和 NPC 聊天对话！", place: "落点" },
+  math: { name: "数学", title: "数学小特种兵 · 数字要塞", sub: "选要塞打数字怪兽，算对就能开火！不会就点「我不会」，队友小杰给你提示。", place: "要塞" },
+  zh: { name: "语文", title: "语文小特种兵 · 文字江湖", sub: "选关卡打文字怪兽，背古诗、读短文！不会就点「我不会」，队友小杰给你提示。", place: "关卡" }
+};
+function subjectUnits(subj) { return subj === "math" ? MATH_UNITS : subj === "zh" ? ZH_UNITS : UNITS; }
+function subjectStatsMap(subj) { return subj === "math" ? save.mathStats : subj === "zh" ? save.zhStats : save.unitStats; }
+function recUnitFor(subj) {
+  if (subj === "en") return recommendedUnit();
+  var units = subjectUnits(subj), stats = subjectStatsMap(subj), best = 0, bestT = null;
+  units.forEach(function (u, i) {
+    var t = stats[i] ? stats[i].t : 0;
+    if (bestT === null || t < bestT) { bestT = t; best = i; }
+  });
+  return best;
+}
+function renderModeRow() {
+  var subj = save.subject, row = $("mode-row");
+  if (subj === "en") {
+    var intelN = intelCount(), sceneN = Object.keys(save.scenariosDone).length;
+    row.innerHTML =
+      '<button class="mode-btn mb-talk" id="btn-talk" type="button"><span class="mb-title">情景对话</span>'
+      + '<span class="mb-sub">12 个生活场景，和妈妈、朋友、警察叔叔用英语聊天 · 已完成 ' + sceneN + ' 个 · 情报碎片 ' + intelN + '/12</span></button>'
+      + '<button class="mode-btn mb-camp" id="btn-camp" type="button"><span class="mb-title">自由对话训练营</span>'
+      + '<span class="mb-sub">NPC 随机提问，你自己拼句子回答，连聊 5 轮得奖励</span></button>';
+    $("btn-talk").addEventListener("click", function () { sfxClick(); renderTalkList(); showScreen("screen-talk"); });
+    $("btn-camp").addEventListener("click", function () { sfxClick(); showScreen("screen-camp"); startCamp(); });
+  } else if (subj === "math") {
+    row.innerHTML =
+      '<button class="mode-btn mb-math" id="btn-math-word" type="button"><span class="mb-title">应用题对话特训</span>'
+      + '<span class="mb-sub">队友小杰一步步陪你读题：已知什么 → 用什么方法 → 列式计算</span></button>'
+      + '<button class="mode-btn mb-math2" id="btn-math-speed" type="button"><span class="mb-title">速算挑战</span>'
+      + '<span class="mb-sub">乘除法速算大混合，连对有 combo 加成，数字键盘答题</span></button>';
+    $("btn-math-word").addEventListener("click", function () { sfxClick(); dropSpecial("math", "word"); });
+    $("btn-math-speed").addEventListener("click", function () { sfxClick(); dropSpecial("math", "speed"); });
+  } else {
+    row.innerHTML =
+      '<button class="mode-btn mb-zh" id="btn-zh-poem" type="button"><span class="mb-title">古诗朗读会</span>'
+      + '<span class="mb-sub">暮江吟、题西林壁、雪梅、出塞、凉州词、夏日绝句，听朗读背古诗</span></button>'
+      + '<button class="mode-btn mb-zh2" id="btn-zh-read" type="button"><span class="mb-title">阅读对话</span>'
+      + '<span class="mb-sub">读短文，队友小杰一问一答陪你理解文章</span></button>';
+    $("btn-zh-poem").addEventListener("click", function () { sfxClick(); dropTo(2); });
+    $("btn-zh-read").addEventListener("click", function () { sfxClick(); dropTo(4); });
+  }
+}
 function renderMap() {
+  var subj = save.subject, meta = SUBJECT_META[subj];
+  document.body.className = subj === "en" ? "" : "subj-" + subj;
+  
+document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-subj") === subj);
+  });
+  $("lobby-title").textContent = meta.title;
+  $("lobby-subtitle").textContent = meta.sub;
+  $("btn-open-sentbook").style.display = subj === "en" ? "" : "none";
   var r = currentRank();
   $("hud-soldier").innerHTML = soldierSVG();
   var badge = $("rank-badge");
@@ -1214,30 +1377,31 @@ function renderMap() {
   } else if (r.next) {
     var span = r.next.need - r.rank.need, got = r.pts - r.rank.need;
     $("rank-progress-fill").style.width = Math.max(4, Math.round(got / span * 100)) + "%";
-    $("rank-next").textContent = "再得 " + (r.next.need - r.pts) + " 分升到「" + r.next.name + "」（星星、胜场、打关都能得分）";
+    $("rank-next").textContent = "再得 " + (r.next.need - r.pts) + " 分升到「" + r.next.name + "」（三科星星、胜场、打关都能得分）";
   } else {
     $("rank-progress-fill").style.width = "100%";
     $("rank-next").textContent = "已经是最高段位啦，战神特种兵！";
   }
   $("total-coins").textContent = save.coins;
-  $("total-stars").textContent = totalStars() + " / 18";
+  $("total-stars").textContent = meta.name + "星 " + subjectStars(subj) + " / 18";
   $("pill-cards").textContent = "提示卡 " + save.hintCards + " · 免错卡 " + save.shieldCards;
-  var intelN = intelCount(), sceneN = Object.keys(save.scenariosDone).length;
-  $("talk-sub").textContent = "12 个生活场景，和妈妈、朋友、警察叔叔用英语聊天 · 已完成 " + sceneN + " 个 · 情报碎片 " + intelN + "/12";
   $("btn-sound").textContent = save.sound ? "声音：开" : "声音：关";
   $("btn-vibrate").textContent = save.vibrate ? "震动：开" : "震动：关";
+  renderModeRow();
   renderTasks();
-  var recUnit = recommendedUnit();
-  $("map").innerHTML = UNITS.map(function (u, i) {
+  var units = subjectUnits(subj);
+  var recUnit = recUnitFor(subj);
+  var starsSrc = subj === "math" ? save.starsMath : subj === "zh" ? save.starsZh : save.stars;
+  $("map").innerHTML = units.map(function (u, i) {
     var isRec = i === recUnit;
     return '<button type="button" class="level-card' + (isRec ? " rec" : "") + '" data-unit="' + i + '">'
       + (isRec ? '<span class="rec-tag">今日推荐 · 打完领金币</span>' : "")
       + '<span class="pin" style="background:' + u.tag + '"></span>'
-      + '<span class="lv-tag" style="background:' + u.tag + '">落点 ' + (i + 1) + ' · ' + u.monster + '</span>'
+      + '<span class="lv-tag" style="background:' + u.tag + '">' + meta.place + ' ' + (i + 1) + ' · ' + u.monster + '</span>'
       + '<div class="monster-box">' + monsterSVG(u) + '</div>'
       + '<div class="unit-en">' + u.en + '</div>'
       + '<div class="unit-zh">' + u.zh + '</div>'
-      + '<div class="stars">' + starsHTML(save.stars[i] || 0) + '</div>'
+      + '<div class="stars">' + starsHTML(starsSrc[i] || 0) + '</div>'
       + '<div class="drop-hint">点这里跳伞出发</div>'
       + '</button>';
   }).join("");
@@ -1248,18 +1412,29 @@ function renderMap() {
     });
   });
 }
-function dropTo(unitIdx) {
-  var u = UNITS[unitIdx];
+function parachuteTo(text, done) {
   $("para-soldier").innerHTML = soldierSVG();
-  $("para-text").textContent = "跳伞去落点 " + (unitIdx + 1) + "：" + u.zh + "！";
+  $("para-text").textContent = text;
   var mask = $("parachute-mask");
   mask.classList.remove("show"); void mask.offsetWidth; mask.classList.add("show");
   sfxWind(); buzz([30, 60, 30]);
   setTimeout(function () {
     mask.classList.remove("show");
     buzz(70);
-    startBattle(unitIdx);
+    done();
   }, 1950);
+}
+function dropTo(unitIdx) {
+  var subj = save.subject, u = subjectUnits(subj)[unitIdx], meta = SUBJECT_META[subj];
+  parachuteTo("跳伞去" + meta.place + " " + (unitIdx + 1) + "：" + u.zh + "！", function () {
+    if (subj === "en") startBattle(unitIdx);
+    else startSubjectBattle(subj, unitIdx);
+  });
+}
+function dropSpecial(subj, mode) {
+  parachuteTo(mode === "word" ? "跳伞去应用题特训营！" : "跳伞去速算挑战场！", function () {
+    startSubjectBattle(subj, mode === "word" ? 2 : 4, mode);
+  });
 }
 
 /* ============ 自适应：题型配比 / 错词复现 ============ */
@@ -1439,7 +1614,7 @@ function startBattle(unitIdx) {
     }
   });
   B = {
-    unitIdx: unitIdx, queue: queue, idx: 0,
+    subject: "en", unitObj: u, unitIdx: unitIdx, queue: queue, idx: 0,
     kidHP: 100, monHP: 100, streak: 0, wrongStreak: 0,
     coinsGain: 0, firstTotal: 0, firstCorrect: 0, kills: 0, crits: 0,
     results: [], requeued: {}, locked: false, finished: false, aiming: false,
@@ -1489,7 +1664,8 @@ function hideCombo() { $("combo-tag").classList.remove("show"); }
 
 /* ===== 毒圈 ===== */
 function zoneDuration(q) {
-  var base = q.type === "spell" ? 52 : (q.type === "sentence" || q.type === "dialogue") ? 52 : (q.type === "listen" ? 38 : 32);
+  var base = q.subject ? (q.input === "steps" ? 90 : q.input === "pad" ? 62 : 46)
+    : q.type === "spell" ? 52 : (q.type === "sentence" || q.type === "dialogue") ? 52 : (q.type === "listen" ? 38 : 32);
   /* 毒圈随段位加速（v4）：王牌 0.75 倍时间，战神 0.65 倍 */
   var rankMult = [1, 0.97, 0.94, 0.9, 0.85, 0.75, 0.65][currentRank().idx] || 1;
   base *= rankMult;
@@ -1641,7 +1817,7 @@ function qHead(q, label) {
   var boss = isBossQ();
   return '<div class="q-head"><span class="q-type' + (boss ? " boss" : "") + '">'
     + (boss ? "决赛圈 BOSS · " : "") + label + (q.review ? " · 跨单元复习" : "") + '</span>'
-    + (save.hintCards > 0 ? '<button type="button" class="btn-usecard" id="btn-usecard">用提示卡（剩 ' + save.hintCards + '）</button>' : "")
+    + (!q.subject && save.hintCards > 0 ? '<button type="button" class="btn-usecard" id="btn-usecard">用提示卡（剩 ' + save.hintCards + '）</button>' : "")
     + '</div>';
 }
 function bindHintCard(q) {
@@ -1658,6 +1834,7 @@ function bindHintCard(q) {
   });
 }
 function autoHint(q) {
+  if (q.subject) return;
   if (B.wrongStreak >= 2) {
     var ht = $("hint-text");
     if (ht) ht.textContent = hintFor(q);
@@ -1665,7 +1842,9 @@ function autoHint(q) {
 }
 
 function renderQuestion() {
-  B.locked = false; B.aiming = false;
+  B.locked = false; B.aiming = false; B.hintLevel = 0;
+  var desc = B.queue[B.idx];
+  if (desc && desc.gen) B.queue[B.idx] = materialize(desc);
   $("aim-layer").classList.remove("show");
   $("fire-bar").classList.remove("show");
   renderDots();
@@ -1676,13 +1855,15 @@ function renderQuestion() {
     B.monHP = Math.max(B.monHP, 38);
     updateHP();
     $("fighter-mon").classList.add("boss");
-    $("monster-name").textContent = "决赛圈 BOSS · " + UNITS[B.unitIdx].monster;
+    $("monster-name").textContent = "决赛圈 BOSS · " + B.unitObj.monster;
     toast("决赛圈到了！BOSS 怪兽血更厚<br>答对最后一题，瞄准弱点一击吃鸡！"
       + (intelCount() >= 6 ? "<br>情报碎片加成：暴击范围变大！" : ""), 2800);
     sfxLevelUp(); buzz([60, 50, 60, 50, 120]);
   }
   B.qStart = Date.now();
-  if (q.type === "word") {
+  if (q.subject) {
+    renderSubjectQ(q);
+  } else if (q.type === "word") {
     if (q.sub === "a") {
       quiz.innerHTML = qHead(q, "单词题")
         + '<div class="q-main"><div class="q-word">' + esc(q.en) + '</div>'
@@ -1730,6 +1911,7 @@ function renderQuestion() {
   }
   bindHintCard(q);
   autoHint(q);
+  attachTutor(q);
   startZone(q);
 }
 
@@ -2023,6 +2205,8 @@ function screenShake() {
 /* ===== 学习记录 ===== */
 function recordAnswer(q, correct) {
   var ms = Math.max(0, Date.now() - B.qStart);
+  if (q.isVariant) { save.tutor.retryT++; if (correct) save.tutor.retryR++; }
+  if (q.subject) { recordSubjectAnswer(q, correct); persist(); return; }
   var ts = save.typeStats[q.type];
   ts.t++; ts.ms += ms; if (correct) ts.r++;
   var ui = (q.type === "sentence" || q.type === "dialogue")
@@ -2068,7 +2252,9 @@ function onCorrect(q) {
   /* 金币产出下调约三成（v4 防通胀）；拼写答对额外加成，鼓励攻坚 */
   var gain = 7 + (B.streak >= 3 ? 4 : 0)
     + ((q.type === "sentence" || q.type === "dialogue") ? 4 : 0)
-    + (q.type === "spell" ? 4 : 0);
+    + (q.type === "spell" ? 4 : 0)
+    + (q.subject ? (q.diff || 1) * 2 : 0);
+  if (B.hintLevel) gain = Math.max(3, gain - B.hintLevel * 2); /* 用提示少得金币，不扣血 */
   B.coinsGain += gain;
   renderDots(); showCombo();
   if (B.streak === 3) setTimeout(function () { toast("难度升级：决赛圈模式！<br>毒圈更快，选项更像，拼写不送首字母", 2500); }, 500);
@@ -2076,9 +2262,13 @@ function onCorrect(q) {
   if (fb) {
     fb.className = "feedback good";
     fb.innerHTML = PRAISE[Math.floor(Math.random() * PRAISE.length)]
-      + ' <span class="ans-en">' + esc(q.en) + '</span> = ' + esc(q.zh);
+      + (q.subject
+        ? ' 答案：<span class="ans-en">' + esc(q.answerText || q.answer) + '</span>'
+          + (B.hintLevel ? '（用了提示，金币少一点，没关系！）' : '')
+        : ' <span class="ans-en">' + esc(q.en) + '</span> = ' + esc(q.zh));
   }
-  speak(q.en);
+  if (!q.subject) speak(q.en);
+  else if (q.speakText) speakChinese(q.speakText);
   enterAim(q, gain);
 }
 function enterAim(q, gain) {
@@ -2131,7 +2321,8 @@ $("btn-fire").addEventListener("click", function () {
     hitReact($("mon-art"));
     var dmg = 9 + Math.min(B.streak, 5) + (crit ? 10 : 0)
       + ((q.type === "sentence" || q.type === "dialogue") ? 7 : 0)
-      + (q.type === "spell" ? 5 : 0);
+      + (q.type === "spell" ? 5 : 0)
+      + (q.subject ? (q.diff || 1) * 3 : 0);
     if (boss) dmg = Math.max(dmg, B.monHP);
     else dmg = Math.min(dmg, Math.max(0, B.monHP - 8));
     if (crit) { B.crits++; sfxCrit(); } else sfxHit();
@@ -2170,16 +2361,10 @@ function onWrong(q) {
   if (!q.retry) B.firstTotal++;
   B.streak = 0; B.wrongStreak++;
   hideCombo();
-  if (!q.retry && !B.requeued[q.en]) {
-    B.requeued[q.en] = true;
-    if (q.type === "sentence" || q.type === "dialogue") {
-      var retryQ = Object.assign({}, q, { retry: true });
-      if (retryQ.type === "sentence") retryQ.sub = "fill";
-      if (retryQ.type === "dialogue") retryQ.sub = "choose";
-      B.queue.push(retryQ);
-    } else {
-      B.queue.push({ en: q.en, zh: q.zh, type: "word", retry: true, sub: "a" });
-    }
+  /* v5：答错先讲解，再立刻来一道同类变式题（插到下一题），答对才过 */
+  var variant = makeVariant(q);
+  if (variant) {
+    B.queue.splice(B.idx + 1, 0, variant);
     B.bossAnnounced = false;
   }
   renderDots(); updateCardsLine();
@@ -2187,10 +2372,9 @@ function onWrong(q) {
   var fb = $("feedback");
   if (fb) {
     fb.className = "feedback bad";
-    fb.innerHTML = '怪兽反击啦！正确答案：<span class="ans-en">' + esc(q.en) + '</span> = ' + esc(q.zh)
-      + '<br>记住它，等会儿还会再考你一次';
+    fb.innerHTML = '怪兽反击啦！别急，队友小杰来给你讲一讲 👇';
   }
-  speak(q.en);
+  if (!q.subject) speak(q.en);
   sfxWrong(); buzz([70, 50, 70]);
   var shielded = save.shieldCards > 0;
   if (shielded) {
@@ -2206,14 +2390,17 @@ function onWrong(q) {
   var myB = B;
   setTimeout(function () {
     if (B !== myB || B.finished) return;
-    if (B.kidHP <= 0) { revive(); setTimeout(nextQuestion, 1400); return; }
-    if (!B.airdropUsed && (B.kidHP <= 68 || B.wrongStreak >= 1)) {
-      B.airdropUsed = true;
-      showAirdrop();
-      return;
-    }
-    nextQuestion();
-  }, 2500);
+    if (B.kidHP <= 0) revive();
+    showExplanation(q, function () {
+      if (B !== myB || B.finished) return;
+      if (!B.airdropUsed && (B.kidHP <= 68 || B.wrongStreak >= 1)) {
+        B.airdropUsed = true;
+        showAirdrop();
+        return;
+      }
+      nextQuestion();
+    });
+  }, 1600);
 }
 function showAirdrop() {
   $("airdrop-mask").classList.add("show");
@@ -2244,21 +2431,25 @@ function finishBattle(killed) {
   stopZone();
   var acc = B.firstTotal > 0 ? B.firstCorrect / B.firstTotal : 1;
   var stars = acc >= 1 ? 3 : (acc >= 0.8 ? 2 : 1);
-  var prev = save.stars[B.unitIdx] || 0;
-  if (stars > prev) save.stars[B.unitIdx] = stars;
+  var starsSrc = B.subject === "math" ? save.starsMath : B.subject === "zh" ? save.starsZh : save.stars;
+  var prev = starsSrc[B.unitIdx] || 0;
+  if (stars > prev) starsSrc[B.unitIdx] = stars;
   var intelBonus = (killed && intelCount() >= 12) ? 20 : 0;
   B.coinsGain += intelBonus;
   save.coins += B.coinsGain;
   save.totalGames++;
   if (killed) save.wins++;
   save.daily.games++;
-  var recDone = B.unitIdx === B.recUnit && save.daily.rec < 1;
+  if (B.subject === "math") save.daily.mathGames++;
+  else if (B.subject === "zh") save.daily.zhGames++;
+  else save.daily.enGames++;
+  var recDone = B.subject === "en" && B.unitIdx === B.recUnit && save.daily.rec < 1;
   if (recDone) save.daily.rec = 1;
   persist();
-  var u = UNITS[B.unitIdx];
+  var u = B.unitObj;
   var place = killed ? 1 : (acc >= 0.8 ? 2 : (acc >= 0.6 ? 3 : 5));
   $("chicken-title").textContent = killed ? "大吉大利，今晚吃鸡！" : (place <= 3 ? "差一点吃鸡，继续冲！" : "虽败犹荣，再来一局！");
-  $("chicken-sub").textContent = "落点 " + (B.unitIdx + 1) + " · " + u.zh + (killed ? " · " + u.monster + "被打败啦" : " · " + u.monster + "逃跑啦");
+  $("chicken-sub").textContent = SUBJECT_META[B.subject].name + SUBJECT_META[B.subject].place + " " + (B.unitIdx + 1) + " · " + u.zh + (killed ? " · " + u.monster + "被打败啦" : " · " + u.monster + "逃跑啦");
   $("result-rank").innerHTML = "<small>名次</small> #" + place;
   $("mvp-wrap").innerHTML = (killed || acc >= 0.8) ? '<span class="mvp-tag">MVP</span>' : "";
   $("result-monster").innerHTML = monsterSVG(u);
@@ -2280,14 +2471,14 @@ function finishBattle(killed) {
     + '<div class="result-cell"><b>' + B.crits + '</b><span>暴击次数</span></div>'
     + '<div class="result-cell"><b>' + currentRank().rank.name + '</b><span>当前段位</span></div>'
     + '<div class="result-cell"><b>' + save.wins + '</b><span>累计吃鸡</span></div>';
-  var note = stars === 3 ? "全对通关！你是英语小特种兵王！"
-    : stars === 2 ? "很棒！差一点就全对啦，错词已经记进错词本。"
-    : "过关啦！错词会在后面的关卡里再出现，打败它们就能毕业。";
+  var note = stars === 3 ? "全对通关！你是" + SUBJECT_META[B.subject].name + "小特种兵王！"
+    : stars === 2 ? "很棒！差一点就全对啦，错题已经记进错题本。"
+    : "过关啦！错题会在后面的关卡里再出现，打败它们就能毕业。";
   if (intelBonus) note += "<br>情报碎片集齐加成：决赛圈额外 +" + intelBonus + " 金币！";
   if (recDone) note += "<br>今日推荐落点打完啦！回大厅在今日任务里领额外金币。";
   if (currentRank().idx > B.rankBefore) note += "<br>段位晋升到「" + currentRank().rank.name + "」啦！";
   $("result-note").innerHTML = note;
-  $("btn-result-next").textContent = B.unitIdx >= UNITS.length - 1 ? "再打落点 1 →" : "下一关 →";
+  $("btn-result-next").textContent = B.unitIdx >= 5 ? "再打" + SUBJECT_META[B.subject].place + " 1 →" : "下一关 →";
   sfxWin(); buzz([60, 60, 60, 60, 160]);
   showScreen("screen-result");
 }
@@ -3234,7 +3425,7 @@ function goLobby() {
   $("airdrop-mask").classList.remove("show");
   renderMap(); showScreen("screen-map");
 }
-$("btn-open-book").addEventListener("click", function () { sfxClick(); renderBook(); showScreen("screen-book"); });
+$("btn-open-book").addEventListener("click", function () { sfxClick(); renderWrongBook(save.subject); showScreen("screen-book"); });
 $("btn-open-sentbook").addEventListener("click", function () { sfxClick(); renderSentBook(); showScreen("screen-sentbook"); });
 $("btn-talk").addEventListener("click", function () { sfxClick(); renderTalkList(); showScreen("screen-talk"); });
 $("btn-camp").addEventListener("click", function () { sfxClick(); showScreen("screen-camp"); startCamp(); });
@@ -3249,7 +3440,8 @@ document.querySelectorAll("[data-back]").forEach(function (b) {
 });
 $("btn-result-next").addEventListener("click", function () {
   sfxClick();
-  dropTo((B.unitIdx + 1) % UNITS.length);
+  save.subject = B.subject; persist();
+  dropTo((B.unitIdx + 1) % 6);
 });
 $("btn-sound").addEventListener("click", function () {
   save.sound = !save.sound; persist();
@@ -3280,6 +3472,1420 @@ $("btn-download").addEventListener("click", function () {
   }
 });
 
+/* ============================================================
+   v5 三科：数学（数字要塞）+ 语文（文字江湖）+ 对话式辅导
+   人教版四年级上册核心知识点；题目模板随机生成，答案程序可算
+   ============================================================ */
+var MATH_UNITS = [
+  { en: "大数的认识", zh: "读写大数 · 比较大小 · 四舍五入", monster: "大数怪兽", color: "#f2761d", dark: "#c75a10", eyes: 2, horns: 2, tag: "#f2761d" },
+  { en: "公顷和平方千米 · 角的度量", zh: "面积单位换算 · 认识角", monster: "量角怪兽", color: "#e8a90c", dark: "#c47f00", eyes: 1, horns: 1, tag: "#e8a90c" },
+  { en: "三位数乘两位数", zh: "口算估算 · 竖式计算", monster: "乘法怪兽", color: "#e6531f", dark: "#b33c10", eyes: 3, horns: 2, tag: "#e6531f" },
+  { en: "平行四边形和梯形", zh: "认识图形 · 平行与垂直", monster: "图形怪兽", color: "#8b5cf6", dark: "#6d3fd4", eyes: 2, horns: 0, tag: "#8b5cf6" },
+  { en: "除数是两位数的除法", zh: "试商 · 竖式 · 验算", monster: "除法怪兽", color: "#0ea5e9", dark: "#0284c7", eyes: 2, horns: 2, tag: "#0ea5e9" },
+  { en: "条形统计图 · 数学广角", zh: "读统计图 · 优化问题", monster: "统计怪兽", color: "#22b573", dark: "#15955c", eyes: 1, horns: 2, tag: "#22b573" }
+];
+var ZH_UNITS = [
+  { en: "生字词大闯关", zh: "读音 · 组词 · 形近字", monster: "生字怪兽", color: "#e0336b", dark: "#b81f52", eyes: 2, horns: 1, tag: "#e0336b" },
+  { en: "词语成语营", zh: "成语填空 · 近反义词", monster: "成语怪兽", color: "#ef5da8", dark: "#d13d8a", eyes: 1, horns: 2, tag: "#ef5da8" },
+  { en: "古诗朗读会", zh: "六首古诗 · 诗意作者", monster: "古诗怪兽", color: "#8b5cf6", dark: "#6d3fd4", eyes: 2, horns: 2, tag: "#8b5cf6" },
+  { en: "句子加工厂", zh: "扩句缩句 · 病句标点", monster: "句子怪兽", color: "#f59e0b", dark: "#d97f06", eyes: 3, horns: 0, tag: "#f59e0b" },
+  { en: "阅读理解站", zh: "读短文 · 回答问题", monster: "阅读怪兽", color: "#19b8a6", dark: "#0d9488", eyes: 2, horns: 0, tag: "#19b8a6" },
+  { en: "口语交际与习作", zh: "得体说话 · 好词好句", monster: "口才怪兽", color: "#35b6ff", dark: "#1c8fe0", eyes: 1, horns: 1, tag: "#35b6ff" }
+];
+
+/* ---------- 通用小工具 ---------- */
+function ri(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function rpick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function curDiff() {
+  if (!B) return 1;
+  if (B.wrongStreak >= 2) return 1;
+  if (B.streak >= 5) return 3;
+  if (B.streak >= 3) return 2;
+  return 1;
+}
+function numOpts(ans, spread) {
+  var set = {}, out = [ans]; set[ans] = 1;
+  var tries = 0;
+  while (out.length < 4 && tries < 60) {
+    tries++;
+    var d = rpick([-2, -1, 1, 2, 10, -10, 100, -100]) * (spread || 1);
+    var v = ans + d;
+    if (v > 0 && !set[v]) { set[v] = 1; out.push(v); }
+  }
+  while (out.length < 4) { var w = ans + out.length * 3 + 1; if (!set[w]) { set[w] = 1; out.push(w); } }
+  return shuffle(out.map(String));
+}
+function strOpts(ans, wrongs) {
+  var out = [ans];
+  shuffle(wrongs).forEach(function (w) { if (out.length < 4 && out.indexOf(w) < 0) out.push(w); });
+  return shuffle(out);
+}
+/* 大数读法（万级、亿级） */
+function readSection(n) {
+  var d = "零一二三四五六七八九", u = ["", "十", "百", "千"], s = "", started = false, zero = false;
+  for (var i = 3; i >= 0; i--) {
+    var digit = Math.floor(n / Math.pow(10, i)) % 10;
+    if (digit === 0) { if (started) zero = true; }
+    else {
+      if (zero) { s += "零"; zero = false; }
+      if (!(i === 1 && digit === 1 && !started)) s += d[digit];
+      s += u[i]; started = true;
+    }
+  }
+  return s;
+}
+function readBig(n) {
+  if (n === 0) return "零";
+  var yi = Math.floor(n / 100000000), wan = Math.floor(n / 10000) % 10000, ge = n % 10000, s = "";
+  if (yi) s += readSection(yi) + "亿";
+  if (wan) { if (yi && wan < 1000) s += "零"; s += readSection(wan) + "万"; }
+  if (ge) { if ((yi || wan) && ge < 1000) s += "零"; s += readSection(ge); }
+  return s;
+}
+
+/* ---------- 数学题生成器 ---------- */
+function mq(unit, kind, diff, o) {
+  o.subject = "math"; o.unit = unit; o.kind = kind; o.diff = diff; o.type = "math";
+  o.label = o.label || "数学题";
+  if (!o.answerText) o.answerText = String(o.answer);
+  return o;
+}
+function genMath(unit, kind, diff) {
+  var a, b, c, ans, n;
+  /* ===== 单元1 大数的认识 ===== */
+  if (unit === 0) {
+    if (kind === "read") {
+      n = diff >= 2 ? ri(10000000, 999999999) : ri(10000, 9999999);
+      if (Math.random() < 0.4) n = Math.floor(n / 1000) * 1000 + ri(0, 9) * 100;
+      var right = readBig(n);
+      var wrongs = [readBig(n + 10000), readBig(Math.max(10000, n - 100000)), readBig(n + ri(1, 9) * 1000)];
+      return mq(unit, kind, diff, { label: "读大数", prompt: "这个数读作什么？<br><b>" + fmtNum(n) + "</b>",
+        answer: right, options: strOpts(right, wrongs),
+        hints: ["先分级：从右往左，每四位一级（个级、万级、亿级）。",
+          "这个数分成：" + fmtNum(n) + "，先读最高一级，再一级一级往下读。",
+          "最高一级读「" + right.slice(0, 4) + "…」，每级末尾的 0 不读，中间的 0 只读一个。"],
+        explain: ["读数先分级：从右往左四位一级。", fmtNum(n) + " 一级一级读下来就是「" + right + "」。",
+          "记住：每级末尾的 0 不读，其他数位有一个 0 或连续几个 0，都只读一个零。"] });
+    }
+    if (kind === "write") {
+      var wan = ri(12, diff >= 2 ? 9876 : 987), ge = ri(0, 9999);
+      n = wan * 10000 + ge;
+      return mq(unit, kind, diff, { label: "写大数", input: "pad",
+        prompt: "把这个数写出来（用数字键盘）：<br><b>" + readBig(n) + "</b>",
+        answer: String(n), answerText: fmtNum(n),
+        hints: ["先找「万」字：万级是 " + wan + "，个级是 " + ge + "。",
+          "写数时哪一位上一个单位也没有，就在那一位写 0 占位。",
+          "万级写 " + wan + "，后面个级要写满四位，不够的位用 0 补。"],
+        explain: ["写数先分级：万级 " + wan + "，个级 " + ge + "。",
+          "个级要写满四位：" + ("0000" + ge).slice(-4) + "。", "合起来就是 " + fmtNum(n) + "。"] });
+    }
+    if (kind === "compare") {
+      a = ri(100000, 9999999); b = a + rpick([-1, 1]) * ri(1, 90000);
+      if (b <= 0) b = a + 1000;
+      ans = a > b ? ">" : "<";
+      return mq(unit, kind, diff, { label: "比较大小",
+        prompt: "在○里填上合适的符号：<br><b>" + fmtNum(a) + " ○ " + fmtNum(b) + "</b>",
+        answer: ans, options: shuffle([">", "<", "="]),
+        hints: ["先数位数：位数多的数大。",
+          "位数一样时，从最高位一位一位往下比。",
+          "两个数最高位比一比，大的那个数就大。"],
+        explain: ["比较大小先看位数，再从最高位比起。",
+          fmtNum(a) + " 和 " + fmtNum(b) + "，所以 " + fmtNum(a) + " " + ans + " " + fmtNum(b) + "。"] });
+    }
+    if (kind === "round") {
+      var toYi = diff >= 3 && Math.random() < 0.5;
+      n = toYi ? ri(110000000, 989999999) : ri(11000, 9899999);
+      var base = toYi ? 100000000 : 10000;
+      var r = Math.round(n / base);
+      ans = r + (toYi ? "亿" : "万");
+      return mq(unit, kind, diff, { label: "四舍五入",
+        prompt: fmtNum(n) + " 省略" + (toYi ? "亿" : "万") + "位后面的尾数，约是几" + (toYi ? "亿" : "万") + "？",
+        answer: ans, options: strOpts(ans, [(r - 1) + (toYi ? "亿" : "万"), (r + 1) + (toYi ? "亿" : "万"), (r + 10) + (toYi ? "亿" : "万")]),
+        hints: ["用四舍五入法：看省略部分最高位上的数。",
+          "看" + (toYi ? "千万" : "千") + "位：小于 5 舍去，大于或等于 5 向前一位进 1。",
+          "这个数的" + (toYi ? "千万" : "千") + "位是 " + (Math.floor(n / (base / 10)) % 10) + "，想想该舍还是该入。"],
+        explain: ["省略" + (toYi ? "亿" : "万") + "位后面的尾数，要看" + (toYi ? "千万" : "千") + "位。",
+          "千位（或千万位）是 " + (Math.floor(n / (base / 10)) % 10) + "，" + ((Math.floor(n / (base / 10)) % 10) >= 5 ? "满 5 向前一位进 1" : "不满 5 直接舍去") + "。",
+          "所以 " + fmtNum(n) + " ≈ " + ans + "。"] });
+    }
+    /* place 数位 */
+    n = ri(100000, 99999999);
+    var pos = ri(1, String(n).length - 1);
+    var digit = String(n).charAt(String(n).length - 1 - pos);
+    var placeName = ["个", "十", "百", "千", "万", "十万", "百万", "千万"][pos];
+    var val = Number(digit) * Math.pow(10, pos);
+    return mq(unit, kind, diff, { label: "数位与计数单位",
+      prompt: fmtNum(n) + " 中，<b>" + placeName + "位</b>上的数字是几？它表示多少？",
+      answer: digit + "，表示 " + fmtNum(val),
+      options: strOpts(digit + "，表示 " + fmtNum(val),
+        [digit + "，表示 " + fmtNum(val * 10), digit + "，表示 " + fmtNum(Math.max(1, val / 10)), (Number(digit) + 1) + "，表示 " + fmtNum(val)]),
+      hints: ["从右边数起：个位、十位、百位、千位、万位……",
+        "先找到" + placeName + "位，看它上面是数字几。",
+        placeName + "位的计数单位是" + placeName + "，数字是几就表示几个" + placeName + "。"],
+      explain: ["从右往左数， " + fmtNum(n) + " 的" + placeName + "位上是 " + digit + "。",
+        "它表示 " + digit + " 个" + placeName + "，也就是 " + fmtNum(val) + "。"] });
+  }
+  /* ===== 单元2 公顷平方千米 + 角 ===== */
+  if (unit === 1) {
+    if (kind === "unit") {
+      var mode = ri(0, 3);
+      if (mode === 0) { a = ri(2, 90); ans = a * 10000;
+        return mq(unit, kind, diff, { label: "单位换算", input: "pad", prompt: a + " 公顷 = ? 平方米",
+          answer: String(ans), answerText: fmtNum(ans) + " 平方米",
+          hints: ["1 公顷 = 10000 平方米。", a + " 公顷就是 " + a + " 个 10000。", "在 " + a + " 后面添 4 个 0。"],
+          explain: ["1 公顷 = 10000 平方米。", a + " × 10000 = " + fmtNum(ans) + "，所以是 " + fmtNum(ans) + " 平方米。"] }); }
+      if (mode === 1) { a = ri(2, 60); ans = a * 100;
+        return mq(unit, kind, diff, { label: "单位换算", input: "pad", prompt: a + " 平方千米 = ? 公顷",
+          answer: String(ans), answerText: ans + " 公顷",
+          hints: ["1 平方千米 = 100 公顷。", a + " 平方千米就是 " + a + " 个 100 公顷。", "在 " + a + " 后面添 2 个 0。"],
+          explain: ["1 平方千米 = 100 公顷。", a + " × 100 = " + ans + " 公顷。"] }); }
+      if (mode === 2) { a = ri(3, 80); ans = a * 100;
+        return mq(unit, kind, diff, { label: "单位换算", input: "pad", prompt: fmtNum(ans) + " 公顷 = ? 平方千米",
+          answer: String(a), answerText: a + " 平方千米",
+          hints: ["100 公顷 = 1 平方千米。", "看 " + fmtNum(ans) + " 里面有几个 100。", "去掉末尾 2 个 0。"],
+          explain: ["100 公顷 = 1 平方千米。", fmtNum(ans) + " ÷ 100 = " + a + " 平方千米。"] }); }
+      a = ri(2, 9); ans = a * 1000000;
+      return mq(unit, kind, diff, { label: "单位换算", prompt: a + " 平方千米 = ? 平方米",
+        answer: fmtNum(ans), options: strOpts(fmtNum(ans), [fmtNum(a * 10000), fmtNum(a * 100000), fmtNum(a * 1000)]),
+        hints: ["1 平方千米 = 1000000 平方米。", "边长 1000 米的正方形，面积是 1000×1000。", "在 " + a + " 后面添 6 个 0。"],
+        explain: ["1 平方千米 = 100 公顷 = 1000000 平方米。", a + " 平方千米 = " + fmtNum(ans) + " 平方米。"] });
+    }
+    if (kind === "angle") {
+      var deg = rpick([30, 45, 60, 85, 90, 100, 120, 150, 180, 360]);
+      var name = deg < 90 ? "锐角" : deg === 90 ? "直角" : deg < 180 ? "钝角" : deg === 180 ? "平角" : deg === 360 ? "周角" : "钝角";
+      var svg = angleSVG(Math.min(deg, 350));
+      return mq(unit, kind, diff, { label: "角的分类", figure: svg,
+        prompt: "这个角是 " + deg + "°，它是什么角？",
+        answer: name, options: strOpts(name, ["锐角", "直角", "钝角", "平角", "周角"].filter(function (x) { return x !== name; })),
+        hints: ["和 90° 比一比：小于 90° 是锐角，等于 90° 是直角。",
+          "大于 90° 小于 180° 是钝角；180° 是平角；360° 是周角。",
+          deg + "° 和 90°、180° 比，落在哪一段？"],
+        explain: ["锐角 < 90°，直角 = 90°，90° < 钝角 < 180°，平角 = 180°，周角 = 360°。",
+          deg + "° 属于「" + name + "」。"] });
+    }
+    if (kind === "anglecalc") {
+      var whole = rpick([90, 180, 360]);
+      a = ri(20, whole - 20); ans = whole - a;
+      var wname = whole === 90 ? "直角" : whole === 180 ? "平角" : "周角";
+      return mq(unit, kind, diff, { label: "角的计算", input: "pad",
+        prompt: "一个" + wname + "被分成两个角，一个是 " + a + "°，另一个是几度？",
+        answer: String(ans), answerText: ans + "°",
+        hints: [wname + "是 " + whole + "°。", "用 " + whole + "° 减去已知的 " + a + "°。", whole + " − " + a + " = ?"],
+        explain: [wname + " = " + whole + "°。", whole + " − " + a + " = " + ans + "，另一个角是 " + ans + "°。"] });
+    }
+    /* 面积大小生活题 */
+    var places = [["一间教室的面积约 50", "平方米"], ["一个足球场的面积约 1", "公顷"], ["一个城市的面积约 800", "平方千米"], ["一本数学书封面约 5", "平方分米"]];
+    var pl = rpick(places);
+    return mq(unit, kind, diff, { label: "选单位", prompt: pl[0] + "（ ），填哪个单位合适？",
+      answer: pl[1], options: strOpts(pl[1], ["平方米", "公顷", "平方千米", "平方分米"].filter(function (x) { return x !== pl[1]; })),
+      hints: ["想想这个地方有多大：书本小，教室中，足球场大，城市最大。",
+        "1 公顷大约是一个足球场那么大；计量城市面积用平方千米。",
+        "把选项按大小排一排，再对号入座。"],
+      explain: ["计量土地面积常用公顷和平方千米；教室、书本用平方米、平方分米。",
+        "所以这里填「" + pl[1] + "」。"] });
+  }
+  /* ===== 单元3 三位数乘两位数 ===== */
+  if (unit === 2) {
+    if (kind === "oral") {
+      a = ri(11, 99) * 10; b = ri(2, 9) * 10; ans = a * b;
+      return mq(unit, kind, diff, { label: "口算乘法", input: "pad", prompt: a + " × " + b + " = ?",
+        answer: String(ans), answerText: fmtNum(ans),
+        hints: ["先算 " + (a / 10) + " × " + (b / 10) + "，再看一共添几个 0。",
+          (a / 10) + " × " + (b / 10) + " = " + (a / 10) * (b / 10) + "。",
+          "两个因数末尾一共有 2 个 0，结果后面添 2 个 0。"],
+        explain: ["口算整十数乘法：先算 " + (a / 10) + " × " + (b / 10) + " = " + (a / 10) * (b / 10) + "。",
+          "再添上 2 个 0，得 " + fmtNum(ans) + "。"] });
+    }
+    if (kind === "estimate") {
+      a = ri(180, 890); b = ri(18, 89); ans = Math.round(a / 100) * 100 * Math.round(b / 10) * 10;
+      return mq(unit, kind, diff, { label: "估算", prompt: "估算 " + a + " × " + b + " ≈ ?（把因数看成整百、整十数）",
+        answer: fmtNum(ans), options: strOpts(fmtNum(ans), [fmtNum(ans + 1000), fmtNum(Math.max(1000, ans - 1000)), fmtNum(ans * 10)]),
+        hints: ["把 " + a + " 看成 " + Math.round(a / 100) * 100 + "，把 " + b + " 看成 " + Math.round(b / 10) * 10 + "。",
+          "估算就是先四舍五入，再口算。",
+          Math.round(a / 100) * 100 + " × " + Math.round(b / 10) * 10 + " = ?"],
+        explain: [a + " ≈ " + Math.round(a / 100) * 100 + "，" + b + " ≈ " + Math.round(b / 10) * 10 + "。",
+          Math.round(a / 100) * 100 + " × " + Math.round(b / 10) * 10 + " = " + fmtNum(ans) + "，所以约是 " + fmtNum(ans) + "。"] });
+    }
+    if (kind === "vertical") {
+      a = ri(120, 980); b = ri(12, 89);
+      var ones = b % 10, tens = Math.floor(b / 10);
+      var step = Math.random() < 0.5 ? a * ones : a * tens * 10;
+      var stepTxt = step === a * ones ? a + " × " + ones : a + " × " + (tens * 10);
+      return mq(unit, kind, diff, { label: "竖式关键步", input: "pad",
+        prompt: "竖式计算 " + a + " × " + b + " 时，其中一步要算：<br><b>" + stepTxt + " = ?</b>",
+        answer: String(step), answerText: fmtNum(step),
+        hints: ["竖式分两步：先用个位上的数乘，再用十位上的数乘。",
+          "这一步是 " + stepTxt + "，可以先算 " + a + " × " + (step === a * ones ? ones : tens) + (step === a * ones ? "" : "，再添一个 0") + "。",
+          a + " × " + (step === a * ones ? ones : tens) + " = " + fmtNum(a * (step === a * ones ? ones : tens)) + (step === a * ones ? "" : "，别忘了添 0") + "。"],
+        explain: ["三位数乘两位数：先用个位 " + ones + " 乘 " + a + "，得 " + fmtNum(a * ones) + "；",
+          "再用十位 " + tens + " 乘 " + a + "，得 " + fmtNum(a * tens * 10) + "（末尾对齐十位）。",
+          "这一步 " + stepTxt + " = " + fmtNum(step) + "。"] });
+    }
+    if (kind === "word") return mathWordProblem(diff);
+    a = diff >= 2 ? ri(230, 980) : ri(110, 450); b = diff >= 2 ? ri(25, 89) : ri(12, 45); ans = a * b;
+    return mq(unit, kind, diff, { label: "笔算乘法", input: "pad", prompt: a + " × " + b + " = ?",
+      answer: String(ans), answerText: fmtNum(ans),
+      hints: ["分两步：先算 " + a + " × " + (b % 10) + "，再算 " + a + " × " + Math.floor(b / 10) * 10 + "，最后相加。",
+        a + " × " + (b % 10) + " = " + fmtNum(a * (b % 10)) + "；" + a + " × " + Math.floor(b / 10) * 10 + " = " + fmtNum(a * Math.floor(b / 10) * 10) + "。",
+        "把两部分加起来：" + fmtNum(a * (b % 10)) + " + " + fmtNum(a * Math.floor(b / 10) * 10) + " = ?"],
+      explain: ["先算 " + a + " × " + (b % 10) + " = " + fmtNum(a * (b % 10)) + "。",
+        "再算 " + a + " × " + Math.floor(b / 10) * 10 + " = " + fmtNum(a * Math.floor(b / 10) * 10) + "。",
+        "相加得 " + fmtNum(ans) + "。"] });
+  }
+  /* ===== 单元4 平行四边形和梯形 ===== */
+  if (unit === 3) {
+    if (kind === "shape") {
+      var shapes = [
+        { name: "平行四边形", svg: shapeSVG("para"), why: "两组对边分别平行" },
+        { name: "梯形", svg: shapeSVG("trap"), why: "只有一组对边平行" },
+        { name: "长方形", svg: shapeSVG("rect"), why: "两组对边分别平行，四个角都是直角" },
+        { name: "三角形", svg: shapeSVG("tri"), why: "由三条线段围成" }
+      ];
+      var sh = rpick(shapes);
+      return mq(unit, kind, diff, { label: "认识图形", figure: sh.svg, prompt: "这个图形是什么图形？",
+        answer: sh.name, options: strOpts(sh.name, shapes.map(function (x) { return x.name; }).filter(function (x) { return x !== sh.name; })),
+        hints: ["数一数边：几条边？对边平行吗？",
+          "平行四边形两组对边都平行；梯形只有一组对边平行。",
+          "这个图形的特点是：" + sh.why + "。"],
+        explain: ["这个图形" + sh.why + "。", "所以它是「" + sh.name + "」。"] });
+    }
+    if (kind === "property") {
+      var props = [
+        ["平行四边形的对边有什么特点？", "对边平行且相等", ["对边垂直", "四条边都相等", "只有一组对边平行"], "平行四边形两组对边分别平行，并且对边相等。"],
+        ["梯形有几组对边平行？", "只有一组", ["两组", "没有", "三组"], "只有一组对边平行的四边形叫梯形。"],
+        ["在同一平面内，不相交的两条直线叫什么？", "互相平行", ["互相垂直", "相交", "重合"], "在同一平面内不相交的两条直线叫做平行线。"],
+        ["两条直线相交成直角时，它们叫什么？", "互相垂直", ["互相平行", "互相重合", "没有关系"], "相交成直角的两条直线互相垂直。"],
+        ["等腰梯形的两条腰有什么特点？", "两条腰相等", ["两条腰平行", "两条腰垂直", "一条长一条短"], "两腰相等的梯形是等腰梯形。"],
+        ["长方形和正方形是特殊的什么图形？", "平行四边形", ["梯形", "三角形", "圆"], "长方形、正方形两组对边都平行，是特殊的平行四边形。"]
+      ];
+      var pr = rpick(props);
+      return mq(unit, kind, diff, { label: "图形特征", prompt: pr[0],
+        answer: pr[1], options: strOpts(pr[1], pr[2]),
+        hints: ["想想课本里的定义，抓住关键词。", pr[3].slice(0, 14) + "……", "正确答案和「" + pr[1].slice(0, 3) + "」有关。"],
+        explain: [pr[3], "所以选「" + pr[1] + "」。"] });
+    }
+    if (kind === "perimeter") {
+      a = ri(8, 40); b = ri(5, 30); ans = (a + b) * 2;
+      return mq(unit, kind, diff, { label: "周长计算", input: "pad", figure: shapeSVG("para"),
+        prompt: "一个平行四边形的两条邻边分别是 " + a + " 厘米和 " + b + " 厘米，它的周长是多少厘米？",
+        answer: String(ans), answerText: ans + " 厘米",
+        hints: ["平行四边形对边相等，四条边是 " + a + "、" + b + "、" + a + "、" + b + "。",
+          "周长 =（邻边和）× 2。", "(" + a + " + " + b + ") × 2 = ?"],
+        explain: ["对边相等，周长 = " + a + " + " + b + " + " + a + " + " + b + "。",
+          "= (" + a + " + " + b + ") × 2 = " + ans + " 厘米。"] });
+    }
+    /* 梯形各部分 */
+    var parts = [
+      ["梯形中互相平行的一组对边叫什么？", "上底和下底", ["腰", "高", "对角线"], "梯形平行的两边叫上底和下底，不平行的两边叫腰。"],
+      ["梯形中不平行的一组对边叫什么？", "腰", ["上底", "下底", "高"], "梯形不平行的两条边叫做腰。"],
+      ["从平行四边形一条边上的一点到对边的垂直线段叫什么？", "高", ["腰", "底", "对角线"], "这条垂直线段叫做高，垂足所在的边叫做底。"]
+    ];
+    var pt = rpick(parts);
+    return mq(unit, kind, diff, { label: "图形各部分", figure: shapeSVG("trap"), prompt: pt[0],
+      answer: pt[1], options: strOpts(pt[1], pt[2]),
+      hints: ["看图想一想各部分的名字。", pt[3].slice(0, 12) + "……", "和「" + pt[1].slice(0, 2) + "」有关。"],
+      explain: [pt[3], "所以选「" + pt[1] + "」。"] });
+  }
+  /* ===== 单元5 除数是两位数的除法 ===== */
+  if (unit === 4) {
+    if (kind === "oral") {
+      b = ri(2, 9) * 10; c = ri(2, 9); a = b * c; ans = c;
+      return mq(unit, kind, diff, { label: "口算除法", input: "pad", prompt: a + " ÷ " + b + " = ?",
+        answer: String(ans),
+        hints: ["想乘法：" + b + " × ? = " + a + "。", "先算 " + (a / 10) + " ÷ " + (b / 10) + "。", (a / 10) + " ÷ " + (b / 10) + " = " + c + "。"],
+        explain: ["口算时把被除数和除数同时去掉末尾的 0：" + (a / 10) + " ÷ " + (b / 10) + " = " + c + "。",
+          "所以 " + a + " ÷ " + b + " = " + c + "。"] });
+    }
+    if (kind === "trial") {
+      b = ri(21, 89); c = ri(3, 9); a = b * c + ri(0, b - 1);
+      return mq(unit, kind, diff, { label: "试商", prompt: a + " ÷ " + b + "，商是几？（先试商）",
+        answer: String(c), options: numOpts(c, 1),
+        hints: ["把除数 " + b + " 看成接近的整十数 " + Math.round(b / 10) * 10 + " 来试商。",
+          "想：" + b + " × ? 最接近 " + a + " 又不超过它。",
+          b + " × " + c + " = " + b * c + "，比 " + a + " 小；再多 1 就超过了。"],
+        explain: ["试商：把 " + b + " 看成 " + Math.round(b / 10) * 10 + " 估一估。",
+          b + " × " + c + " = " + b * c + "，余数 " + (a - b * c) + " 比除数小，商 " + c + " 合适。"] });
+    }
+    if (kind === "vertical") {
+      b = ri(12, 49); c = ri(12, 39); a = b * c;
+      var first = Math.floor(c / 10) * 10;
+      return mq(unit, kind, diff, { label: "竖式关键步", input: "pad",
+        prompt: "竖式计算 " + a + " ÷ " + b + "，商的十位上是 " + Math.floor(c / 10) + "，第一步要算：<br><b>" + b + " × " + first + " = ?</b>",
+        answer: String(b * first), answerText: fmtNum(b * first),
+        hints: ["商的十位是 " + Math.floor(c / 10) + "，表示 " + first + "，先算除数乘 " + first + "。",
+          "先算 " + b + " × " + Math.floor(c / 10) + "，再添一个 0。",
+          b + " × " + Math.floor(c / 10) + " = " + b * Math.floor(c / 10) + "，添 0 就是答案。"],
+        explain: ["除到哪一位，商就写在哪一位上面。",
+          "商的十位 " + Math.floor(c / 10) + " 表示 " + first + "，第一步算 " + b + " × " + first + " = " + fmtNum(b * first) + "。"] });
+    }
+    if (kind === "word") return mathWordProblem(diff);
+    if (kind === "check") {
+      b = ri(15, 60); c = ri(6, 30); var rem = ri(1, b - 1); a = b * c + rem;
+      return mq(unit, kind, diff, { label: "验算", prompt: a + " ÷ " + b + " = " + c + " …… " + rem + "，验算时应该算什么？",
+        answer: b + " × " + c + " + " + rem, options: strOpts(b + " × " + c + " + " + rem,
+          [b + " × " + c + " − " + rem, a + " × " + b + " + " + rem, b + " + " + c + " + " + rem]),
+        hints: ["有余数的除法验算：商 × 除数 + 余数 = 被除数。",
+          "把商、除数、余数对号入座。",
+          "算出来应该等于被除数 " + a + "。"],
+        explain: ["验算公式：除数 × 商 + 余数 = 被除数。",
+          b + " × " + c + " + " + rem + " = " + a + "，正好等于被除数，算对啦。"] });
+    }
+    b = diff >= 2 ? ri(21, 89) : ri(12, 40); c = diff >= 2 ? ri(15, 60) : ri(6, 25); a = b * c; ans = c;
+    return mq(unit, kind, diff, { label: "笔算除法", input: "pad", prompt: a + " ÷ " + b + " = ?",
+      answer: String(ans),
+      hints: ["先看被除数前两位够不够除，不够就看前三位。",
+        "试商：想 " + b + " × ? 最接近 " + a + "。",
+        b + " × " + Math.floor(c / 10) * 10 + " = " + fmtNum(b * Math.floor(c / 10) * 10) + "，剩下 " + fmtNum(a - b * Math.floor(c / 10) * 10) + " 再除以 " + b + "。"],
+      explain: ["试商得商是两位数 " + c + "。",
+        "验算：" + b + " × " + c + " = " + fmtNum(a) + "，正好等于被除数，所以商是 " + c + "。"] });
+  }
+  /* ===== 单元6 条形统计图 + 优化 ===== */
+  if (kind === "chart") {
+    var items = ["足球", "篮球", "跳绳", "跑步"];
+    var vals = items.map(function () { return ri(4, 20); });
+    var ask = ri(0, 2), mx = Math.max.apply(null, vals), mi = vals.indexOf(mx);
+    var prompt, answer, explain;
+    if (ask === 0) { prompt = "喜欢哪种运动的人最多？"; answer = items[mi];
+      explain = ["比较四根条的长短，最高的条人数最多。", items[mi] + " 有 " + mx + " 人，最多。"]; }
+    else if (ask === 1) { var j = ri(0, 3); prompt = "喜欢" + items[j] + "的有多少人？"; answer = String(vals[j]);
+      explain = ["找到「" + items[j] + "」的条，看它顶端对着几。", "是 " + vals[j] + " 人。"]; }
+    else { var x = ri(0, 3), y = (x + ri(1, 3)) % 4;
+      prompt = "喜欢" + items[x] + "的比喜欢" + items[y] + "的多（或少）几人？（填相差的人数）";
+      answer = String(Math.abs(vals[x] - vals[y]));
+      explain = [items[x] + " " + vals[x] + " 人，" + items[y] + " " + vals[y] + " 人。",
+        "相差 " + Math.max(vals[x], vals[y]) + " − " + Math.min(vals[x], vals[y]) + " = " + answer + " 人。"]; }
+    return mq(unit, kind, diff, { label: "读条形统计图", figure: chartSVG(items, vals),
+      prompt: "四（1）班同学喜欢的运动统计图：<br>" + prompt,
+      answer: answer, options: ask === 0 ? strOpts(answer, items.filter(function (t) { return t !== answer; })) : numOpts(Number(answer), 1),
+      hints: ["条形统计图：条越长，数量越多；看条顶端对着的数。",
+        "先把每种运动的人数读出来：" + items.map(function (t, i) { return t + " " + vals[i] + " 人"; }).join("，") + "。",
+        "读出数以后，再比较或相减。"],
+      explain: explain });
+  }
+  if (kind === "tea") {
+    var boil = rpick([6, 8, 10]), wash = ri(1, 3), tea = ri(1, 2);
+    ans = boil + tea;
+    return mq(unit, kind, diff, { label: "数学广角 · 优化",
+      prompt: "沏茶问题：烧水 " + boil + " 分钟，洗茶杯 " + wash + " 分钟，放茶叶 " + tea + " 分钟。怎样安排最省时间？最少需要几分钟？",
+      answer: ans + " 分钟", options: strOpts(ans + " 分钟", [(boil + wash + tea) + " 分钟", boil + " 分钟", (ans + 2) + " 分钟"]),
+      hints: ["能同时做的事情同时做，才省时间。",
+        "烧水的同时可以洗茶杯，水烧开后再放茶叶。",
+        "总时间 = 烧水 " + boil + " 分钟 + 放茶叶 " + tea + " 分钟。"],
+      explain: ["先烧水，烧水的同时洗茶杯（不另外花时间）。",
+        "水开后放茶叶 " + tea + " 分钟，一共 " + boil + " + " + tea + " = " + ans + " 分钟。"] });
+  }
+  if (kind === "cake") {
+    var cakes = rpick([3, 4, 5, 6]), per = rpick([2, 3]);
+    ans = cakes * per;
+    return mq(unit, kind, diff, { label: "数学广角 · 烙饼",
+      prompt: "一口锅每次最多烙 2 张饼，两面都要烙，每面 " + per + " 分钟。烙 " + cakes + " 张饼最少需要几分钟？",
+      answer: ans + " 分钟", options: strOpts(ans + " 分钟", [(ans + per) + " 分钟", (cakes * per * 2) + " 分钟", (ans - per) + " 分钟"]),
+      hints: ["每次都让锅里有 2 张饼，不让锅空着。",
+        cakes + " 张饼一共要烙 " + cakes * 2 + " 面，每次烙 2 面。",
+        "需要烙 " + cakes + " 次，每次 " + per + " 分钟。"],
+      explain: ["合理安排，每次锅里都有 2 张饼。",
+        cakes + " 张饼共 " + cakes * 2 + " 面 ÷ 每次 2 面 = " + cakes + " 次，",
+        "一共 " + cakes + " × " + per + " = " + ans + " 分钟。"] });
+  }
+  /* 排队/顺序优化 */
+  var orderQ = [
+    ["小明、小红、小刚排队接水，接水时间分别是 3 分钟、1 分钟、2 分钟。怎样排队让大家等的时间总和最少？",
+      "小红 → 小刚 → 小明", ["小明 → 小刚 → 小红", "小刚 → 小红 → 小明", "小明 → 小红 → 小刚"],
+      "用时少的先接，后面的人等的时间才短。"]
+  ];
+  var oq = orderQ[0];
+  return mq(unit, kind, diff, { label: "数学广角 · 优化", prompt: oq[0],
+    answer: oq[1], options: strOpts(oq[1], oq[2]),
+    hints: ["想想怎样安排，大家等的时间最短。", "用时最少的先做。", "顺序是：1 分钟 → 2 分钟 → 3 分钟。"],
+    explain: [oq[3], "所以顺序是 " + oq[1] + "。"] });
+}
+
+/* 应用题分步对话：已知 → 方法 → 列式 → 计算 */
+function mathWordProblem(diff) {
+  var scenes = [
+    function () {
+      var box = ri(12, 48), per = ri(15, 60), total = box * per;
+      return { text: "学校买了 " + box + " 箱矿泉水，每箱 " + per + " 瓶。一共买了多少瓶？",
+        known: box + " 箱，每箱 " + per + " 瓶", knownWrong: ["一共 " + total + " 瓶", box + " 瓶，每箱 " + per + " 箱"],
+        method: "用乘法：箱数 × 每箱瓶数", methodWrong: ["用除法：箱数 ÷ 每箱瓶数", "用加法：箱数 + 每箱瓶数"],
+        formula: box + " × " + per, formulaWrong: [box + " + " + per, per + " ÷ " + box],
+        answer: total, unitName: "瓶",
+        calc: box + " × " + per + " = " + fmtNum(total) };
+    },
+    function () {
+      var per = ri(12, 45), groups = ri(6, 30), total = per * groups;
+      return { text: "图书馆有 " + total + " 本书，平均分给 " + groups + " 个班。每班分到多少本？",
+        known: "一共 " + total + " 本，平均分给 " + groups + " 个班", knownWrong: ["每班 " + per + " 本", "一共 " + groups + " 本"],
+        method: "用除法：总数 ÷ 班数", methodWrong: ["用乘法：总数 × 班数", "用减法：总数 − 班数"],
+        formula: total + " ÷ " + groups, formulaWrong: [total + " × " + groups, total + " − " + groups],
+        answer: per, unitName: "本",
+        calc: total + " ÷ " + groups + " = " + per };
+    },
+    function () {
+      var speed = ri(45, 95), hours = ri(3, 12), total = speed * hours;
+      return { text: "一辆汽车每小时行 " + speed + " 千米，行了 " + hours + " 小时。一共行了多少千米？",
+        known: "速度 " + speed + " 千米/时，时间 " + hours + " 小时", knownWrong: ["路程 " + total + " 千米", "速度 " + hours + " 千米/时"],
+        method: "路程 = 速度 × 时间", methodWrong: ["路程 = 速度 ÷ 时间", "路程 = 速度 + 时间"],
+        formula: speed + " × " + hours, formulaWrong: [speed + " ÷ " + hours, speed + " + " + hours],
+        answer: total, unitName: "千米",
+        calc: speed + " × " + hours + " = " + fmtNum(total) };
+    },
+    function () {
+      var price = ri(15, 80), count = ri(6, 40), total = price * count;
+      return { text: "每个书包 " + price + " 元，买 " + count + " 个书包要花多少钱？",
+        known: "单价 " + price + " 元，数量 " + count + " 个", knownWrong: ["总价 " + total + " 元", "单价 " + count + " 元"],
+        method: "总价 = 单价 × 数量", methodWrong: ["总价 = 单价 ÷ 数量", "总价 = 单价 + 数量"],
+        formula: price + " × " + count, formulaWrong: [price + " ÷ " + count, price + " + " + count],
+        answer: total, unitName: "元",
+        calc: price + " × " + count + " = " + fmtNum(total) };
+    }
+  ];
+  var sc = rpick(scenes)();
+  return mq(2, "word", diff, { label: "应用题对话", input: "steps",
+    prompt: sc.text, answer: String(sc.answer), answerText: fmtNum(sc.answer) + " " + sc.unitName,
+    steps: [
+      { ask: "第一步：题目告诉我们什么已知条件？", right: sc.known, wrong: sc.knownWrong,
+        praise: "对，已知条件找准了！", help: "再读一遍题目，把数字和它表示的意思对上。" },
+      { ask: "第二步：用什么方法算？", right: sc.method, wrong: sc.methodWrong,
+        praise: "方法选对了！", help: "想想：是求总数、求每份，还是求份数？" },
+      { ask: "第三步：列式应该是哪个？", right: sc.formula, wrong: sc.formulaWrong,
+        praise: "列式正确！最后算出得数。", help: "把已知数字按方法摆好。" },
+      { ask: "第四步：计算结果是多少？", right: fmtNum(sc.answer) + " " + sc.unitName,
+        wrong: [fmtNum(sc.answer + 10) + " " + sc.unitName, fmtNum(Math.max(1, sc.answer - 10)) + " " + sc.unitName],
+        praise: "算对啦，应用题拿下！", help: "慢慢算，可以分步乘除再验算。" }
+    ],
+    hints: ["先读题：已知什么？要求什么？",
+      "找数量关系：总数、每份数、份数之间是什么关系？",
+      "列式是 " + sc.formula + "，算出得数别忘了单位「" + sc.unitName + "」。"],
+    explain: ["已知：" + sc.known + "。", "方法：" + sc.method + "。",
+      "列式计算：" + sc.calc + "。", "答：一共 " + fmtNum(sc.answer) + " " + sc.unitName + "。"] });
+}
+
+/* SVG 图形 */
+function angleSVG(deg) {
+  var rad = deg * Math.PI / 180, cx = 60, cy = 110, r = 95;
+  var x2 = cx + r * Math.cos(-rad), y2 = cy + r * Math.sin(-rad);
+  var arcR = 42, ax = cx + arcR * Math.cos(-rad), ay = cy + arcR * Math.sin(-rad);
+  var large = deg > 180 ? 1 : 0;
+  return '<svg width="240" height="140" viewBox="0 0 240 140" role="img" aria-label="角">'
+    + '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r + 30) + '" y2="' + cy + '" stroke="#173a6b" stroke-width="6" stroke-linecap="round"/>'
+    + '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#e6531f" stroke-width="6" stroke-linecap="round"/>'
+    + '<path d="M ' + (cx + arcR) + ' ' + cy + ' A ' + arcR + ' ' + arcR + ' 0 ' + large + ' 0 ' + ax.toFixed(1) + ' ' + ay.toFixed(1) + '" fill="none" stroke="#f0a500" stroke-width="4"/>'
+    + '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#173a6b"/></svg>';
+}
+function shapeSVG(kind) {
+  var fill = "#ffe1b8", stroke = "#e6531f";
+  var pts = { para: "70,25 205,25 165,105 30,105", trap: "75,25 165,25 205,105 35,105",
+    rect: "35,25 205,25 205,105 35,105", tri: "120,15 210,110 30,110" }[kind];
+  return '<svg width="240" height="130" viewBox="0 0 240 130" role="img" aria-label="图形">'
+    + '<polygon points="' + pts + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="6" stroke-linejoin="round"/></svg>';
+}
+function chartSVG(items, vals) {
+  var max = Math.max.apply(null, vals), H = 150, base = 175, w = 62, gap = 26, x0 = 55;
+  var colors = ["#35b6ff", "#ff7a3c", "#3ecf6e", "#ef5da8"];
+  var s = '<svg width="400" height="225" viewBox="0 0 400 225" role="img" aria-label="条形统计图">';
+  for (var g = 0; g <= max; g += 5) {
+    var gy = base - g / max * H;
+    s += '<line x1="45" y1="' + gy + '" x2="390" y2="' + gy + '" stroke="#e2ecf6" stroke-width="2"/>'
+      + '<text x="38" y="' + (gy + 5) + '" font-size="15" font-weight="700" fill="#5a718c" text-anchor="end">' + g + '</text>';
+  }
+  items.forEach(function (t, i) {
+    var h = vals[i] / max * H, x = x0 + i * (w + gap);
+    s += '<rect x="' + x + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="8" fill="' + colors[i] + '"/>'
+      + '<text x="' + (x + w / 2) + '" y="' + (base - h - 8) + '" font-size="19" font-weight="900" fill="#173a6b" text-anchor="middle">' + vals[i] + '</text>'
+      + '<text x="' + (x + w / 2) + '" y="' + (base + 28) + '" font-size="19" font-weight="900" fill="#21304a" text-anchor="middle">' + t + '</text>';
+  });
+  s += '<line x1="45" y1="' + base + '" x2="390" y2="' + base + '" stroke="#8aa0b8" stroke-width="3"/></svg>';
+  return s;
+}
+var MATH_KINDS = [
+  ["read", "write", "compare", "round", "place"],
+  ["unit", "angle", "anglecalc", "life"],
+  ["oral", "estimate", "vertical", "calc", "word"],
+  ["shape", "property", "perimeter", "parts"],
+  ["oral", "trial", "vertical", "calc", "check", "word"],
+  ["chart", "tea", "cake", "order"]
+];
+
+
+/* ---------- 语文题库（人教版四上核心，短文为自编） ---------- */
+/* 生字：[字, 拼音, 组词, 形近字, 例句填空(用_代替), 偏旁提示] */
+var ZH_CHARS = [
+  ["潮", "cháo", "潮水", "朝", "钱塘江大_汹涌而来。", "三点水，和水有关"],
+  ["雾", "wù", "雾气", "霜", "清晨，山间笼罩着一层薄_。", "雨字头，和天气有关"],
+  ["沸", "fèi", "沸腾", "佛", "锅里的水_腾了。", "三点水，和水有关"],
+  ["崩", "bēng", "崩塌", "蹦", "山体_塌，巨石滚落。", "山字头，和山有关"],
+  ["震", "zhèn", "震动", "振", "大地微微_动起来。", "雨字头"],
+  ["慎", "shèn", "慎重", "填", "做决定要_重，不能马虎。", "竖心旁，和心里活动有关"],
+  ["择", "zé", "选择", "泽", "你要学会选_好朋友。", "提手旁，和手有关"],
+  ["址", "zhǐ", "地址", "扯", "请把你的家庭住_写清楚。", "提土旁，和土地有关"],
+  ["优", "yōu", "优秀", "忧", "他是一名_秀的少先队员。", "单人旁"],
+  ["劣", "liè", "恶劣", "势", "天气恶_，我们取消了春游。", "力字底"],
+  ["固", "gù", "牢固", "因", "这座桥非常牢_。", "全包围结构"],
+  ["碍", "ài", "妨碍", "得", "不要妨_别人学习。", "石字旁"],
+  ["抛", "pāo", "抛弃", "抱", "不要随便_弃小动物。", "提手旁，和手的动作有关"],
+  ["傲", "ào", "骄傲", "熬", "取得成绩不要骄_。", "单人旁"],
+  ["谦", "qiān", "谦虚", "歉", "我们要做_虚好学的人。", "言字旁，和说话态度有关"],
+  ["虚", "xū", "虚心", "虎", "_心使人进步。", "虎字头"],
+  ["懦", "nuò", "懦弱", "儒", "遇到困难不能_弱退缩。", "竖心旁"],
+  ["赞", "zàn", "赞美", "替", "老师_美他字写得好。", "贝字底"],
+  ["疑", "yí", "怀疑", "凝", "有_问就要提出来。", "匕字旁"],
+  ["训", "xùn", "训练", "顺", "运动员每天坚持_练。", "言字旁"],
+  ["斥", "chì", "斥责", "斤", "他因为迟到被老师_责了。", "斤字底"],
+  ["豌", "wān", "豌豆", "碗", "妈妈买了新鲜的_豆。", "豆字旁，和豆子有关"],
+  ["适", "shì", "舒适", "话", "这双鞋穿着很舒_。", "走之底"],
+  ["恐", "kǒng", "恐怕", "巩", "_怕要下雨了，带上伞吧。", "心字底，和心情有关"],
+  ["僵", "jiāng", "僵硬", "疆", "天太冷，手都_硬了。", "单人旁"],
+  ["耐", "nài", "耐心", "村", "做题要有_心。", "而字旁"],
+  ["探", "tàn", "探索", "深", "科学家不断_索宇宙的奥秘。", "提手旁"],
+  ["蝙", "biān", "蝙蝠", "遍", "_蝠是哺乳动物。", "虫字旁，和小动物有关"],
+  ["蝠", "fú", "蝙蝠", "福", "蝙_靠超声波探路。", "虫字旁"],
+  ["鹰", "yīng", "老鹰", "应", "老_在天空中盘旋。", "鸟字底，和鸟有关"],
+  ["系", "jì", "系鞋带", "紧", "出门前先_好鞋带。", "系字底"],
+  ["证", "zhèng", "证明", "征", "事实_明他是对的。", "言字旁"],
+  ["研", "yán", "研究", "妍", "科学家_究出了新方法。", "石字旁"],
+  ["究", "jiū", "究竟", "穷", "这_竟是怎么回事？", "穴宝盖"],
+  ["驶", "shǐ", "行驶", "使", "汽车在公路上行_。", "马字旁，和车马有关"],
+  ["亿", "yì", "亿万", "忆", "祖国有_万人民。", "单人旁"],
+  ["吨", "dūn", "吨位", "顿", "这头大象重好几_。", "口字旁"],
+  ["损", "sǔn", "损失", "捐", "洪水造成了很大的_失。", "提手旁"],
+  ["购", "gòu", "购买", "构", "妈妈_买了许多年货。", "贝字旁，和钱有关"],
+  ["贫", "pín", "贫穷", "贪", "他家境_穷却很努力。", "贝字底"],
+  ["富", "fù", "富裕", "福", "我们的生活越来越_裕。", "宝盖头"],
+  ["描", "miáo", "描写", "猫", "这段话_写了春天的景色。", "提手旁，和手的动作有关"],
+  ["绘", "huì", "绘画", "会", "她喜欢_画山水。", "绞丝旁"],
+  ["屹", "yì", "屹立", "吃", "纪念碑_立在广场中央。", "山字旁"],
+  ["统", "tǒng", "统一", "充", "全国人民_一了思想。", "绞丝旁"],
+  ["范", "fàn", "范围", "犯", "活动_围只限操场。", "草字头"],
+  ["围", "wéi", "围巾", "伟", "冬天她围着一条红_巾。", "全包围结构"],
+  ["旋", "xuán", "旋转", "族", "陀螺飞快地_转。", "方字旁"],
+  ["律", "lǜ", "规律", "津", "太阳东升西落是自然规_。", "双人旁"],
+  ["征", "zhēng", "征服", "证", "登山队_服了高峰。", "双人旁"],
+  ["猛", "měng", "勇猛", "孟", "老虎勇_地扑向猎物。", "反犬旁，和动物有关"],
+  ["溃", "kuì", "崩溃", "遗", "堤坝被洪水冲_了。", "三点水，和水有关"],
+  ["堤", "dī", "堤坝", "提", "工人们加固了_坝。", "提土旁，和土有关"],
+  ["坝", "bà", "大坝", "贝", "三峡大_非常壮观。", "提土旁"],
+  ["逐", "zhú", "逐渐", "遂", "天气_渐变冷了。", "走之底"],
+  ["渐", "jiàn", "渐渐", "惭", "雨_渐停了。", "三点水"],
+  ["堵", "dǔ", "堵车", "都", "下班时间路上经常_车。", "提土旁"],
+  ["忧", "yōu", "忧愁", "优", "他满脸_愁地坐在窗边。", "竖心旁，和心情有关"],
+  ["愁", "chóu", "发愁", "秋", "遇到难题不要发_。", "心字底，和心情有关"],
+  ["提", "tí", "提问", "题", "上课要积极_问。", "提手旁，和手的动作有关"],
+  ["题", "tí", "题目", "提", "这道_目有点难。", "页字旁，和头、页面有关"]
+];
+var ZH_IDIOMS = [
+  ["人山人海", "人", "形容人聚集得非常多", "国庆节的广场上真是_山人海。"],
+  ["风平浪静", "浪", "没有风浪，比喻平静无事", "湖面上_平浪静，像一面镜子。"],
+  ["山崩地裂", "崩", "山倒塌，地裂开，形容声势很大", "一声巨响，仿佛_崩地裂。"],
+  ["呼风唤雨", "唤", "能召唤风雨，比喻本领很大", "传说中的龙王能呼风_雨。"],
+  ["腾云驾雾", "腾", "乘着云雾飞行", "孙悟空_云驾雾，一个跟头十万八千里。"],
+  ["神机妙算", "妙", "惊人的机智，巧妙的谋划", "诸葛亮神机_算，料事如神。"],
+  ["眉开眼笑", "眉", "形容高兴愉快的样子", "听到好消息，他_开眼笑。"],
+  ["垂头丧气", "丧", "形容失望、没有精神的样子", "比赛输了，他垂头_气地走下场。"],
+  ["手舞足蹈", "蹈", "形容高兴到极点", "听到获奖的消息，她高兴得手舞足_。"],
+  ["心花怒放", "怒", "形容内心高兴极了", "老师表扬了他，他心花_放。"],
+  ["精疲力竭", "竭", "精神、力气都用完了", "跑完长跑，他已经精疲力_。"],
+  ["自言自语", "语", "自己对自己说话", "他一边走一边自言自_。"],
+  ["无可奈何", "奈", "没有办法，只能这样", "雨下得太大，_可奈何只好取消活动。"],
+  ["提心吊胆", "吊", "形容非常担心、害怕", "走夜路时他_心吊胆。"],
+  ["左顾右盼", "盼", "向左右两边看", "过马路时要_顾右盼，注意车辆。"],
+  ["窃窃私语", "窃", "小声地私下说话", "上课时不要_窃私语。"]
+];
+var ZH_SYN = [
+  ["近义词", "美丽", "漂亮", ["丑陋", "普通", "干净"]],
+  ["近义词", "高兴", "快乐", ["难过", "生气", "害怕"]],
+  ["近义词", "仔细", "认真", ["马虎", "粗心", "随便"]],
+  ["近义词", "著名", "有名", ["普通", "陌生", "平凡"]],
+  ["反义词", "谦虚", "骄傲", ["虚心", "礼貌", "认真"]],
+  ["反义词", "勇敢", "懦弱", ["坚强", "大胆", "努力"]],
+  ["反义词", "节约", "浪费", ["节省", "爱惜", "珍惜"]],
+  ["反义词", "清楚", "模糊", ["明白", "清晰", "明确"]],
+  ["反义词", "热闹", "冷清", ["喧闹", "繁华", "拥挤"]],
+  ["近义词", "立刻", "马上", ["以后", "慢慢", "刚才"]]
+];
+var ZH_POEMS = [
+  { title: "暮江吟", author: "白居易", dynasty: "唐", lines: ["一道残阳铺水中", "半江瑟瑟半江红", "可怜九月初三夜", "露似真珠月似弓"],
+    meaning: "夕阳的余晖铺在江面上，江水一半碧绿一半火红；九月初三的夜晚多么可爱，露珠像珍珠，月亮像弯弓。",
+    lineMean: ["夕阳的余晖铺在江面上", "江水一半碧绿，一半火红", "九月初三的夜晚多么可爱", "露珠像珍珠，月亮像弯弓"] },
+  { title: "题西林壁", author: "苏轼", dynasty: "宋", lines: ["横看成岭侧成峰", "远近高低各不同", "不识庐山真面目", "只缘身在此山中"],
+    meaning: "从正面看庐山是山岭，从侧面看是山峰，远近高低各不相同；认不清庐山真正的样子，只因为自己身在庐山之中。",
+    lineMean: ["正面看是山岭，侧面看是山峰", "从远处、近处、高处、低处看都不一样", "认不清庐山真正的样子", "只因为自己身在庐山之中"] },
+  { title: "雪梅", author: "卢钺", dynasty: "宋", lines: ["梅雪争春未肯降", "骚人阁笔费评章", "梅须逊雪三分白", "雪却输梅一段香"],
+    meaning: "梅花和雪花都认为自己占尽春色，谁也不肯认输，诗人放下笔难以评判；梅花比雪少了三分洁白，雪花却比梅花少了一段清香。",
+    lineMean: ["梅花和雪花争着报春，谁也不肯认输", "诗人放下笔，难以评判高下", "梅花比雪花少了三分洁白", "雪花却比梅花少了一段清香"] },
+  { title: "出塞", author: "王昌龄", dynasty: "唐", lines: ["秦时明月汉时关", "万里长征人未还", "但使龙城飞将在", "不教胡马度阴山"],
+    meaning: "明月还是秦汉时的明月，边关还是秦汉时的边关，远征万里的将士还没有回来；只要有像飞将军李广那样的将领在，就不会让敌人的战马越过阴山。",
+    lineMean: ["明月和边关还是秦汉时的样子", "远征万里的将士还没有回来", "只要有飞将军那样的将领在", "就不会让敌人的战马越过阴山"] },
+  { title: "凉州词", author: "王翰", dynasty: "唐", lines: ["葡萄美酒夜光杯", "欲饮琵琶马上催", "醉卧沙场君莫笑", "古来征战几人回"],
+    meaning: "酒杯里盛满葡萄美酒，正要喝时，马上响起琵琶声催人出发；如果醉倒在战场上请不要笑话，古往今来出征打仗的人有几个能回来呢？",
+    lineMean: ["夜光杯里盛满葡萄美酒", "正要喝，马上响起琵琶声催人出发", "醉倒在战场上请不要笑话", "古往今来出征的人有几个能回来"] },
+  { title: "夏日绝句", author: "李清照", dynasty: "宋", lines: ["生当作人杰", "死亦为鬼雄", "至今思项羽", "不肯过江东"],
+    meaning: "活着就要做人中的豪杰，死了也要做鬼中的英雄；到今天人们还思念项羽，因为他宁死也不肯逃回江东。",
+    lineMean: ["活着就要做人中的豪杰", "死了也要做鬼中的英雄", "到今天人们还思念项羽", "他宁死也不肯逃回江东"] }
+];
+var ZH_SENT = [
+  ["expand", "扩句：把「小鸟唱歌」扩写得更具体，哪句最好？", "可爱的小鸟在枝头欢快地唱歌。", ["小鸟唱歌。", "小鸟在唱歌唱歌。", "唱歌小鸟在枝头。"], "扩句就是加上修饰词，让句子更具体、生动。"],
+  ["expand", "扩句：把「同学们读书」扩写得更具体，哪句最好？", "同学们在明亮的教室里认真地读书。", ["同学们读书读书。", "读书同学们认真。", "同学们在读书。"], "加上地点和神态，句子就具体了。"],
+  ["shrink", "缩句：「可爱的小猫在院子里追蝴蝶。」缩句后是？", "小猫追蝴蝶。", ["小猫在院子里。", "可爱的小猫追。", "小猫追。"], "缩句保留主干：谁做什么。"],
+  ["shrink", "缩句：「勤劳的农民伯伯在田里收割稻子。」缩句后是？", "农民伯伯收割稻子。", ["农民伯伯在田里。", "勤劳的农民收割。", "伯伯收割。"], "去掉修饰词，留下主干。"],
+  ["sick", "改病句：下面哪句没有语病？", "我们要养成认真读书的好习惯。", ["我们要养成认真读书的习惯好。", "通过努力，使他的成绩提高了。", "他大约用了一小时左右写完作业。"], "「大约」和「左右」重复；「通过……使……」缺主语。"],
+  ["sick", "改病句：下面哪句没有语病？", "他不但学习好，而且乐于助人。", ["他不但学习好，而且也乐于助人了。", "他因为努力，所以成绩提高了因为。", "我断定他大概是生病了。"], "「断定」和「大概」矛盾，不能同时用。"],
+  ["punct", "选标点：「你吃饭了吗」句末应该用哪个标点？", "？", ["。", "！", "，"], "有疑问语气的句子用问号。"],
+  ["punct", "选标点：「太好了我们赢了」句末应该用哪个标点？", "！", ["？", "。", "、"], "表示强烈感情的句子用感叹号。"],
+  ["punct", "选标点：列举「苹果、香蕉、葡萄」中间用的是什么标点？", "顿号", ["逗号", "句号", "分号"], "并列词语之间用顿号。"],
+  ["ba", "把字句：「风吹倒了大树。」改成把字句是？", "风把大树吹倒了。", ["大树把风吹倒了。", "风被大树吹倒了。", "把风吹倒了大树。"], "把字句：谁 + 把 + 什么 + 怎么样。"],
+  ["ba", "被字句：「小明打扫干净了教室。」改成被字句是？", "教室被小明打扫干净了。", ["小明被教室打扫干净了。", "教室把小明打扫干净了。", "被小明打扫干净了教室。"], "被字句：什么 + 被 + 谁 + 怎么样。"],
+  ["ba", "把字句：「妈妈洗干净了衣服。」改成把字句是？", "妈妈把衣服洗干净了。", ["衣服把妈妈洗干净了。", "妈妈被衣服洗干净了。", "把妈妈洗干净了衣服。"], "把字句把宾语提前到动词前面。"]
+];
+var ZH_PASSAGES = [
+  { title: "小蚂蚁搬家", text: "夏天的一个下午，天空忽然阴沉下来。一只小蚂蚁发现了地上的一块饼干渣，它试着搬了搬，太重了，搬不动。它赶紧跑回洞里，不一会儿，一大群蚂蚁排着队出来了。它们有的在前面拉，有的在后面推，有的在旁边扶。饼干渣一点一点地向洞口移动。就在雨点落下来之前，蚂蚁们把饼干渣搬进了洞里。团结起来，力量真大呀！",
+    qs: [
+      ["小蚂蚁为什么搬不动饼干渣？", "饼干渣太重了", ["它不想搬", "它迷路了", "下雨了"], "原文说「太重了，搬不动」。"],
+      ["蚂蚁们是怎样搬动饼干渣的？", "有的拉、有的推、有的扶，一起用力", ["一只蚂蚁背回去的", "等风吹进洞的", "用车拉回去的"], "大家分工合作，一起用力。"],
+      ["这个故事告诉我们什么道理？", "团结起来力量大", ["下雨天不要出门", "饼干很好吃", "蚂蚁跑得快"], "结尾点明：团结起来，力量真大。"]
+    ] },
+  { title: "爱护小树苗", text: "春天，学校组织同学们在校园里种树。小明挖坑，小红扶着树苗，小刚提水浇灌。大家忙得满头大汗，终于把小树苗种好了。老师说：「小树苗就像你们一样，需要阳光和雨露，也需要大家的爱护。」从那以后，同学们轮流给小树苗浇水、松土，还给它挂上了一块小牌子，上面写着：「请爱护我，我会长成大树，为你遮阴。」",
+    qs: [
+      ["同学们是怎样种树的？", "小明挖坑，小红扶苗，小刚浇水", ["老师一个人种的", "买来现成的大树", "把树苗扔在地上"], "大家分工合作种树。"],
+      ["小牌子上写的话是什么意思？", "希望大家爱护小树，它长大后能为大家遮阴", ["小树会说话", "不许靠近小树", "小树已经是大树了"], "爱护小树，它长大后回报大家。"],
+      ["老师为什么说小树苗像同学们？", "都需要阳光雨露和大家的爱护才能成长", ["小树和同学一样高", "小树会读书", "同学会开花"], "成长需要呵护。"]
+    ] },
+  { title: "聪明的乌鸦", text: "一只乌鸦口渴了，到处找水喝。它看见一个瓶子，瓶子里有半瓶水，可是瓶口太小，乌鸦的嘴伸不进去，喝不着水。乌鸦想了想，看见旁边有许多小石子。它一颗一颗地把石子衔起来，投进瓶子里。瓶子里的水慢慢升高了，最后升到了瓶口。乌鸦终于喝到了水，高兴地飞走了。遇到困难时，动脑筋想办法，就能解决问题。",
+    qs: [
+      ["乌鸦为什么喝不着水？", "瓶口太小，嘴伸不进去", ["瓶子里没有水", "水太烫了", "乌鸦不会飞"], "瓶里有半瓶水，但瓶口太小。"],
+      ["乌鸦用什么办法喝到了水？", "把小石子投进瓶子，让水位升高", ["把瓶子推倒", "用吸管吸", "等下雨"], "石子占了地方，水位升高。"],
+      ["这个故事告诉我们什么？", "遇到困难要动脑筋想办法", ["乌鸦喜欢石子", "口渴了要飞走", "瓶子不能装水"], "动脑筋就能解决问题。"]
+    ] },
+  { title: "秋天的果园", text: "秋天到了，果园里热闹极了。红红的苹果像小灯笼一样挂满枝头，黄澄澄的梨子你挤我碰，争着要人们去摘呢！葡萄架上，一串串紫色的葡萄像珍珠一样闪闪发亮。果农伯伯脸上笑开了花，他说：「今年又是一个丰收年！」小朋友们提着篮子，在果园里跑来跑去，笑声传得很远很远。",
+    qs: [
+      ["文中把苹果比作什么？", "小灯笼", ["珍珠", "星星", "太阳"], "「红红的苹果像小灯笼一样」。"],
+      ["文中把葡萄比作什么？", "珍珠", ["灯笼", "月亮", "宝石花"], "「一串串紫色的葡萄像珍珠一样」。"],
+      ["果农伯伯为什么笑开了花？", "今年水果丰收了", ["小朋友来了", "天气很好", "果园很热闹"], "他说今年又是一个丰收年。"]
+    ] }
+];
+var ZH_TALK = [
+  ["口语交际：同学不小心踩了你的脚，连声说对不起，你应该怎样回答？", "没关系，你也不是故意的。", ["你走路不长眼睛啊！", "哼，我不原谅你。", "你赔我一双新鞋！"], "宽容大度，说话得体。"],
+  ["口语交际：想借同桌的橡皮，应该怎样说？", "你好，我的橡皮不见了，能借你的用一下吗？", ["把橡皮给我！", "橡皮，拿来。", "你不借我就不跟你玩了。"], "请求别人帮忙要有礼貌。"],
+  ["口语交际：客人到家里做客，你应该怎样招呼？", "叔叔阿姨好，请进屋坐，我给你们倒水。", ["你们来干什么？", "自己找地方坐吧。", "我正忙着玩游戏呢。"], "待客要热情有礼貌。"],
+  ["口语交际：小组讨论时，同学的想法和你不一样，你应该？", "你的想法有道理，我的想法是这样的……", ["你说得不对，听我的！", "我不跟你讨论了。", "随便吧，反正我不管。"], "讨论要尊重别人，表达自己的想法。"],
+  ["习作素材：写秋天的落叶，哪句描写最生动？", "金黄的落叶像一只只蝴蝶，在空中翩翩起舞。", ["树叶掉下来了。", "秋天有树叶。", "落叶是黄色的。"], "用比喻，描写更生动。"],
+  ["习作素材：写妈妈的笑容，哪句最好？", "妈妈的笑容像春天的阳光，温暖极了。", ["妈妈笑了。", "妈妈有笑容。", "妈妈笑的时候有牙齿。"], "比喻让句子更美。"],
+  ["习作素材：作文开头写「我的好朋友」，哪句最吸引人？", "他个子不高，却跑得比风还快，他就是我的好朋友小杰。", ["我有一个好朋友。", "我的好朋友是小杰，他是男生。", "今天我写我的好朋友。"], "抓住特点开头，更吸引人。"],
+  ["好词积累：「形容读书很认真」可以用哪个词？", "专心致志", ["三心二意", "东张西望", "粗心大意"], "专心致志就是非常专心。"],
+  ["好词积累：「形容景色非常美」可以用哪个词？", "风景如画", ["乌烟瘴气", "乱七八糟", "冷冷清清"], "风景如画形容景色像画一样美。"],
+  ["好句积累：哪句是写春天的？", "春风拂面，柳树抽出了嫩绿的新芽。", ["雪花纷纷扬扬地飘落下来。", "知了在树上不停地叫着。", "枫叶红得像一团火。"], "柳树发芽是春天的景象。"]
+];
+
+function zq(unit, kind, diff, o) {
+  o.subject = "zh"; o.unit = unit; o.kind = kind; o.diff = diff; o.type = "zh";
+  o.label = o.label || "语文题";
+  if (!o.answerText) o.answerText = String(o.answer);
+  return o;
+}
+function genZh(unit, kind, diff) {
+  if (unit === 0) {
+    var ch = rpick(ZH_CHARS);
+    if (kind === "pinyin") {
+      var wrongs = shuffle(ZH_CHARS.filter(function (x) { return x[1] !== ch[1]; })).slice(0, 3).map(function (x) { return x[1]; });
+      return zq(unit, kind, diff, { label: "生字读音", speakText: ch[0],
+        prompt: "「<b>" + ch[0] + "</b>」的正确读音是？（组词：" + ch[2] + "）",
+        answer: ch[1], options: strOpts(ch[1], wrongs),
+        hints: ["先想想它常组的词：「" + ch[2] + "」，读一读这个词。",
+          "这个字是" + ch[5] + "。",
+          "读音的声母是 " + ch[1].replace(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g, function (m) { return { ā: "a", á: "a", ǎ: "a", à: "a", ē: "e", é: "e", ě: "e", è: "e", ī: "i", í: "i", ǐ: "i", ì: "i", ō: "o", ó: "o", ǒ: "o", ò: "o", ū: "u", ú: "u", ǔ: "u", ù: "u", ǖ: "ü", ǘ: "ü", ǚ: "ü", ǜ: "ü" }[m]; }).charAt(0) + " 开头。"],
+        explain: ["「" + ch[0] + "」组词「" + ch[2] + "」，读作 " + ch[1] + "。",
+          "它是" + ch[5] + "，记住偏旁能帮你记读音和意思。"] });
+    }
+    if (kind === "word") {
+      var others = shuffle(ZH_CHARS.filter(function (x) { return x[0] !== ch[0] && x[0] !== ch[3]; })).slice(0, 2);
+      var wrongWords = [ch[3] + ch[2].slice(1)].concat(others.map(function (x) { return x[2]; }));
+      return zq(unit, kind, diff, { label: "生字组词", speakText: ch[2],
+        prompt: "用「<b>" + ch[0] + "</b>」组词，哪个正确？",
+        answer: ch[2], options: strOpts(ch[2], wrongWords),
+        hints: ["想想「" + ch[0] + "」的意思，它是" + ch[5] + "。",
+          "小心形近字「" + ch[3] + "」，别把它们弄混。",
+          "正确的词读作 " + ch[1] + " 开头。"],
+        explain: ["「" + ch[0] + "」" + ch[5] + "，组词「" + ch[2] + "」。",
+          "形近字「" + ch[3] + "」长得很像，要看清偏旁再选。"] });
+    }
+    /* 形近字填空 */
+    var sentence = ch[4].replace("_", '<span class="blank">?</span>');
+    return zq(unit, kind, diff, { label: "形近字辨析", speakText: ch[4].replace("_", ch[0]),
+      prompt: sentence + "<br>空里应该填哪个字？",
+      answer: ch[0], options: strOpts(ch[0], [ch[3]].concat(shuffle(ZH_CHARS).slice(0, 2).map(function (x) { return x[0]; }))),
+      hints: ["读一读整句话，想想这里需要什么意思的字。",
+        "这个字是" + ch[5] + "。",
+        "它和「" + ch[3] + "」长得很像，但偏旁不一样。"],
+      explain: ["这句话里需要「" + ch[0] + "」，组词「" + ch[2] + "」。",
+        "「" + ch[0] + "」" + ch[5] + "；「" + ch[3] + "」偏旁不同，意思也不同，别混淆。"] });
+  }
+  if (unit === 1) {
+    if (kind === "syn") {
+      var sy = rpick(ZH_SYN);
+      return zq(unit, kind, diff, { label: sy[0], prompt: "「" + sy[1] + "」的" + sy[0] + "是？",
+        answer: sy[2], options: strOpts(sy[2], sy[3]),
+        hints: [sy[0] === "近义词" ? "找意思相近的词。" : "找意思相反的词。",
+          "把「" + sy[1] + "」放进一句话里想想它的意思。",
+          "正确答案和「" + sy[2].charAt(0) + "」字有关。"],
+        explain: ["「" + sy[1] + "」和「" + sy[2] + "」是" + sy[0] + "。"] });
+    }
+    var id = rpick(ZH_IDIOMS);
+    if (kind === "idiomfill") {
+      return zq(unit, kind, diff, { label: "成语填空", speakText: id[0],
+        prompt: id[3].replace("_", '<span class="blank">?</span>') + "<br>空里填哪个字？",
+        answer: id[1], options: strOpts(id[1], shuffle(ZH_CHARS).slice(0, 3).map(function (x) { return x[0]; })),
+        hints: ["先想想这个成语的意思：" + id[2] + "。",
+          "成语是「" + id[0].replace(id[1], "？") + "」，读一读顺不顺。",
+          "这个字读作成语里缺的那个音。"],
+        explain: ["成语「" + id[0] + "」的意思是：" + id[2] + "。",
+          "所以空里填「" + id[1] + "」。"] });
+    }
+    var wrongMean = shuffle(ZH_IDIOMS.filter(function (x) { return x[0] !== id[0]; })).slice(0, 3).map(function (x) { return x[2]; });
+    return zq(unit, kind, diff, { label: "成语意思", speakText: id[0],
+      prompt: "成语「<b>" + id[0] + "</b>」是什么意思？",
+      answer: id[2], options: strOpts(id[2], wrongMean),
+      hints: ["拆开想想每个字的意思，再合起来。",
+        "想想它常用来形容什么场面。",
+        "和「" + id[2].slice(0, 4) + "」有关。"],
+      explain: ["「" + id[0] + "」的意思是：" + id[2] + "。",
+        "例句：" + id[3].replace("_", id[1])] });
+  }
+  if (unit === 2) {
+    var poem = rpick(ZH_POEMS);
+    var poemHTML = '<div class="poem-box">《' + poem.title + '》<br>' + poem.lines.join("，<br>") + "。</div>";
+    if (kind === "author") {
+      var wrongA = shuffle(ZH_POEMS.filter(function (x) { return x.author !== poem.author; })).slice(0, 3)
+        .map(function (x) { return x.dynasty + "代 · " + x.author; });
+      return zq(unit, kind, diff, { label: "古诗作者", speakText: poem.title + "，" + poem.lines.join("，"),
+        prompt: "《" + poem.title + "》的作者是谁？是哪个朝代的？",
+        answer: poem.dynasty + "代 · " + poem.author, options: strOpts(poem.dynasty + "代 · " + poem.author, wrongA),
+        hints: ["先背一背这首诗：" + poem.lines[0] + "……",
+          "想想课本里这首诗题目下面写的名字。",
+          "作者名字里有「" + poem.author.charAt(0) + "」字。"],
+        explain: ["《" + poem.title + "》是" + poem.dynasty + "代诗人" + poem.author + "写的。",
+          "全诗是：" + poem.lines.join("，") + "。"] });
+    }
+    if (kind === "meaning") {
+      var li = ri(0, 3);
+      var wrongM = shuffle(ZH_POEMS.filter(function (x) { return x.title !== poem.title; })).slice(0, 3)
+        .map(function (x) { return x.lineMean[ri(0, 3)]; });
+      return zq(unit, kind, diff, { label: "诗意理解", speakText: poem.lines[li],
+        prompt: "《" + poem.title + "》中「<b>" + poem.lines[li] + "</b>」是什么意思？",
+        answer: poem.lineMean[li], options: strOpts(poem.lineMean[li], wrongM),
+        hints: ["逐字想想：这句诗里写了什么景物？",
+          "结合整首诗的画面来理解。",
+          "和「" + poem.lineMean[li].slice(0, 4) + "」有关。"],
+        explain: ["「" + poem.lines[li] + "」的意思是：" + poem.lineMean[li] + "。",
+          "整首诗的意思：" + poem.meaning] });
+    }
+    /* 填空：缺一句 */
+    var miss = ri(0, 3);
+    var shown = poem.lines.map(function (l, i) { return i === miss ? '<span class="blank">？？？？？</span>' : l; }).join("，<br>");
+    var wrongL = shuffle(ZH_POEMS.filter(function (x) { return x.title !== poem.title; })).slice(0, 3)
+      .map(function (x) { return x.lines[ri(0, 3)]; });
+    return zq(unit, kind, diff, { label: "古诗填空", speakText: poem.title,
+      figure: '<div class="poem-box">《' + poem.title + '》<br>' + shown + "。</div>",
+      prompt: "把这首诗补充完整，空里是哪一句？",
+      answer: poem.lines[miss], options: strOpts(poem.lines[miss], wrongL),
+      hints: ["先在心里把整首诗背一遍。",
+        miss === 0 ? "这是第一句，想想诗的开头。" : "上一句是「" + poem.lines[miss - 1] + "」，下一句接着背。",
+        "这一句里有「" + poem.lines[miss].charAt(0) + "」字开头。"],
+      explain: ["《" + poem.title + "》全诗：" + poem.lines.join("，") + "。",
+        "空里是「" + poem.lines[miss] + "」，意思是：" + poem.lineMean[miss] + "。"] });
+  }
+  if (unit === 3) {
+    var pool = ZH_SENT.filter(function (x) { return x[0] === kind; });
+    var sq = rpick(pool.length ? pool : ZH_SENT);
+    return zq(unit, kind, diff, { label: "句子题", prompt: sq[1],
+      answer: sq[2], options: strOpts(sq[2], sq[3]),
+      hints: ["先读题，弄清要做什么：扩句、缩句、改病句还是换句式？",
+        sq[4].slice(0, 12) + "……",
+        "正确答案开头是「" + sq[2].slice(0, 3) + "」。"],
+      explain: [sq[4], "所以选「" + sq[2] + "」。"] });
+  }
+  if (unit === 4) {
+    /* 阅读：desc 带 passageIdx/qIdx 时用指定，否则随机 */
+    return genReading(diff);
+  }
+  var tq = rpick(ZH_TALK);
+  return zq(unit, kind, diff, { label: "口语交际与习作", prompt: tq[0],
+    answer: tq[1], options: strOpts(tq[1], tq[2]),
+    hints: ["想想在这种场合，怎样说才有礼貌、得体。",
+      tq[3].slice(0, 10) + "……",
+      "正确答案开头是「" + tq[1].slice(0, 3) + "」。"],
+    explain: [tq[3], "所以选「" + tq[1] + "」。"] });
+}
+function genReading(diff, pIdx, qIdx) {
+  var p = ZH_PASSAGES[typeof pIdx === "number" ? pIdx % ZH_PASSAGES.length : ri(0, ZH_PASSAGES.length - 1)];
+  var qi = typeof qIdx === "number" ? qIdx % p.qs.length : ri(0, p.qs.length - 1);
+  var qq = p.qs[qi];
+  return zq(4, "reading", diff, { label: "阅读理解 · 第" + (qi + 1) + "问",
+    passage: p, prompt: qq[0],
+    answer: qq[1], options: strOpts(qq[1], qq[2]),
+    hints: ["回到短文里找一找，答案就藏在文中。",
+      "找到和问题有关的句子，仔细读一读。",
+      "文中说：" + qq[3]],
+    explain: [qq[3], "所以选「" + qq[1] + "」。"] });
+}
+var ZH_KINDS = [
+  ["pinyin", "word", "shape"],
+  ["idiomfill", "meaning", "syn"],
+  ["fill", "meaning", "author"],
+  ["expand", "shrink", "sick", "punct", "ba"],
+  ["reading"],
+  ["talk"]
+];
+
+
+/* ---------- 三科战斗引擎 ---------- */
+function materialize(desc) {
+  var diff = desc.diff || curDiff();
+  var q;
+  if (desc.subject === "math") q = genMath(desc.unit, desc.kind, diff);
+  else if (desc.kind === "reading") q = genReading(diff, desc.pIdx, desc.qIdx);
+  else q = genZh(desc.unit, desc.kind, diff);
+  q.isVariant = !!desc.isVariant;
+  q.variantDepth = desc.variantDepth || 0;
+  q.wrongKey = desc.wrongKey || null;
+  q.retry = !!desc.isVariant;
+  return q;
+}
+function subjectQueue(subj, unitIdx, mode) {
+  var q = [], i;
+  if (mode === "word") {
+    for (i = 0; i < 8; i++) q.push({ gen: 1, subject: "math", unit: 2, kind: "word" });
+    return q;
+  }
+  if (mode === "speed") {
+    var speedKinds = [[2, "oral"], [4, "oral"], [2, "calc"], [4, "calc"], [2, "vertical"], [4, "trial"], [2, "estimate"], [4, "check"], [2, "calc"], [4, "calc"]];
+    return speedKinds.map(function (k) { return { gen: 1, subject: "math", unit: k[0], kind: k[1] }; });
+  }
+  if (subj === "zh" && unitIdx === 4) {
+    var p1 = ri(0, ZH_PASSAGES.length - 1), p2 = (p1 + ri(1, ZH_PASSAGES.length - 1)) % ZH_PASSAGES.length;
+    [p1, p2].forEach(function (pi) {
+      for (var j = 0; j < 3; j++) q.push({ gen: 1, subject: "zh", unit: 4, kind: "reading", pIdx: pi, qIdx: j });
+    });
+    q.push({ gen: 1, subject: "zh", unit: 0, kind: "shape" });
+    q.push({ gen: 1, subject: "zh", unit: 1, kind: "meaning" });
+    q.push({ gen: 1, subject: "zh", unit: 4, kind: "reading", pIdx: (p2 + 1) % ZH_PASSAGES.length, qIdx: 2 });
+    return q;
+  }
+  var kinds = subj === "math" ? MATH_KINDS[unitIdx] : ZH_KINDS[unitIdx];
+  /* 错题复现：把未毕业错题的同类题塞进队列前面 */
+  var wrongMap = subj === "math" ? save.mathWrong : save.zhWrong;
+  var wrongKinds = Object.keys(wrongMap).filter(function (k) {
+    return wrongMap[k].unit === unitIdx && (wrongMap[k].streak || 0) < 2;
+  }).slice(0, 2);
+  wrongKinds.forEach(function (k) {
+    q.push({ gen: 1, subject: subj, unit: unitIdx, kind: wrongMap[k].kind, wrongKey: k });
+  });
+  var pool = shuffle(kinds.slice());
+  var total = 10;
+  for (i = q.length; i < total; i++) {
+    q.push({ gen: 1, subject: subj, unit: unitIdx, kind: pool[i % pool.length] });
+  }
+  /* 第一题热身用简单题型，最后一题 BOSS 稍难 */
+  return q;
+}
+function startSubjectBattle(subj, unitIdx, mode, customQueue) {
+  var u = subjectUnits(subj)[unitIdx];
+  var queue = customQueue || subjectQueue(subj, unitIdx, mode);
+  B = {
+    subject: subj, unitObj: u, unitIdx: unitIdx, queue: queue, idx: 0,
+    kidHP: 100, monHP: 100, streak: 0, wrongStreak: 0,
+    coinsGain: 0, firstTotal: 0, firstCorrect: 0, kills: 0, crits: 0,
+    results: [], requeued: {}, locked: false, finished: false, aiming: false,
+    airdropUsed: false, bossAnnounced: false, qStart: 0, hintLevel: 0,
+    zoneTimer: null, zoneLeft: 0, zoneTotal: 0, aim: null, rankBefore: currentRank().idx,
+    recUnit: recUnitFor(subj)
+  };
+  $("battle-title").textContent = SUBJECT_META[subj].name + SUBJECT_META[subj].place + " " + (unitIdx + 1) + " · " + u.en;
+  $("monster-name").textContent = u.monster;
+  $("fighter-mon").classList.remove("boss");
+  $("kid-art").innerHTML = soldierSVG();
+  $("mon-art").innerHTML = monsterSVG(u);
+  $("mon-art").className = "bob slow";
+  $("kid-art").className = "bob";
+  updateHP(); hideCombo(); updateCardsLine();
+  showScreen("screen-battle");
+  renderQuestion();
+}
+function recordSubjectAnswer(q, correct) {
+  var stats = subjectStatsMap(q.subject);
+  if (!stats[q.unit]) stats[q.unit] = { r: 0, t: 0 };
+  stats[q.unit].t++; if (correct) stats[q.unit].r++;
+  var wrongMap = q.subject === "math" ? save.mathWrong : save.zhWrong;
+  if (correct) {
+    if (q.wrongKey && wrongMap[q.wrongKey]) {
+      wrongMap[q.wrongKey].streak = (wrongMap[q.wrongKey].streak || 0) + 1;
+      if (wrongMap[q.wrongKey].streak >= 2) {
+        delete wrongMap[q.wrongKey];
+        setTimeout(function () { toast("这道错题连对 2 次，从错题本毕业啦！", 2400); }, 600);
+      }
+    }
+  } else {
+    var key = q.subject + "-" + q.unit + "-" + q.kind + "-" + q.prompt.replace(/<[^>]+>/g, "").slice(0, 40);
+    q.wrongKey = key;
+    if (wrongMap[key]) { wrongMap[key].count++; wrongMap[key].streak = 0; }
+    else wrongMap[key] = { unit: q.unit, kind: q.kind, count: 1, streak: 0,
+      prompt: q.prompt.replace(/<[^>]+>/g, ""), answer: q.answerText || q.answer };
+  }
+}
+
+/* ---------- 数学/语文题目渲染 ---------- */
+function renderSubjectQ(q) {
+  var quiz = $("quiz");
+  var head = qHead(q, q.label + (q.isVariant ? " · 同类重试" : ""));
+  var body = "";
+  if (q.passage) {
+    body += '<div class="passage"><div class="p-title">《' + esc(q.passage.title) + '》</div>' + esc(q.passage.text) + "</div>";
+  }
+  body += '<div class="q-main">';
+  if (q.figure) body += '<div class="q-figure">' + q.figure + "</div>";
+  body += '<div class="q-prompt">' + q.prompt + "</div>";
+  if (q.speakText) body += '<button type="button" class="btn-hint" id="btn-zh-speak">点我听朗读</button>';
+  body += '<div class="hint-text" id="hint-text"></div></div>';
+  if (q.input === "pad") {
+    body += '<div class="pad-wrap"><div class="pad-display" id="pad-display"><span class="pad-ph">点下面的数字键盘输入答案</span></div>'
+      + '<div class="numpad" id="numpad">'
+      + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "删", "0", "确定"].map(function (k) {
+          var cls = k === "删" ? "pad-key pad-del" : k === "确定" ? "pad-key pad-ok" : "pad-key";
+          return '<button type="button" class="' + cls + '" data-key="' + k + '">' + k + "</button>";
+        }).join("")
+      + "</div></div>";
+  } else if (q.input === "steps") {
+    body += '<div id="steps-area"></div>';
+  } else {
+    body += '<div class="reply-opts">' + q.options.map(function (o) {
+      return '<button type="button" class="reply-opt" data-val="' + esc(o) + '">' + esc(o) + "</button>";
+    }).join("") + "</div>";
+  }
+  quiz.innerHTML = head + body + '<div class="feedback" id="feedback"></div>';
+  var sp = $("btn-zh-speak");
+  if (sp) sp.addEventListener("click", function () { speakChinese(q.speakText); });
+  if (q.input === "pad") bindPad(q);
+  else if (q.input === "steps") renderSteps(q, 0);
+  else bindReplyOpts(q, q.answer);
+}
+function bindPad(q) {
+  var val = "";
+  var disp = $("pad-display");
+  function paint() {
+    disp.innerHTML = val ? esc(fmtNum(Number(val))) : '<span class="pad-ph">点下面的数字键盘输入答案</span>';
+  }
+  $("numpad").querySelectorAll("[data-key]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (B.locked) return;
+      var k = btn.getAttribute("data-key");
+      if (k === "删") { val = val.slice(0, -1); sfxClick(); paint(); return; }
+      if (k === "确定") {
+        if (!val) { toast("先输入答案，再点确定哦"); return; }
+        if (String(Number(val)) === String(Number(q.answer))) {
+          disp.style.background = "#0d7a3e"; onCorrect(q);
+        } else {
+          disp.style.background = "#c23a26"; onWrong(q);
+        }
+        return;
+      }
+      if (val.length < 12) { val += k; sfxClick(); buzz(10); paint(); }
+    });
+  });
+}
+/* 应用题/阅读分步对话 */
+function renderSteps(q, stepIdx) {
+  var area = $("steps-area");
+  if (!area) return;
+  if (stepIdx >= q.steps.length) { onCorrect(q); return; }
+  var st = q.steps[stepIdx];
+  var opts = shuffle([st.right].concat(st.wrong));
+  area.innerHTML =
+    '<div class="chat-log" id="steps-log"></div>'
+    + '<div class="reply-area"><div class="reply-title">队友小杰问你：' + esc(st.ask) + "</div>"
+    + '<div class="reply-opts">' + opts.map(function (o) {
+        return '<button type="button" class="reply-opt" data-val="' + esc(o) + '">' + esc(o) + "</button>";
+      }).join("") + "</div></div>";
+  var log = $("steps-log");
+  q.steps.slice(0, stepIdx).forEach(function (s) {
+    log.innerHTML += tutorBubble("小杰", s.praise, false) + tutorBubble("我", s.right, true);
+  });
+  area.querySelectorAll(".reply-opt").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (B.locked) return;
+      if (btn.getAttribute("data-val") === st.right) {
+        btn.classList.add("correct"); sfxCoin(); buzz(30);
+        area.querySelectorAll(".reply-opt").forEach(function (b) { b.disabled = true; });
+        setTimeout(function () { if (!B.finished) renderSteps(q, stepIdx + 1); }, 650);
+      } else {
+        btn.classList.add("wrong"); btn.disabled = true; sfxWrong(); buzz(50);
+        var log2 = $("steps-log");
+        if (log2 && !log2.querySelector(".step-help")) {
+          log2.innerHTML += '<div class="step-help">' + tutorBubble("小杰", "这一步再想想：" + st.help, false) + "</div>";
+        }
+        /* 分步答错不直接判错，给机会改；但记一次求助 */
+        q.stepMistakes = (q.stepMistakes || 0) + 1;
+        if (q.stepMistakes >= 3) { onWrong(q); }
+      }
+    });
+  });
+}
+
+/* ---------- 对话式辅导：我不会三级提示 ---------- */
+function tutorBubble(name, text, kid) {
+  return '<div class="chat-row' + (kid ? " kid" : "") + '">'
+    + '<div class="chat-avatar" style="background:' + (kid ? "#3ecf6e" : "#f2761d") + '">' + esc(name) + "</div>"
+    + '<div class="bubble' + (kid ? "" : " hint-bubble") + '"><div class="b-name">' + esc(kid ? "我" : "队友小杰") + "</div>"
+    + '<div class="b-en" style="font-size:clamp(19px,3.4vw,24px);">' + esc(text) + "</div></div></div>";
+}
+function hintsFor(q) {
+  if (q.hints && q.hints.length) return q.hints;
+  /* 英语题提示 */
+  if (q.type === "spell") return [
+    "先听一听发音，想想这个词的意思是「" + q.zh + "」。",
+    "第一个字母是 " + q.en.charAt(0).toUpperCase() + "，一共有 " + q.en.length + " 个字母。",
+    "拼写骨架：" + hintFor(q) + "，照着骨架把字母摆好。"];
+  if (q.type === "sentence" || q.type === "dialogue") return [
+    "想想句型：" + (q.pattern || "先看中文意思，再想英文怎么说") + "。",
+    q.hint || ("这句话的意思是「" + q.zh + "」，开头是 " + q.en.split(/\s+/)[0] + "。"),
+    "骨架提示：" + hintFor(q) + "。"];
+  if (q.type === "listen") return [
+    "再听一遍发音，抓住第一个音。",
+    "这个词的首字母是 " + q.en.charAt(0).toUpperCase() + "。",
+    "骨架提示：" + hintFor(q) + "。"];
+  return [
+    "想想这个词在课本里出现过吗？和什么有关？",
+    "首字母是 " + q.en.charAt(0).toUpperCase() + "，意思和「" + q.zh.charAt(0) + "」有关。",
+    "骨架提示：" + hintFor(q) + "。"];
+}
+function attachTutor(q) {
+  var quiz = $("quiz");
+  if (!quiz || $("tutor-box")) return;
+  var box = document.createElement("div");
+  box.className = "tutor-box"; box.id = "tutor-box";
+  box.innerHTML = '<div class="tutor-head"><span class="th-title">队友小杰陪你打</span>'
+    + '<button type="button" class="btn-dunno" id="btn-dunno">我不会</button></div>'
+    + '<div class="tutor-log" id="tutor-log"></div>';
+  quiz.appendChild(box);
+  var btn = $("btn-dunno");
+  btn.addEventListener("click", function () {
+    if (B.locked || B.finished) return;
+    var hints = hintsFor(q);
+    if (B.hintLevel >= hints.length) return;
+    if (B.hintLevel === 0) {
+      /* 求助时毒圈暂停，鼓励开口问 */
+      stopZone();
+      $("zone-label").textContent = "小杰讲解中，毒圈暂停";
+      $("zone-bar").classList.add("safe");
+      $("poison-ring").classList.add("safe");
+    }
+    var text = hints[B.hintLevel];
+    B.hintLevel++;
+    save.tutor.hints++;
+    if (q.subject === "math") save.tutor.hintMath++;
+    else if (q.subject === "zh") save.tutor.hintZh++;
+    else save.tutor.hintEn++;
+    persist();
+    var log = $("tutor-log");
+    log.innerHTML += tutorBubble("我", B.hintLevel === 1 ? "小杰，这题我不会……" : "还是没懂，再提示一点？", true)
+      + tutorBubble("小杰", "第" + B.hintLevel + "级提示：" + text, false);
+    sfxClick(); buzz(25);
+    if (q.subject === "zh" || q.subject === "math") speakChinese(text);
+    if (B.hintLevel >= hints.length) { btn.textContent = "提示给完啦，加油！"; btn.disabled = true; }
+    else btn.textContent = "我还是不会";
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+
+/* ---------- 答错讲解 + 同类变式 ---------- */
+function explainFor(q) {
+  if (q.explain && q.explain.length) return q.explain;
+  if (q.type === "spell") return [
+    "这个词是 " + q.en + "，意思是「" + q.zh + "」。",
+    "拆开记：" + q.en.split("").join(" - ") + "，一共 " + q.en.length + " 个字母。",
+    "跟着读一遍，再来一道同类题试试。"];
+  if (q.type === "sentence" || q.type === "dialogue") return [
+    "正确说法是：" + q.en,
+    "意思是「" + q.zh + "」。" + (q.pattern ? "句型是 " + q.pattern + "。" : ""),
+    q.hint ? "记住：" + q.hint + "。" : "把这句读出声，再来一道同类题。"];
+  return [
+    q.en + " 的意思是「" + q.zh + "」。",
+    "首字母是 " + q.en.charAt(0).toUpperCase() + "，拼写是 " + q.en.split("").join("-") + "。",
+    "读一遍发音，记住它，再来一道同类题。"];
+}
+function makeVariant(q) {
+  var depth = (q.variantDepth || 0) + 1;
+  if (depth > 2) return null; /* 最多重试两次，避免卡关 */
+  if (q.subject) {
+    return { gen: 1, subject: q.subject, unit: q.unit, kind: q.kind,
+      isVariant: true, variantDepth: depth, wrongKey: q.wrongKey,
+      diff: depth >= 2 ? 1 : undefined,
+      pIdx: q.passage ? ZH_PASSAGES.indexOf(q.passage) : undefined,
+      qIdx: undefined };
+  }
+  var v;
+  if (q.type === "sentence") v = Object.assign({}, q, { sub: "fill" });
+  else if (q.type === "dialogue") v = Object.assign({}, q, { sub: "choose" });
+  else if (q.type === "spell") v = Object.assign({}, q, { type: "word", sub: "a" });
+  else v = Object.assign({}, q, { type: "word", sub: q.sub === "a" ? "b" : "a" });
+  v.isVariant = true; v.variantDepth = depth; v.retry = true;
+  return v;
+}
+function showExplanation(q, onDone) {
+  save.tutor.explains++; persist();
+  var steps = explainFor(q);
+  var quiz = $("quiz");
+  var old = $("explain-box");
+  if (old) old.remove();
+  var box = document.createElement("div");
+  box.className = "explain-box"; box.id = "explain-box";
+  var hasVariant = B.queue[B.idx + 1] && B.queue[B.idx + 1].isVariant;
+  box.innerHTML = "<h3>队友小杰给你讲一讲</h3>"
+    + '<div id="explain-steps"></div>'
+    + '<div class="explain-btns">'
+    + '<button type="button" class="btn-big btn-map" id="btn-explain-again">再讲一遍</button>'
+    + '<button type="button" class="btn-big btn-next" id="btn-explain-ok">'
+    + (hasVariant ? "懂了，来道同类题！" : "懂了，继续战斗！") + "</button></div>";
+  quiz.appendChild(box);
+  function playSteps() {
+    var mount = $("explain-steps");
+    mount.innerHTML = "";
+    steps.forEach(function (st, i) {
+      setTimeout(function () {
+        if (!$("explain-steps")) return;
+        var d = document.createElement("div");
+        d.className = "explain-step";
+        d.innerHTML = '<span class="es-num">' + (i + 1) + "</span><span>" + esc(st) + "</span>";
+        mount.appendChild(d);
+        sfxClick();
+      }, i * 650);
+    });
+    if (q.subject) speakChinese(steps.join("。"));
+    else speak(q.en);
+  }
+  playSteps();
+  $("btn-explain-again").addEventListener("click", function () { sfxClick(); playSteps(); });
+  $("btn-explain-ok").addEventListener("click", function () {
+    sfxClick(); buzz(30);
+    box.remove();
+    if (onDone) onDone();
+  });
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ---------- 错题本分栏 ---------- */
+var bookTab = "en";
+function renderWrongBook(tab) {
+  bookTab = tab || bookTab;
+  document.querySelectorAll("[data-booktab]").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-booktab") === bookTab);
+    b.onclick = function () { sfxClick(); renderWrongBook(b.getAttribute("data-booktab")); };
+  });
+  var list = $("wrong-list"), tools = $("book-tools");
+  if (bookTab === "en") {
+    var keys = Object.keys(save.wrong).sort(function (a, b) { return save.wrong[b].count - save.wrong[a].count; });
+    var skeys = Object.keys(save.sentWrong).sort(function (a, b) { return save.sentWrong[b].count - save.sentWrong[a].count; });
+    if (!keys.length && !skeys.length) {
+      list.innerHTML = '<div class="book-empty">英语错题本是空的，太厉害啦！<br>继续保持，全对通关！</div>';
+      tools.style.display = "none"; return;
+    }
+    tools.style.display = "flex";
+    list.innerHTML = keys.map(function (en) {
+      var w = save.wrong[en], ws = save.wordStats[en] || {};
+      return '<button type="button" class="wrong-row" data-word="' + esc(en) + '">'
+        + '<span class="w-spk">' + speakerSVG() + "</span>"
+        + '<span class="w-en">' + esc(en) + '</span><span class="w-zh">' + esc(w.zh) + "</span>"
+        + '<span class="w-count">错了 ' + w.count + " 次 · 已连对 " + (ws.streak || 0) + "/2</span></button>";
+    }).join("") + skeys.map(function (en) {
+      var w = save.sentWrong[en], ss = save.sentStats[en] || {};
+      return '<button type="button" class="wrong-row" data-word="' + esc(en) + '">'
+        + '<span class="w-spk">' + speakerSVG() + "</span>"
+        + '<span class="w-main"><span class="w-q">' + esc(en) + '</span><br><span class="w-a">' + esc(w.zh || "") + "</span></span>"
+        + '<span class="w-count">错句 · 错了 ' + w.count + " 次 · 已连对 " + (ss.streak || 0) + "/2</span></button>";
+    }).join("");
+    list.querySelectorAll("[data-word]").forEach(function (row) {
+      row.addEventListener("click", function () { speak(row.getAttribute("data-word")); });
+    });
+    var clearBtn = $("btn-clear-book");
+    clearBtn.textContent = "清空英语错题本";
+    clearBtn.onclick = function () {
+      if (clearBtn.textContent === "清空英语错题本") {
+        clearBtn.textContent = "真的要清空吗？再点一次确认";
+        setTimeout(function () { clearBtn.textContent = "清空英语错题本"; }, 3000);
+      } else { save.wrong = {}; save.sentWrong = {}; persist(); renderWrongBook("en"); toast("英语错题本清空啦！"); }
+    };
+    return;
+  }
+  var subj = bookTab, map = subj === "math" ? save.mathWrong : save.zhWrong;
+  var units = subjectUnits(subj);
+  var wkeys = Object.keys(map).sort(function (a, b) { return map[b].count - map[a].count; });
+  if (!wkeys.length) {
+    list.innerHTML = '<div class="book-empty">' + SUBJECT_META[subj].name + '错题本是空的，太厉害啦！<br>去打一关，错题会自动记到这里。</div>';
+    tools.style.display = "none"; return;
+  }
+  tools.style.display = "flex";
+  list.innerHTML = wkeys.map(function (k) {
+    var w = map[k];
+    return '<div class="wrong-row"><span class="w-main">'
+      + '<span class="w-q">' + esc(w.prompt) + "</span><br>"
+      + '<span class="w-a">正确答案：' + esc(w.answer) + " · " + esc(units[w.unit].en) + "</span></span>"
+      + '<span class="w-count">错了 ' + w.count + " 次 · 已连对 " + (w.streak || 0) + '/2</span>'
+      + '<button type="button" class="btn-retry" data-retry="' + esc(k) + '">重练同类题</button></div>';
+  }).join("");
+  list.querySelectorAll("[data-retry]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var k = btn.getAttribute("data-retry"), w = map[k];
+      if (!w) return;
+      sfxClick();
+      save.subject = subj; persist();
+      var queue = [];
+      for (var i = 0; i < 6; i++) queue.push({ gen: 1, subject: subj, unit: w.unit, kind: w.kind, wrongKey: k });
+      parachuteTo("跳伞去重练错题！", function () { startSubjectBattle(subj, w.unit, null, queue); });
+    });
+  });
+  var clearBtn2 = $("btn-clear-book");
+  clearBtn2.textContent = "清空" + SUBJECT_META[subj].name + "错题本";
+  clearBtn2.onclick = function () {
+    if (clearBtn2.textContent.indexOf("真的") < 0) {
+      var orig = clearBtn2.textContent;
+      clearBtn2.textContent = "真的要清空吗？再点一次确认";
+      setTimeout(function () { clearBtn2.textContent = orig; }, 3000);
+    } else {
+      if (subj === "math") save.mathWrong = {}; else save.zhWrong = {};
+      persist(); renderWrongBook(subj); toast(SUBJECT_META[subj].name + "错题本清空啦！");
+    }
+  };
+}
+
+
+/* ---------- 家长战报三科版（覆盖 v4） ---------- */
+function subjectReportLines(subj) {
+  var units = subjectUnits(subj), stats = subjectStatsMap(subj);
+  var starsSrc = subj === "math" ? save.starsMath : save.starsZh;
+  return units.map(function (u, i) {
+    var st = stats[i] || { r: 0, t: 0 };
+    return "- " + SUBJECT_META[subj].place + (i + 1) + " " + u.en + "：答对率 " + pct(st.r, st.t)
+      + "（" + st.r + "/" + st.t + "），星星 " + (starsSrc[i] || 0) + "/3";
+  });
+}
+function reportText() {
+  var lines = [];
+  lines.push("【全科吃鸡闯关 · 学习战报】");
+  lines.push("段位：" + currentRank().rank.name + "；累计打关 " + save.totalGames + " 关，吃鸡 " + save.wins
+    + " 次；金币 " + save.coins + "；星星 英语 " + subjectStars("en") + "/18、数学 " + subjectStars("math")
+    + "/18、语文 " + subjectStars("zh") + "/18。");
+  lines.push("【英语】各单元掌握（连对2次算掌握）：");
+  UNITS.forEach(function (u, i) {
+    var m = unitMastery(i), us = save.unitStats[i] || { r: 0, t: 0 };
+    lines.push("- " + u.en + "（" + u.zh + "）：掌握 " + m.mastered + "/" + m.total + " 词，练过 " + m.seen
+      + " 词，答对率 " + pct(us.r, us.t) + "（" + us.r + "/" + us.t + "），星星 " + (save.stars[i] || 0) + "/3");
+  });
+  var typeName = { word: "单词题", listen: "听力题", spell: "拼写题", sentence: "句子题", dialogue: "对话题" };
+  lines.push("英语题型表现：");
+  ["word", "listen", "spell", "sentence", "dialogue"].forEach(function (k) {
+    var s = save.typeStats[k];
+    var avg = s.t > 0 ? (s.ms / s.t / 1000).toFixed(1) + " 秒/题" : "暂无";
+    lines.push("- " + typeName[k] + "：答对率 " + pct(s.r, s.t) + "（" + s.r + "/" + s.t + "），平均用时 " + avg);
+  });
+  var top = Object.keys(save.wrong).sort(function (a, b) { return save.wrong[b].count - save.wrong[a].count; }).slice(0, 10);
+  lines.push("英语错词 TOP：" + (top.length
+    ? top.map(function (en) { return en + "（" + save.wrong[en].zh + "，错" + save.wrong[en].count + "次）"; }).join("、")
+    : "暂无错词"));
+  var sceneDone = Object.keys(save.scenariosDone).length;
+  lines.push("情景对话：完成 " + sceneDone + "/12 个场景，情报碎片 " + intelCount() + "/12；自由对话训练营完成 "
+    + save.campDone + " 次；跟读开口 " + save.shadowCount + " 句。");
+  lines.push("【数学】各要塞正确率（人教版四上）：");
+  lines = lines.concat(subjectReportLines("math"));
+  var mtop = Object.keys(save.mathWrong).sort(function (a, b) { return save.mathWrong[b].count - save.mathWrong[a].count; }).slice(0, 8);
+  lines.push("数学错题 TOP：" + (mtop.length
+    ? mtop.map(function (k) { return save.mathWrong[k].prompt.slice(0, 30) + "（错" + save.mathWrong[k].count + "次）"; }).join("；")
+    : "暂无错题"));
+  lines.push("【语文】各关卡正确率（人教版四上）：");
+  lines = lines.concat(subjectReportLines("zh"));
+  var ztop = Object.keys(save.zhWrong).sort(function (a, b) { return save.zhWrong[b].count - save.zhWrong[a].count; }).slice(0, 8);
+  lines.push("语文错题 TOP：" + (ztop.length
+    ? ztop.map(function (k) { return save.zhWrong[k].prompt.slice(0, 30) + "（错" + save.zhWrong[k].count + "次）"; }).join("；")
+    : "暂无错题"));
+  var t = save.tutor;
+  lines.push("【对话辅导】点「我不会」求助 " + t.hints + " 次（英语 " + t.hintEn + "、数学 " + t.hintMath
+    + "、语文 " + t.hintZh + "）；听讲解 " + t.explains + " 次；讲解后同类题重试正确率 "
+    + pct(t.retryR, t.retryT) + "（" + t.retryR + "/" + t.retryT + "）。");
+  lines.push("本版说明（v5 三科版）：新增数学 6 要塞（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化，题目随机生成、数字键盘答题、应用题分步对话）与语文 6 关卡（生字词、成语、古诗六首、句子、阅读、口语交际）；三科可切换，金币装备段位共享，星星错题分科统计；每题可点「我不会」获得三级递进提示（不扣血），答错先分步讲解再做同类变式题；错题本分学科，战报含三科数据与辅导统计。");
+  lines.push("请根据这份战报，帮我调整下一版三科的重点和难度。");
+  return lines.join("\n");
+}
+function renderParent() {
+  $("parent-summary").textContent = "段位「" + currentRank().rank.name + "」· 累计打关 " + save.totalGames
+    + " 关 · 吃鸡 " + save.wins + " 次 · 金币 " + save.coins
+    + " · 星星 英语 " + subjectStars("en") + "/18 数学 " + subjectStars("math") + "/18 语文 " + subjectStars("zh") + "/18"
+    + " · 求助提示 " + save.tutor.hints + " 次 · 讲解后重试正确率 " + pct(save.tutor.retryR, save.tutor.retryT);
+  var html = "<h3 style='font-size:24px;color:#173a6b;margin:6px 0 4px;'>英语各单元掌握率</h3>"
+    + UNITS.map(function (u, i) {
+      var m = unitMastery(i), us = save.unitStats[i] || { r: 0, t: 0 };
+      var rate = m.total ? Math.round(m.mastered / m.total * 100) : 0;
+      return '<div class="stat-row"><span class="stat-name">Unit ' + (i + 1) + " " + u.zh + "</span>"
+        + '<div class="stat-bar"><i style="width:' + rate + '%"></i></div>'
+        + '<span class="stat-val">掌握 ' + m.mastered + "/" + m.total + " · 答对 " + pct(us.r, us.t) + "</span></div>";
+    }).join("");
+  ["math", "zh"].forEach(function (subj) {
+    var units = subjectUnits(subj), stats = subjectStatsMap(subj);
+    var starsSrc = subj === "math" ? save.starsMath : save.starsZh;
+    html += "<h3 style='font-size:24px;color:#173a6b;margin:18px 0 4px;'>" + SUBJECT_META[subj].name + "各"
+      + SUBJECT_META[subj].place + "正确率</h3>"
+      + units.map(function (u, i) {
+        var st = stats[i] || { r: 0, t: 0 };
+        var rate = st.t ? Math.round(st.r / st.t * 100) : 0;
+        return '<div class="stat-row"><span class="stat-name">' + SUBJECT_META[subj].place + (i + 1) + " " + esc(u.en) + "</span>"
+          + '<div class="stat-bar"><i style="width:' + rate + '%"></i></div>'
+          + '<span class="stat-val">答对 ' + pct(st.r, st.t) + "（" + st.r + "/" + st.t + "）· ★" + (starsSrc[i] || 0) + "/3</span></div>";
+      }).join("");
+  });
+  $("parent-units").innerHTML = html;
+  var typeName = { word: "单词题", listen: "听力题", spell: "拼写题", sentence: "句子题", dialogue: "对话题" };
+  $("parent-types").innerHTML = "<h3 style='font-size:24px;color:#173a6b;margin:6px 0 4px;'>英语五种题型正确率</h3>"
+    + ["word", "listen", "spell", "sentence", "dialogue"].map(function (k) {
+      var s = save.typeStats[k];
+      var rate = s.t ? Math.round(s.r / s.t * 100) : 0;
+      var avg = s.t ? (s.ms / s.t / 1000).toFixed(1) + "秒/题" : "暂无";
+      return '<div class="stat-row"><span class="stat-name">' + typeName[k] + "</span>"
+        + '<div class="stat-bar"><i style="width:' + rate + '%"></i></div>'
+        + '<span class="stat-val">' + pct(s.r, s.t) + "（" + s.r + "/" + s.t + "）· " + avg + "</span></div>";
+    }).join("")
+    + "<h3 style='font-size:24px;color:#173a6b;margin:18px 0 4px;'>对话辅导统计</h3>"
+    + '<div class="stat-row"><span class="stat-name">点「我不会」求助</span><span class="stat-val">' + save.tutor.hints
+    + " 次（英 " + save.tutor.hintEn + " · 数 " + save.tutor.hintMath + " · 语 " + save.tutor.hintZh + "）</span></div>"
+    + '<div class="stat-row"><span class="stat-name">答错后听讲解</span><span class="stat-val">' + save.tutor.explains + " 次</span></div>"
+    + '<div class="stat-row"><span class="stat-name">讲解后同类题重试</span><span class="stat-val">正确率 '
+    + pct(save.tutor.retryR, save.tutor.retryT) + "（" + save.tutor.retryR + "/" + save.tutor.retryT + "）</span></div>";
+  var top = Object.keys(save.wrong).sort(function (a, b) { return save.wrong[b].count - save.wrong[a].count; }).slice(0, 8);
+  $("parent-wrong").innerHTML = top.length
+    ? top.map(function (en, i) {
+        return '<div class="stat-row"><span class="stat-name">' + (i + 1) + ". " + esc(en) + "（" + esc(save.wrong[en].zh) + "）</span>"
+          + '<span class="stat-val">错了 ' + save.wrong[en].count + " 次</span></div>";
+      }).join("")
+    : '<div class="book-empty">英语错词本是空的，继续保持！</div>';
+  [["math", "数学错题 TOP 榜"], ["zh", "语文错题 TOP 榜"]].forEach(function (pair) {
+    var map = pair[0] === "math" ? save.mathWrong : save.zhWrong;
+    var keys = Object.keys(map).sort(function (a, b) { return map[b].count - map[a].count; }).slice(0, 5);
+    $("parent-wrong").innerHTML += "<h3 style='font-size:24px;color:#173a6b;margin:22px 0 4px;'>" + pair[1] + "</h3>"
+      + (keys.length
+        ? keys.map(function (k, i) {
+            return '<div class="stat-row"><span class="stat-name">' + (i + 1) + ". " + esc(map[k].prompt.slice(0, 36)) + "</span>"
+              + '<span class="stat-val">错了 ' + map[k].count + " 次</span></div>";
+          }).join("")
+        : '<div class="book-empty">错题本是空的，继续保持！</div>');
+  });
+  $("report-text").value = reportText();
+}
+
+document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var subj = b.getAttribute("data-subj");
+    if (subj === save.subject) return;
+    save.subject = subj; persist(); sfxClick(); buzz(30);
+    renderMap();
+    toast("切换到「" + SUBJECT_META[subj].name + "」啦！<br>金币装备段位共享，进度各算各的", 2000);
+  });
+});
 renderMap();
 </script>
 </body>
