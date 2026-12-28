@@ -55,6 +55,7 @@
   .rank-badge.platinum { background: linear-gradient(90deg, #19b8a6, #5fe3d0); color: #06473f; }
   .rank-badge.diamond { background: linear-gradient(90deg, #2f7bff, #7dd7ff); }
   .rank-badge.ace { background: linear-gradient(90deg, #e0336b, #ff7a3c); }
+  .rank-badge.warlord { background: linear-gradient(90deg, #7c1d3f, #e0336b 55%, #ffc93c); box-shadow: inset 0 0 0 3px rgba(255,201,60,.8), 0 4px 0 rgba(0,0,0,.3); }
   .hud-weapon { font-size: 20px; font-weight: 800; }
   .rank-progress { margin-top: 10px; height: 16px; background: rgba(255,255,255,.25); border-radius: 999px; overflow: hidden; max-width: 420px; }
   .rank-progress i { display: block; height: 100%; background: linear-gradient(90deg, #ffd94d, #ff9a3c); border-radius: 999px; transition: width .5s; }
@@ -126,6 +127,12 @@
   .level-card .unit-en { font-size: 21px; font-weight: 900; color: #173a6b; margin-top: 6px; line-height: 1.25; }
   .level-card .unit-zh { font-size: 18px; font-weight: 700; color: #5a718c; }
   .level-card .drop-hint { font-size: 16px; font-weight: 900; color: #f2761d; margin-top: 4px; }
+  .level-card.rec { box-shadow: 0 8px 0 rgba(33,48,74,.16), inset 0 0 0 4px #ffc93c; }
+  .level-card .rec-tag {
+    position: absolute; top: -14px; left: 14px; background: linear-gradient(90deg, #f2761d, #ffc93c);
+    color: #fff; font-weight: 900; font-size: 16px; padding: 4px 14px; border-radius: 999px;
+    border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,.25); transform: rotate(-4deg);
+  }
   .stars { font-size: 34px; letter-spacing: 6px; margin-top: 2px; line-height: 1.1; }
   .stars .on { color: #ffb400; text-shadow: 0 2px 0 rgba(33,48,74,.18); }
   .stars .off { color: #d5dee9; }
@@ -548,7 +555,7 @@
     </div>
 
     <div class="toolbar">
-      <button class="tool-btn tb-crate" id="btn-crate" type="button">开补给箱 · 40金币</button>
+      <button class="tool-btn tb-crate" id="btn-crate" type="button">开补给箱 · 60金币</button>
       <button class="tool-btn tb-armory" id="btn-armory" type="button">装备库</button>
       <button class="tool-btn tb-book" id="btn-open-book" type="button">错词本</button>
       <button class="tool-btn tb-talk" id="btn-open-sentbook" type="button">错句本</button>
@@ -578,7 +585,7 @@
     </div>
 
     <div class="map" id="map"></div>
-    <p class="parent-tip">家长提示：建议每天打 1 关 + 1 个情景对话，约 12 分钟；听力题和对话请打开平板声音，鼓励孩子点「跟读」开口读出声。答错的词和句子会记进错词本、错句本，并在后面的关卡里反复出现，直到连对 2 次才毕业。点「家长战报」可以复制一份学习报告。</p>
+    <p class="parent-tip">家长提示：建议每天打 1 关（优先「今日推荐」落点）+ 1 个情景对话，约 12 分钟；听力题和对话请打开平板声音，鼓励孩子点「跟读」开口读出声。本版（v4）按上次战报调优：拼写题明显增多（含听音拼写），单词选择题减少，多听整句；答错的词和句子会记进错词本、错句本反复出现，直到连对 2 次才毕业。王牌之上新增「战神」段位。点「家长战报」可以复制一份学习报告。</p>
   </section>
 
   <!-- ===== 战斗 ===== -->
@@ -718,8 +725,8 @@
     </div>
     <div class="page-card">
       <h2>我的装备</h2>
-      <div class="page-sub">开补给箱能抽到新装备（40 金币一次）。装备只换样子和特效，不影响答题，公平对决！</div>
-      <div style="text-align:center;"><button class="tool-btn tb-crate" id="btn-crate2" type="button">开补给箱 · 40金币</button></div>
+      <div class="page-sub">开补给箱能抽到新装备（60 金币一次，有机会抽到稀有装备）。装备只换样子和特效，不影响答题，公平对决！</div>
+      <div style="text-align:center;"><button class="tool-btn tb-crate" id="btn-crate2" type="button">开补给箱 · 60金币</button></div>
       <div id="gear-list"></div>
     </div>
   </section>
@@ -841,7 +848,11 @@ var GEAR = [
   { id: "b0", kind: "backpack", name: "军绿背包", color: "#3f7a3a", dark: "#2f5e2c", desc: "能装很多补给" },
   { id: "b1", kind: "backpack", name: "橙色背包", color: "#f2761d", dark: "#c75a10", desc: "空投同款配色" },
   { id: "b2", kind: "backpack", name: "紫色背包", color: "#8b5cf6", dark: "#6d3fd4", desc: "神秘紫" },
-  { id: "b3", kind: "backpack", name: "粉色背包", color: "#ef5da8", dark: "#d13d8a", desc: "可爱又能装" }
+  { id: "b3", kind: "backpack", name: "粉色背包", color: "#ef5da8", dark: "#d13d8a", desc: "可爱又能装" },
+  /* 稀有档（v4 新增，补给箱小概率抽到） */
+  { id: "w6", kind: "weapon", name: "战神炮", rare: true, color: "#e0336b", dark: "#7c1d3f", desc: "稀有！战神专属，红金双色" },
+  { id: "h4", kind: "helmet", name: "钻石头盔", rare: true, color: "#7dd7ff", dark: "#2f7bff", desc: "稀有！钻石一样闪亮" },
+  { id: "b4", kind: "backpack", name: "空投背包", rare: true, color: "#ffc93c", dark: "#f2761d", desc: "稀有！金色空投同款" }
 ];
 function gearById(id) { for (var i = 0; i < GEAR.length; i++) if (GEAR[i].id === id) return GEAR[i]; return GEAR[0]; }
 var KIND_NAME = { weapon: "武器", helmet: "头盔", backpack: "背包" };
@@ -849,13 +860,15 @@ var KIND_NAME = { weapon: "武器", helmet: "头盔", backpack: "背包" };
 var RANKS = [
   { name: "青铜", cls: "", need: 0 }, { name: "白银", cls: "silver", need: 5 },
   { name: "黄金", cls: "gold", need: 12 }, { name: "铂金", cls: "platinum", need: 20 },
-  { name: "钻石", cls: "diamond", need: 30 }, { name: "王牌", cls: "ace", need: 42 }
+  { name: "钻石", cls: "diamond", need: 30 }, { name: "王牌", cls: "ace", need: 42 },
+  /* 战神（v4 新增）：积分 64 + 星星 17/18 + 情景对话 8/12 + 句子正确率 70%（至少练 10 题） */
+  { name: "战神", cls: "warlord", need: 64 }
 ];
 
 /* ============ 存档（兼容 v1，key 不变） ============ */
 var SAVE_KEY = "englishMonsterGameV1";
 function todayStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
-function freshDaily() { return { date: todayStr(), games: 0, listen: 0, spell: 0, talk: 0, shadow: 0, claimed: {} }; }
+function freshDaily() { return { date: todayStr(), games: 0, listen: 0, spell: 0, talk: 0, shadow: 0, rec: 0, claimed: {} }; }
 var save = {
   coins: 0, stars: {}, wrong: {}, sound: true, vibrate: true,
   wins: 0, totalGames: 0, inventory: ["w0", "h0", "b0"],
@@ -889,7 +902,7 @@ if (typeof save.wins !== "number") save.wins = 0;
 if (typeof save.totalGames !== "number") save.totalGames = 0;
 if (save.vibrate === undefined) save.vibrate = true;
 if (!save.daily || save.daily.date !== todayStr()) save.daily = freshDaily();
-["games", "listen", "spell", "talk", "shadow"].forEach(function (k) { if (typeof save.daily[k] !== "number") save.daily[k] = 0; });
+["games", "listen", "spell", "talk", "shadow", "rec"].forEach(function (k) { if (typeof save.daily[k] !== "number") save.daily[k] = 0; });
 if (!save.daily.claimed) save.daily.claimed = {};
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 persist();
@@ -918,9 +931,24 @@ function buzz(pattern) {
 }
 function totalStars() { var s = 0; for (var k in save.stars) s += save.stars[k] || 0; return s; }
 function rankPoints() { return totalStars() * 2 + save.wins * 2 + save.totalGames; }
+function warlordGates() {
+  var st = save.typeStats.sentence || { r: 0, t: 0 };
+  return {
+    pts: rankPoints(), ptsNeed: RANKS[6].need,
+    stars: totalStars(), starsNeed: 17,
+    scenes: Object.keys(save.scenariosDone).length, scenesNeed: 8,
+    sentT: st.t, sentRate: st.t > 0 ? st.r / st.t : 0, sentRateNeed: 0.7, sentTNeed: 10
+  };
+}
+function warlordOK() {
+  var g = warlordGates();
+  return g.pts >= g.ptsNeed && g.stars >= g.starsNeed && g.scenes >= g.scenesNeed
+    && g.sentT >= g.sentTNeed && g.sentRate >= g.sentRateNeed;
+}
 function currentRank() {
   var pts = rankPoints(), idx = 0;
   RANKS.forEach(function (r, i) { if (pts >= r.need) idx = i; });
+  if (idx >= 6 && !warlordOK()) idx = 5; /* 积分够了也要过战神四关 */
   return { idx: idx, rank: RANKS[idx], next: RANKS[idx + 1] || null, pts: pts };
 }
 function wordUnit(en) {
@@ -1124,11 +1152,12 @@ function starsHTML(n) {
 
 /* ============ 每日任务 ============ */
 var TASKS = [
-  { id: "games", name: "今日打完 2 关", goal: 2, reward: 30, get: function () { return save.daily.games; } },
-  { id: "listen", name: "听力题答对 5 题", goal: 5, reward: 30, get: function () { return save.daily.listen; } },
-  { id: "spell", name: "拼写题答对 3 题", goal: 3, reward: 30, get: function () { return save.daily.spell; } },
-  { id: "talk", name: "完成 1 个情景对话或自由对话", goal: 1, reward: 40, get: function () { return save.daily.talk; } },
-  { id: "shadow", name: "跟读开口读 5 句", goal: 5, reward: 40, get: function () { return save.daily.shadow; } }
+  { id: "rec", name: "去「今日推荐」落点打完 1 关", goal: 1, reward: 30, get: function () { return save.daily.rec; } },
+  { id: "games", name: "今日打完 2 关", goal: 2, reward: 20, get: function () { return save.daily.games; } },
+  { id: "listen", name: "听力题答对 3 题（含听整句）", goal: 3, reward: 20, get: function () { return save.daily.listen; } },
+  { id: "spell", name: "拼写题答对 4 题", goal: 4, reward: 25, get: function () { return save.daily.spell; } },
+  { id: "talk", name: "完成 1 个情景对话或自由对话", goal: 1, reward: 30, get: function () { return save.daily.talk; } },
+  { id: "shadow", name: "跟读开口读 5 句", goal: 5, reward: 30, get: function () { return save.daily.shadow; } }
 ];
 function renderTasks() {
   if (save.daily.date !== todayStr()) { save.daily = freshDaily(); persist(); }
@@ -1155,6 +1184,16 @@ function renderTasks() {
 }
 
 /* ============ 大厅 ============ */
+/* 今日推荐落点：练过词比例最低的单元（补覆盖面），打完有额外金币任务 */
+function recommendedUnit() {
+  var best = 0, bestScore = null;
+  UNITS.forEach(function (u, i) {
+    var m = unitMastery(i);
+    var score = (m.total ? m.seen / m.total : 0) * 10 + (m.total ? m.mastered / m.total : 0);
+    if (bestScore === null || score < bestScore) { bestScore = score; best = i; }
+  });
+  return best;
+}
 function renderMap() {
   var r = currentRank();
   $("hud-soldier").innerHTML = soldierSVG();
@@ -1162,13 +1201,23 @@ function renderMap() {
   badge.textContent = r.rank.name + "段位";
   badge.className = "rank-badge " + r.rank.cls;
   $("hud-weapon").textContent = "当前武器：" + gearById(save.equipped.weapon).name;
-  if (r.next) {
+  if (r.next && r.next.name === "战神") {
+    var g = warlordGates();
+    var parts = [];
+    if (g.pts < g.ptsNeed) parts.push("积分 " + g.pts + "/" + g.ptsNeed);
+    if (g.stars < g.starsNeed) parts.push("星星 " + g.stars + "/" + g.starsNeed);
+    if (g.scenes < g.scenesNeed) parts.push("情景对话 " + g.scenes + "/" + g.scenesNeed);
+    if (g.sentT < g.sentTNeed || g.sentRate < g.sentRateNeed)
+      parts.push("句子正确率 " + (g.sentT ? Math.round(g.sentRate * 100) + "%" : "还没练") + "（需 70%，至少练 " + g.sentTNeed + " 题）");
+    $("rank-progress-fill").style.width = Math.max(4, Math.min(96, Math.round(g.pts / g.ptsNeed * 100))) + "%";
+    $("rank-next").textContent = "冲「战神」段位还差：" + parts.join(" · ");
+  } else if (r.next) {
     var span = r.next.need - r.rank.need, got = r.pts - r.rank.need;
     $("rank-progress-fill").style.width = Math.max(4, Math.round(got / span * 100)) + "%";
     $("rank-next").textContent = "再得 " + (r.next.need - r.pts) + " 分升到「" + r.next.name + "」（星星、胜场、打关都能得分）";
   } else {
     $("rank-progress-fill").style.width = "100%";
-    $("rank-next").textContent = "已经是最高段位啦，王牌特种兵！";
+    $("rank-next").textContent = "已经是最高段位啦，战神特种兵！";
   }
   $("total-coins").textContent = save.coins;
   $("total-stars").textContent = totalStars() + " / 18";
@@ -1178,8 +1227,11 @@ function renderMap() {
   $("btn-sound").textContent = save.sound ? "声音：开" : "声音：关";
   $("btn-vibrate").textContent = save.vibrate ? "震动：开" : "震动：关";
   renderTasks();
+  var recUnit = recommendedUnit();
   $("map").innerHTML = UNITS.map(function (u, i) {
-    return '<button type="button" class="level-card" data-unit="' + i + '">'
+    var isRec = i === recUnit;
+    return '<button type="button" class="level-card' + (isRec ? " rec" : "") + '" data-unit="' + i + '">'
+      + (isRec ? '<span class="rec-tag">今日推荐 · 打完领金币</span>' : "")
       + '<span class="pin" style="background:' + u.tag + '"></span>'
       + '<span class="lv-tag" style="background:' + u.tag + '">落点 ' + (i + 1) + ' · ' + u.monster + '</span>'
       + '<div class="monster-box">' + monsterSVG(u) + '</div>'
@@ -1217,13 +1269,13 @@ function typeAccuracy(k) {
   return s.r / s.t;
 }
 function planTypes() {
-  /* 配比约 单词20% 听力15% 拼写15% 句子25% 对话25%，弱项多出 */
-  var counts = { word: 2, listen: 2, spell: 1, sentence: 3, dialogue: 2 };
-  if (Math.random() < 0.5) { counts.listen = 1; counts.spell = 2; }
-  if (Math.random() < 0.5) { counts.sentence = 2; counts.dialogue = 3; }
+  /* v4 配比（据首份战报调优）：单词约10% 单词听力约10% 拼写约25% 句子+对话约55%，弱项多出 */
+  var counts = { word: 1, listen: 1, spell: 2, sentence: 3, dialogue: 3 };
+  if (Math.random() < 0.5) { counts.spell = 3; counts.dialogue = 2; }
   var keys = Object.keys(counts).sort(function (a, b) { return typeAccuracy(a) - typeAccuracy(b); });
   var weak = keys[0], strong = keys[keys.length - 1];
-  if (typeAccuracy(strong) - typeAccuracy(weak) >= 0.08 && typeAccuracy(weak) < 0.85 && counts[strong] > 1) {
+  if (typeAccuracy(strong) - typeAccuracy(weak) >= 0.08 && typeAccuracy(weak) < 0.85 && counts[strong] > 1
+      && !(strong === "spell" && counts.spell <= 2)) {
     counts[weak] += 1; counts[strong] -= 1;
   }
   var arr = [];
@@ -1255,17 +1307,81 @@ var PRAISE = ["打中啦！太棒了！", "命中目标！好厉害！", "答对
 var COMBO_WORDS = { 3: "连对3题，火力全开！", 5: "连对5题，势不可挡！", 7: "连对7题，神枪手！", 9: "连对9题，王牌特种兵！" };
 function spellEligible(en) { return en.indexOf(" ") < 0 && en.length >= 3 && en.length <= 11; }
 function isBossQ() { return B && B.idx === B.queue.length - 1; }
+/* v4 重点错词（首份战报）：未连对 2 次毕业前，每关至少复现 1 个，优先出拼写 */
+var FOCUS_WORDS = ["always", "shop", "playground", "hot", "cloudy"];
+function wordWeight(en) {
+  var ws = save.wordStats[en];
+  if (ws && (ws.streak || 0) >= 2) return 0.4; /* 已掌握，少出 */
+  var w = 1;
+  if (!ws || (ws.r + ws.w) === 0) w += 4;       /* 没练过，优先补覆盖 */
+  else w += 2;                                  /* 练过没掌握 */
+  if (save.wrong[en]) w += 3;                   /* 错词优先 */
+  if (en.length >= 6) w += 1.5;                 /* 长词多练拼写 */
+  return w;
+}
+function weightedPickWords(pairs, n) {
+  var pool = pairs.map(function (w) { return { en: w[0], zh: w[1], wt: wordWeight(w[0]) }; });
+  var out = [];
+  while (pool.length && out.length < n) {
+    var sum = 0; pool.forEach(function (p) { sum += p.wt; });
+    var roll = Math.random() * sum, idx = 0;
+    for (var i = 0; i < pool.length; i++) { roll -= pool[i].wt; if (roll <= 0) { idx = i; break; } }
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  return out;
+}
+function spellScore(en) {
+  var ws = save.wordStats[en];
+  var s = en.length;
+  if (FOCUS_WORDS.indexOf(en) >= 0 && (!ws || (ws.streak || 0) < 2)) s += 50;
+  if (save.wrong[en]) s += 30;
+  if (!ws || (ws.streak || 0) < 2) s += 5;
+  return s;
+}
 
 function startBattle(unitIdx) {
   var u = UNITS[unitIdx];
   var types = planTypes();
-  var wordCount = types.filter(function (t) { return t === "word" || t === "listen" || t === "spell"; }).length;
-  var chosen = pick(u.words, Math.max(wordCount, 1)).map(function (w) { return { en: w[0], zh: w[1] }; });
-  /* 错词高频复现：最多塞 3 个未毕业错词进来 */
-  var wrongPool = ungraduatedWrong().filter(function (en) {
-    return !chosen.some(function (c) { return c.en === en; });
-  }).slice(0, Math.min(3, chosen.length));
-  wrongPool.forEach(function (en, i) { chosen[i] = { en: en, zh: zhOf(en) }; });
+  var wordCount = Math.max(1, types.filter(function (t) { return t === "word" || t === "listen" || t === "spell"; }).length);
+  /* 选题（v4）：重点错词必复现 + 跨单元复习 2 道 + 其他错词 + 本单元未练/未掌握优先 */
+  var chosen = [], usedEn = {}, wrongPool = [];
+  function addWord(en) {
+    if (usedEn[en] || chosen.length >= wordCount) return false;
+    usedEn[en] = 1;
+    chosen.push({ en: en, zh: zhOf(en), review: wordUnit(en) !== unitIdx });
+    return true;
+  }
+  /* 重点错词每关保证复现 2 个轮换（5 个全塞会占满单词题位，挤掉复习与新词）；
+     连对进度越低的越优先，拼写题优先挑它们 */
+  var focusLeft = shuffle(FOCUS_WORDS.filter(function (en) {
+    var ws = save.wordStats[en];
+    return !ws || (ws.streak || 0) < 2;
+  })).sort(function (a, b) {
+    var sa = save.wordStats[a] ? (save.wordStats[a].streak || 0) : 0;
+    var sb = save.wordStats[b] ? (save.wordStats[b].streak || 0) : 0;
+    return sa - sb;
+  });
+  focusLeft.slice(0, 2).forEach(function (en) {
+    if (addWord(en)) wrongPool.push(en);
+  });
+  /* 跨单元复习：补到 2 道（重点词若来自其他单元也算一道） */
+  var reviewPairs = [];
+  UNITS.forEach(function (uu, ui) {
+    if (ui !== unitIdx) uu.words.forEach(function (w) { if (!usedEn[w[0]]) reviewPairs.push(w); });
+  });
+  var reviewNeed = 2 - chosen.filter(function (c) { return c.review; }).length;
+  if (reviewNeed > 0) weightedPickWords(reviewPairs, reviewNeed).forEach(function (w) { addWord(w.en); });
+  /* 其他未毕业错词最多再塞 2 个，但给本单元词至少留 1 个位置 */
+  ungraduatedWrong().forEach(function (en) {
+    if (wrongPool.length < 3 && chosen.length < wordCount - 1 && addWord(en)) wrongPool.push(en);
+  });
+  /* 本单元词补满（没练过/没掌握/长词优先） */
+  weightedPickWords(u.words.filter(function (w) { return !usedEn[w[0]]; }), wordCount)
+    .forEach(function (w) { addWord(w.en); });
+  if (chosen.length < wordCount) {
+    weightedPickWords(reviewPairs.filter(function (w) { return !usedEn[w[0]]; }), wordCount)
+      .forEach(function (w) { addWord(w.en); });
+  }
   /* 句子池 + 错句复现 */
   var sentPool = shuffle(sentenceBank(unitIdx));
   var wrongSents = Object.keys(save.sentWrong).filter(function (en) {
@@ -1284,8 +1400,21 @@ function startBattle(unitIdx) {
     });
   });
   dialPool = shuffle(dialPool);
-  var sentSubs = shuffle(["order", "listen", "fill", "order", "fill"]);
-  var queue = [], wi = 0, si = 0, di = 0;
+  /* 句子题多听整句（v4）：听句占 2/5 */
+  var sentSubs = shuffle(["listen", "order", "fill", "listen", "order"]);
+  var queue = [], si = 0, di = 0;
+  var wordPool = chosen.slice();
+  function takeWord(forSpell) {
+    if (!wordPool.length) return null;
+    var bestIdx = -1, bestScore = forSpell ? -1 : Infinity;
+    wordPool.forEach(function (c, i) {
+      if (forSpell && !spellEligible(c.en)) return;
+      var s = spellScore(c.en);
+      if (forSpell ? s > bestScore : s < bestScore) { bestScore = s; bestIdx = i; }
+    });
+    if (bestIdx < 0) return null;
+    return wordPool.splice(bestIdx, 1)[0];
+  }
   types.forEach(function (t) {
     if (t === "sentence") {
       var s = sentPool[si++ % sentPool.length];
@@ -1295,13 +1424,18 @@ function startBattle(unitIdx) {
       queue.push({ en: d.en, zh: d.zh, type: "dialogue", retry: false, sub: (di % 2 ? "choose" : "build"),
         npc: d.npc, npcZh: d.npcZh, npcName: d.npcName, npcColor: d.npcColor, wrongOpts: d.wrongOpts, hint: d.hint, pattern: d.pattern, unit: d.unit });
     } else {
-      var w = null;
+      /* 拼写优先挑长词/错词/重点词；单词与听力题用剩下的词热身 */
+      var w = takeWord(t === "spell");
+      if (!w && t === "spell") { t = "word"; w = takeWord(false); }
+      if (!w) w = { en: u.words[0][0], zh: u.words[0][1], review: false };
+      var sub;
       if (t === "spell") {
-        for (var k = wi; k < chosen.length; k++) if (spellEligible(chosen[k].en)) { w = chosen.splice(k, 1)[0]; break; }
-        if (!w) { t = "word"; w = chosen[wi++]; }
-      } else w = chosen[wi++];
-      if (!w) w = { en: u.words[0][0], zh: u.words[0][1] };
-      queue.push({ en: w.en, zh: w.zh, type: t, retry: false, sub: Math.random() < 0.5 ? "a" : "b", unit: unitIdx });
+        /* 听音拼写（不给中文，听发音拼）：答对过的词约一半出；短词见过一次也可出 */
+        var ws0 = save.wordStats[w.en];
+        sub = (ws0 && Math.random() < 0.5
+          && (ws0.r >= 1 || (w.en.length <= 5 && (ws0.r + ws0.w) >= 1))) ? "listen" : "zh";
+      } else sub = Math.random() < 0.5 ? "a" : "b";
+      queue.push({ en: w.en, zh: w.zh, type: t, retry: false, sub: sub, unit: unitIdx, review: !!w.review });
     }
   });
   B = {
@@ -1310,7 +1444,8 @@ function startBattle(unitIdx) {
     coinsGain: 0, firstTotal: 0, firstCorrect: 0, kills: 0, crits: 0,
     results: [], requeued: {}, locked: false, finished: false, aiming: false,
     airdropUsed: false, bossAnnounced: false, qStart: 0,
-    zoneTimer: null, zoneLeft: 0, zoneTotal: 0, aim: null, rankBefore: currentRank().idx
+    zoneTimer: null, zoneLeft: 0, zoneTotal: 0, aim: null, rankBefore: currentRank().idx,
+    recUnit: recommendedUnit()
   };
   $("battle-title").textContent = "落点 " + (unitIdx + 1) + " · " + u.zh;
   $("monster-name").textContent = u.monster;
@@ -1354,7 +1489,10 @@ function hideCombo() { $("combo-tag").classList.remove("show"); }
 
 /* ===== 毒圈 ===== */
 function zoneDuration(q) {
-  var base = q.type === "spell" ? 48 : (q.type === "sentence" || q.type === "dialogue") ? 52 : (q.type === "listen" ? 38 : 32);
+  var base = q.type === "spell" ? 52 : (q.type === "sentence" || q.type === "dialogue") ? 52 : (q.type === "listen" ? 38 : 32);
+  /* 毒圈随段位加速（v4）：王牌 0.75 倍时间，战神 0.65 倍 */
+  var rankMult = [1, 0.97, 0.94, 0.9, 0.85, 0.75, 0.65][currentRank().idx] || 1;
+  base *= rankMult;
   if (B.streak >= 3) base *= 0.72;
   if (B.wrongStreak >= 2) base *= 1.35;
   if (isBossQ()) base *= 0.85;
@@ -1414,27 +1552,49 @@ function revive() {
   beep(660, 0.18, "sine", 0.14); beep(880, 0.22, "sine", 0.14, null, 0.15);
 }
 
-/* ===== 干扰项（连对时更接近） ===== */
+/* ===== 干扰项：形近/音近/义近（v4） ===== */
+/* 课本词的形近易混词（只作干扰项，带中文释义） */
+var CONFUSE = {
+  hot: [["hat", "帽子"]], shop: [["ship", "船"]], always: [["away", "离开"]],
+  cloudy: [["cloud", "云"]], playground: [["play", "玩"]], quiet: [["quite", "很；十分"]],
+  shirt: [["short", "短的"]], wear: [["where", "哪里"]], whose: [["who", "谁"]],
+  tired: [["tried", "试过"]], sweep: [["sleep", "睡觉"]], floor: [["flower", "花"]],
+  wash: [["watch", "看；手表"]], cook: [["cool", "凉爽的"]], winter: [["winner", "获胜者"]],
+  glove: [["globe", "地球仪"]], tall: [["tail", "尾巴"]], kind: [["king", "国王"]],
+  place: [["plane", "飞机"]], photo: [["phone", "电话"]], story: [["store", "商店"]],
+  sweater: [["sweet", "甜的"]], season: [["reason", "原因"]], busy: [["easy", "容易的"]],
+  clean: [["clear", "清楚的"]], strong: [["string", "细绳"]], friend: [["friendly", "友好的"]]
+};
 function makeOptions(q, field) {
-  var u = UNITS[B.unitIdx];
   var correctText = q[field];
+  /* 干扰项优先从这个词自己的单元出（复习词也一样），同主题义近 */
+  var ui = wordUnit(q.en);
+  var u = UNITS[ui >= 0 ? ui : B.unitIdx];
   var pool = u.words.filter(function (w) { return w[0] !== q.en && w[1] !== q.zh; });
-  if (B.streak >= 2) {
-    pool = pool.slice().sort(function (a, b) {
-      function score(w) {
-        var s = 0;
-        if (w[0].charAt(0) === q.en.charAt(0)) s += 3;
-        s -= Math.abs(w[0].length - q.en.length) * 0.4;
-        if (w[1].charAt(0) === q.zh.charAt(0)) s += 2;
-        return s;
-      }
-      return score(b) - score(a);
-    });
-    pool = shuffle(pool.slice(0, 6)).concat(shuffle(pool.slice(6)));
-  } else {
-    pool = shuffle(pool);
+  function score(w) {
+    var s = 0, en = w[0];
+    if (en.charAt(0) === q.en.charAt(0)) s += 3;                    /* 同首字母：形近/音近 */
+    if (en.slice(-1) === q.en.slice(-1)) s += 1.5;                 /* 同词尾：发音相近 */
+    if (en.slice(-2) === q.en.slice(-2)) s += 1.5;
+    var pre = 0;
+    while (pre < Math.min(en.length, q.en.length) && en.charAt(pre) === q.en.charAt(pre)) pre++;
+    s += pre * 0.8;                                                /* 共同前缀越长越像 */
+    s -= Math.abs(en.length - q.en.length) * 0.4;
+    if (w[1].charAt(0) === q.zh.charAt(0)) s += 2;                 /* 中文义近 */
+    if (q.type === "listen") s *= 1.6;                             /* 听力题更重音近 */
+    return s;
   }
+  pool = pool.slice().sort(function (a, b) { return score(b) - score(a); });
+  /* 连对时从最像的里面挑，平时范围放宽一点 */
+  var topN = B.streak >= 2 ? 5 : 8;
+  pool = shuffle(pool.slice(0, topN)).concat(shuffle(pool.slice(topN)));
   var opts = [correctText];
+  /* 形近易混词优先塞 1 个 */
+  var conf = (CONFUSE[q.en] || []).filter(function (c) { return c[0] !== q.en && c[1] !== q.zh; });
+  if (conf.length) {
+    var ct = field === "en" ? conf[0][0] : conf[0][1];
+    if (opts.indexOf(ct) < 0) opts.push(ct);
+  }
   for (var i = 0; i < pool.length && opts.length < 4; i++) {
     var t = field === "en" ? pool[i][0] : pool[i][1];
     if (opts.indexOf(t) < 0) opts.push(t);
@@ -1480,7 +1640,7 @@ function hintFor(q) {
 function qHead(q, label) {
   var boss = isBossQ();
   return '<div class="q-head"><span class="q-type' + (boss ? " boss" : "") + '">'
-    + (boss ? "决赛圈 BOSS · " : "") + label + '</span>'
+    + (boss ? "决赛圈 BOSS · " : "") + label + (q.review ? " · 跨单元复习" : "") + '</span>'
     + (save.hintCards > 0 ? '<button type="button" class="btn-usecard" id="btn-usecard">用提示卡（剩 ' + save.hintCards + '）</button>' : "")
     + '</div>';
 }
@@ -1729,27 +1889,32 @@ function renderDialogueQ(q) {
 function renderSpell(q) {
   var word = q.en;
   var hard = B.streak >= 3;
-  var givenFirst = !hard && (word.length >= 8 || B.wrongStreak >= 2);
+  /* 分阶段提示（v4）：这个词答对不到 2 次先送首字母，答对 2 次后不送；连错时也送 */
+  var ws = save.wordStats[word];
+  var givenFirst = !hard && ((!ws || (ws.r || 0) < 2) || B.wrongStreak >= 2);
   var need = givenFirst ? word.slice(1) : word;
   var tiles = need.split("");
-  if (word.length <= 5) {
-    var decoys = shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function (c) {
-      return word.indexOf(c) < 0;
-    })).slice(0, 2);
-    tiles = tiles.concat(decoys);
-  }
-  tiles = shuffle(tiles);
+  /* 字母干扰项（v4）：多给 2 个用不到的字母 */
+  var decoys = shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function (c) {
+    return word.indexOf(c) < 0;
+  })).slice(0, 2);
+  tiles = shuffle(tiles.concat(decoys));
   var placed = [], attempts = 0;
   var slots = "";
   for (var i = 0; i < word.length; i++) {
     if (i === 0 && givenFirst) slots += '<div class="slot given">' + word[0] + '</div>';
     else slots += '<div class="slot"></div>';
   }
-  $("quiz").innerHTML = qHead(q, "拼写题")
-    + '<div class="q-main"><div class="q-zh">' + esc(q.zh) + '</div>'
-    + '<div class="q-ask">点下面的字母，把这个单词拼出来'
-    + (givenFirst ? "（第一个字母送给你）" : hard ? "（难度升级：不送首字母啦）" : "") + '</div>'
-    + '<button type="button" class="btn-hint" id="btn-say">点我听发音</button>'
+  var listenSpell = q.sub === "listen";
+  $("quiz").innerHTML = qHead(q, listenSpell ? "听音拼写" : "拼写题")
+    + '<div class="q-main">'
+    + (listenSpell
+      ? '<button type="button" class="btn-speaker pulsing" id="btn-say">' + speakerSVG() + '点我听发音</button>'
+        + '<div class="q-ask" style="margin-top:12px;">听发音，把听到的单词拼出来（不给中文哦）'
+      : '<div class="q-zh">' + esc(q.zh) + '</div>'
+        + '<div class="q-ask">点下面的字母，把这个单词拼出来')
+    + (givenFirst ? "（第一个字母送给你）" : hard ? "（难度升级：不送首字母啦）" : "（这个词你已经会啦，不送首字母）") + '</div>'
+    + (listenSpell ? "" : '<button type="button" class="btn-hint" id="btn-say">点我听发音</button>')
     + '<div class="hint-text" id="hint-text"></div></div>'
     + '<div class="spell-slots" id="spell-slots">' + slots + '</div>'
     + '<div class="tiles" id="tiles">' + tiles.map(function (t, i) {
@@ -1757,7 +1922,8 @@ function renderSpell(q) {
       }).join("") + '</div>'
     + '<div class="spell-tools"><button type="button" class="btn-undo" id="btn-undo">撤销一个字母</button></div>'
     + '<div class="feedback" id="feedback"></div>';
-  $("btn-say").addEventListener("click", function () { speak(q.en); });
+  $("btn-say").addEventListener("click", function () { this.classList.remove("pulsing"); speak(q.en); });
+  if (listenSpell) setTimeout(function () { if (B && !B.finished && B.queue[B.idx] === q && !B.locked) speak(q.en); }, 450);
   function refreshSlots(stateCls) {
     var slotEls = $("spell-slots").querySelectorAll(".slot:not(.given)");
     slotEls.forEach(function (el, i) {
@@ -1866,6 +2032,7 @@ function recordAnswer(q, correct) {
     save.unitStats[ui].t++; if (correct) save.unitStats[ui].r++;
   }
   if (q.type === "sentence" || q.type === "dialogue") {
+    if (correct && q.type === "sentence" && q.sub === "listen") save.daily.listen++;
     recordSentence(q.en, q.zh, q.pattern || "", ui, correct);
     persist();
     return;
@@ -1898,7 +2065,10 @@ function onCorrect(q) {
   if (!q.retry) { B.firstTotal++; B.firstCorrect++; }
   B.kills++;
   B.streak++; B.wrongStreak = 0;
-  var gain = 10 + (B.streak >= 3 ? 5 : 0) + ((q.type === "sentence" || q.type === "dialogue") ? 5 : 0);
+  /* 金币产出下调约三成（v4 防通胀）；拼写答对额外加成，鼓励攻坚 */
+  var gain = 7 + (B.streak >= 3 ? 4 : 0)
+    + ((q.type === "sentence" || q.type === "dialogue") ? 4 : 0)
+    + (q.type === "spell" ? 4 : 0);
   B.coinsGain += gain;
   renderDots(); showCombo();
   if (B.streak === 3) setTimeout(function () { toast("难度升级：决赛圈模式！<br>毒圈更快，选项更像，拼写不送首字母", 2500); }, 500);
@@ -1960,7 +2130,8 @@ $("btn-fire").addEventListener("click", function () {
     boomAt(aim.cross);
     hitReact($("mon-art"));
     var dmg = 9 + Math.min(B.streak, 5) + (crit ? 10 : 0)
-      + ((q.type === "sentence" || q.type === "dialogue") ? 7 : 0);
+      + ((q.type === "sentence" || q.type === "dialogue") ? 7 : 0)
+      + (q.type === "spell" ? 5 : 0);
     if (boss) dmg = Math.max(dmg, B.monHP);
     else dmg = Math.min(dmg, Math.max(0, B.monHP - 8));
     if (crit) { B.crits++; sfxCrit(); } else sfxHit();
@@ -2075,12 +2246,14 @@ function finishBattle(killed) {
   var stars = acc >= 1 ? 3 : (acc >= 0.8 ? 2 : 1);
   var prev = save.stars[B.unitIdx] || 0;
   if (stars > prev) save.stars[B.unitIdx] = stars;
-  var intelBonus = (killed && intelCount() >= 12) ? 30 : 0;
+  var intelBonus = (killed && intelCount() >= 12) ? 20 : 0;
   B.coinsGain += intelBonus;
   save.coins += B.coinsGain;
   save.totalGames++;
   if (killed) save.wins++;
   save.daily.games++;
+  var recDone = B.unitIdx === B.recUnit && save.daily.rec < 1;
+  if (recDone) save.daily.rec = 1;
   persist();
   var u = UNITS[B.unitIdx];
   var place = killed ? 1 : (acc >= 0.8 ? 2 : (acc >= 0.6 ? 3 : 5));
@@ -2111,6 +2284,7 @@ function finishBattle(killed) {
     : stars === 2 ? "很棒！差一点就全对啦，错词已经记进错词本。"
     : "过关啦！错词会在后面的关卡里再出现，打败它们就能毕业。";
   if (intelBonus) note += "<br>情报碎片集齐加成：决赛圈额外 +" + intelBonus + " 金币！";
+  if (recDone) note += "<br>今日推荐落点打完啦！回大厅在今日任务里领额外金币。";
   if (currentRank().idx > B.rankBefore) note += "<br>段位晋升到「" + currentRank().rank.name + "」啦！";
   $("result-note").innerHTML = note;
   $("btn-result-next").textContent = B.unitIdx >= UNITS.length - 1 ? "再打落点 1 →" : "下一关 →";
@@ -2161,7 +2335,7 @@ function renderArmory() {
       var equipped = save.equipped[kind] === g.id;
       return '<div class="gear-item' + (equipped ? " equipped" : "") + (owned ? "" : " locked") + '">'
         + '<div class="gear-swatch" style="background:linear-gradient(135deg,' + g.color + ',' + g.dark + ')"></div>'
-        + '<div class="gear-name">' + g.name + '</div>'
+        + '<div class="gear-name">' + g.name + (g.rare ? ' <span style="color:#e0336b;">★稀有</span>' : "") + '</div>'
         + '<div class="gear-desc">' + (owned ? g.desc : "还没抽到，开补给箱试试") + '</div>'
         + '<button type="button" class="btn-equip' + (equipped ? " on" : "") + '" data-gear="' + g.id + '"'
         + ((!owned || equipped) ? " disabled" : "") + '>'
@@ -2179,20 +2353,25 @@ function renderArmory() {
     });
   });
 }
+var CRATE_PRICE = 60;
 function openCrate() {
-  if (save.coins < 40) {
-    toast("金币不够啦，还差 " + (40 - save.coins) + " 个<br>打一关或做今日任务就能赚回来");
+  if (save.coins < CRATE_PRICE) {
+    toast("金币不够啦，还差 " + (CRATE_PRICE - save.coins) + " 个<br>打一关或做今日任务就能赚回来");
     sfxWrong();
     return;
   }
-  save.coins -= 40;
+  save.coins -= CRATE_PRICE;
   var notOwned = GEAR.filter(function (g) { return save.inventory.indexOf(g.id) < 0; });
   var prize = null, coinBack = 0;
   if (notOwned.length) {
-    prize = notOwned[Math.floor(Math.random() * notOwned.length)];
+    /* 稀有装备小概率（约 18%），普通装备为主 */
+    var rares = notOwned.filter(function (g) { return g.rare; });
+    var normals = notOwned.filter(function (g) { return !g.rare; });
+    var pool = (rares.length && (!normals.length || Math.random() < 0.18)) ? rares : normals;
+    prize = pool[Math.floor(Math.random() * pool.length)];
     save.inventory.push(prize.id);
   } else {
-    coinBack = 30; save.coins += coinBack;
+    coinBack = 40; save.coins += coinBack;
   }
   persist();
   sfxCrate(); buzz([40, 60, 40, 60, 120]);
@@ -2203,7 +2382,7 @@ function openCrate() {
   $("crate-mask").classList.add("show");
   setTimeout(function () {
     if (prize) {
-      m.innerHTML = '<h2>抽到新装备！</h2>'
+      m.innerHTML = '<h2>' + (prize.rare ? "抽到稀有装备！！" : "抽到新装备！") + '</h2>'
         + '<div class="crate-prize"><div class="gear-swatch" style="width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,' + prize.color + ',' + prize.dark + ')"></div>'
         + '<div style="font-size:34px;font-weight:900;color:#173a6b;">' + prize.name + '</div>'
         + '<p>' + KIND_NAME[prize.kind] + ' · ' + prize.desc + '</p></div>'
@@ -2769,7 +2948,7 @@ function finishScenario() {
   var first = !save.intel[sc.id];
   save.intel[sc.id] = 1;
   save.scenariosDone[sc.id] = (save.scenariosDone[sc.id] || 0) + 1;
-  var coins = first ? 25 : 12;
+  var coins = first ? 18 : 8;
   save.coins += coins;
   save.daily.talk++;
   persist();
@@ -2888,7 +3067,7 @@ function renderCampRound() {
     });
 }
 function finishCamp() {
-  var coins = C.helped >= 3 ? 20 : 30;
+  var coins = C.helped >= 3 ? 14 : 21;
   save.coins += coins;
   save.campDone++;
   save.daily.talk++;
@@ -2989,6 +3168,7 @@ function reportText() {
   lines.push("错句 TOP：" + (topSent.length
     ? topSent.map(function (en) { return en + "（错" + save.sentWrong[en].count + "次）"; }).join("、")
     : "暂无错句"));
+  lines.push("本版调优说明（v4，据首份战报）：拼写占比升至约25%，长词/错词优先拼写，加入听音拼写、字母干扰项和分阶段首字母提示，always/shop/playground/hot/cloudy 未毕业前每关轮换复现2个（优先拼写）；单词题与单词听力各降至约10%，多听整句，句子+对话约55%；每关混入2道跨单元复习词，大厅「今日推荐落点」指向练得最少的单元；新增战神段位（积分64+星星17/18+情景对话8/12+句子正确率70%），毒圈随段位加速，干扰项改形近/音近词；金币产出下调约三成，补给箱60金币并加入稀有装备。");
   lines.push("请根据这份战报，帮我调整下一版的词库、句型重点和难度。");
   return lines.join("\n");
 }
