@@ -34,6 +34,12 @@
   .cloud.c2::before { width: 52px; height: 52px; top: -26px; left: 16px; }
   .cloud.c2::after { width: 36px; height: 36px; top: -16px; right: 14px; }
   .screen { display: none; } .screen.active { display: block; }
+  .offline-bar {
+    display: none; background: rgba(23,58,107,.92); color: #fff; text-align: center;
+    font-size: 17px; font-weight: 800; line-height: 1.5; padding: 10px 16px;
+    border-radius: 16px; margin-bottom: 12px; box-shadow: 0 4px 0 rgba(33,48,74,.25);
+  }
+  .offline-bar.show { display: block; }
 
   /* ===== 大厅 HUD ===== */
   .hud {
@@ -591,6 +597,7 @@
 
   <!-- ===== 大厅 / 落点地图 ===== -->
   <section id="screen-map" class="screen active">
+    <div class="offline-bar" id="offline-bar" role="status">离线模式：可以继续玩，听力发音可能没声音，看提示答题</div>
     <div class="subject-switch" id="subject-switch">
       <button type="button" class="subj-btn sb-en" data-subj="en"><span class="sb-name">英语</span><span class="sb-sub">单词句子 · 情景对话</span></button>
       <button type="button" class="subj-btn sb-math" data-subj="math"><span class="sb-name">数学</span><span class="sb-sub">数字要塞 · 计算闯关</span></button>
@@ -644,7 +651,7 @@
     </div>
 
     <div class="map" id="map"></div>
-    <p class="parent-tip">家长提示：现在是三科版（v5）——顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
+    <p class="parent-tip">家长提示：现在是 v6 离线缓存版（三科）——第一次要联网打开，之后没网也能从微信收藏打开试试；听力在线发音没网时自动用文字提示兜底。顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
   </section>
 
   <!-- ===== 战斗 ===== -->
@@ -1044,6 +1051,28 @@ function zhOf(en) {
       if (UNITS[i].words[j][0] === en) return UNITS[i].words[j][1];
   return save.wrong[en] ? save.wrong[en].zh : "";
 }
+
+/* ============ 离线状态（v6） ============ */
+function isOffline() { return navigator.onLine === false; }
+function updateOfflineBar() {
+  var bar = $("offline-bar");
+  if (bar) bar.classList.toggle("show", isOffline());
+}
+/* 英语听力题离线兜底：自动显示首字母+中文提示（复用 hintFor），不卡关 */
+function offlineHint(q) {
+  if (!q || q.subject || !isOffline()) return;
+  var isListenQ = q.type === "listen"
+    || (q.type === "sentence" && q.sub === "listen")
+    || (q.type === "spell" && q.sub === "listen");
+  if (!isListenQ) return;
+  var ht = $("hint-text");
+  if (ht) ht.textContent = "离线提示：" + hintFor(q);
+}
+window.addEventListener("offline", function () {
+  updateOfflineBar();
+  if (typeof B !== "undefined" && B && !B.finished && B.queue) offlineHint(B.queue[B.idx]);
+});
+window.addEventListener("online", updateOfflineBar);
 
 /* ============ 朗读（双保险，保留原逻辑） ============ */
 var enVoice = null;
@@ -1911,6 +1940,7 @@ function renderQuestion() {
   }
   bindHintCard(q);
   autoHint(q);
+  offlineHint(q);
   attachTutor(q);
   startZone(q);
 }
@@ -4809,7 +4839,7 @@ function reportText() {
   lines.push("【对话辅导】点「我不会」求助 " + t.hints + " 次（英语 " + t.hintEn + "、数学 " + t.hintMath
     + "、语文 " + t.hintZh + "）；听讲解 " + t.explains + " 次；讲解后同类题重试正确率 "
     + pct(t.retryR, t.retryT) + "（" + t.retryR + "/" + t.retryT + "）。");
-  lines.push("本版说明（v5 三科版）：新增数学 6 要塞（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化，题目随机生成、数字键盘答题、应用题分步对话）与语文 6 关卡（生字词、成语、古诗六首、句子、阅读、口语交际）；三科可切换，金币装备段位共享，星星错题分科统计；每题可点「我不会」获得三级递进提示（不扣血），答错先分步讲解再做同类变式题；错题本分学科，战报含三科数据与辅导统计。");
+  lines.push("本版说明（v6 离线缓存版）：在三科版基础上加离线缓存——第一次联网打开后，没网也能从微信收藏打开继续玩，离线时大厅有提示条、英语听力题自动给首字母+中文文字提示兜底；玩法与存档不变。三科内容：数学 6 要塞（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化，题目随机生成、数字键盘答题、应用题分步对话）与语文 6 关卡（生字词、成语、古诗六首、句子、阅读、口语交际）；三科可切换，金币装备段位共享，星星错题分科统计；每题可点「我不会」获得三级递进提示（不扣血），答错先分步讲解再做同类变式题；错题本分学科，战报含三科数据与辅导统计。");
   lines.push("请根据这份战报，帮我调整下一版三科的重点和难度。");
   return lines.join("\n");
 }
@@ -4887,6 +4917,25 @@ document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
   });
 });
 renderMap();
+updateOfflineBar();
+
+/* ============ 离线缓存（v6）：注册 Service Worker ============
+   sw.js 与 index.html 同级（仓库根目录），scope 为当前目录。
+   缓存策略（sw.js 须与此对齐）：
+   - 缓存名带版本号，如 monster-game-v6；发新版时改版本号。
+   - install：预缓存 ./ 和 ./index.html，并 skipWaiting。
+   - activate：删除旧版本缓存，并 clients.claim()。
+   - fetch：导航请求 network-first，失败回退缓存的 index.html（断网也能打开大厅）；
+            同源静态资源 cache-first 并后台更新（stale-while-revalidate）；
+            跨域请求（如在线发音）不拦截，离线时由页面文字提示兜底。
+   注册失败静默（本地文件打开、无 sw.js 的环境都不报错、不影响游戏）。 */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", function () {
+    try {
+      navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+    } catch (e) {}
+  });
+}
 </script>
 </body>
 </html>
