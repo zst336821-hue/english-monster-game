@@ -651,7 +651,7 @@
     </div>
 
     <div class="map" id="map"></div>
-    <p class="parent-tip">家长提示：现在是 v6 离线缓存版（三科）——第一次要联网打开，之后没网也能从微信收藏打开试试；听力在线发音没网时自动用文字提示兜底。顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
+    <p class="parent-tip">家长提示：现在是 v7 修复版（三科）——第一次要联网打开，之后没网也能从微信收藏打开试试；听力没声音时可换个声音或看文字提示兜底。进度存在这台学习机上，微信清缓存可能会清掉，家长请偶尔到「家长战报」复制一段「进度码」存到微信里备份，丢了能粘贴恢复。顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
   </section>
 
   <!-- ===== 战斗 ===== -->
@@ -725,7 +725,7 @@
       <span class="pill" style="margin-left:auto;font-size:18px;" id="camp-progress"></span>
     </div>
     <div class="page-card" style="max-width:900px;">
-      <div class="page-sub" style="margin-bottom:8px;">队友小杰会随机问你问题，你点词块拼出自己的回答。答案不用和课本一模一样，说得对路就算对！连聊 5 轮得 30 金币。</div>
+      <div class="page-sub" style="margin-bottom:8px;">队友小杰会随机问你问题，你点词块拼出自己的回答。答案不用和课本一模一样，说得对路就算对！连聊 5 轮得 21 金币（用示范答案帮忙多时得 14 金币）。</div>
       <div class="chat-log" id="camp-log"></div>
       <div id="camp-reply"></div>
       <div id="camp-shadow"></div>
@@ -820,6 +820,13 @@
       <div class="btn-row" style="margin-top:16px;">
         <button class="btn-big btn-next" id="btn-copy-report" type="button">一键复制战报</button>
       </div>
+      <h3 style="font-size:24px;color:#173a6b;margin:26px 0 8px;">进度码备份 / 恢复</h3>
+      <p style="font-size:17px;font-weight:700;color:#5a718c;line-height:1.65;margin:0 0 10px;">进度存在这台机器上，微信清缓存可能会清掉。家长偶尔复制下面这段进度码，存到微信收藏或备忘录里；进度丢了时，把进度码粘贴回这里点「用进度码恢复」就能找回。</p>
+      <textarea class="report-box" id="progress-code" style="min-height:110px;" placeholder="这里是当前进度码；恢复时把以前备份的进度码粘贴到这里"></textarea>
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn-big btn-map" id="btn-copy-progress" type="button">复制进度码</button>
+        <button class="btn-big btn-next" id="btn-import-progress" type="button">用进度码恢复</button>
+      </div>
     </div>
   </section>
 
@@ -863,9 +870,8 @@
       <li>如果没有这一项，就长按这条游戏链接，选「收藏」，再把聊天置顶，下次从收藏里点开也一样快</li>
       <li>如果是在浏览器里打开的，点浏览器菜单里的「添加到主屏幕 / 安装应用」</li>
     </ol>
-    <p style="font-size:17px;">小提示：学习机的系统如果不让装桌面图标，用「收藏 + 置顶」是最稳的办法，进度都存在这台机器上，不会丢。</p>
+    <p style="font-size:17px;">小提示：学习机的系统如果不让装桌面图标，用「收藏 + 置顶」打开最稳。进度存在这台机器上，微信清缓存可能会清掉——家长请偶尔到「家长战报」复制一段「进度码」备份，丢了能恢复。微信里下载游戏文件常常被拦住，所以这里不提供下载。</p>
     <div class="btn-row">
-      <button class="btn-big btn-map" id="btn-download" type="button">下载游戏文件</button>
       <button class="btn-big btn-next" id="btn-desktop-close" type="button">知道了</button>
     </div>
   </div>
@@ -954,41 +960,142 @@ var save = {
   tutor: { hints: 0, hintEn: 0, hintMath: 0, hintZh: 0, explains: 0, retryR: 0, retryT: 0 },
   daily: freshDaily()
 };
+var SAVE_BACKUP_KEY = SAVE_KEY + "_backup";
+var saveLoadFailed = false;
 try {
   var raw = localStorage.getItem(SAVE_KEY);
-  if (raw) { var p = JSON.parse(raw); if (p && typeof p === "object") save = Object.assign(save, p); }
+  if (raw) {
+    var parsedSave = null;
+    try { parsedSave = JSON.parse(raw); } catch (e1) { parsedSave = null; }
+    if (parsedSave && typeof parsedSave === "object" && !Array.isArray(parsedSave)) {
+      save = Object.assign(save, parsedSave);
+    } else {
+      /* 存档损坏：先把原字符串备份到另一个 key，绝不立即 persist 覆盖它 */
+      saveLoadFailed = true;
+      try {
+        if (!localStorage.getItem(SAVE_BACKUP_KEY)) localStorage.setItem(SAVE_BACKUP_KEY, raw);
+        else localStorage.setItem(SAVE_BACKUP_KEY + "_" + Date.now(), raw);
+      } catch (e2) {}
+    }
+  }
 } catch (e) {}
-/* 兼容迁移：补齐新字段，旧进度原样保留 */
-if (!Array.isArray(save.inventory)) save.inventory = ["w0", "h0", "b0"];
-["w0", "h0", "b0"].forEach(function (id) { if (save.inventory.indexOf(id) < 0) save.inventory.push(id); });
-if (!save.equipped || typeof save.equipped !== "object") save.equipped = { weapon: "w0", helmet: "h0", backpack: "b0" };
-if (!save.wordStats) save.wordStats = {};
-if (!save.unitStats) save.unitStats = {};
-if (!save.typeStats) save.typeStats = {};
-["word", "listen", "spell", "sentence", "dialogue"].forEach(function (k) { if (!save.typeStats[k]) save.typeStats[k] = { r: 0, t: 0, ms: 0 }; });
-["intel", "scenariosDone", "sentWrong", "sentStats", "patternStats", "seenPatterns"].forEach(function (k) {
-  if (!save[k] || typeof save[k] !== "object") save[k] = {};
-});
-["shadowCount", "translateViews", "campDone"].forEach(function (k) { if (typeof save[k] !== "number") save[k] = 0; });
-if (typeof save.hintCards !== "number") save.hintCards = 1;
-if (typeof save.shieldCards !== "number") save.shieldCards = 0;
-if (typeof save.wins !== "number") save.wins = 0;
-if (typeof save.totalGames !== "number") save.totalGames = 0;
-if (save.vibrate === undefined) save.vibrate = true;
-if (!save.daily || save.daily.date !== todayStr()) save.daily = freshDaily();
-["games", "listen", "spell", "talk", "shadow", "rec", "enGames", "mathGames", "zhGames"].forEach(function (k) { if (typeof save.daily[k] !== "number") save.daily[k] = 0; });
-/* v5 三科迁移：旧存档原样保留，只补新学科字段 */
-if (["en", "math", "zh"].indexOf(save.subject) < 0) save.subject = "en";
-["starsMath", "starsZh", "mathStats", "zhStats", "mathWrong", "zhWrong"].forEach(function (k) {
-  if (!save[k] || typeof save[k] !== "object") save[k] = {};
-});
-if (!save.tutor || typeof save.tutor !== "object") save.tutor = {};
-["hints", "hintEn", "hintMath", "hintZh", "explains", "retryR", "retryT"].forEach(function (k) {
-  if (typeof save.tutor[k] !== "number") save.tutor[k] = 0;
-});
-if (!save.daily.claimed) save.daily.claimed = {};
+/* 兼容迁移 + 类型修复：旧存档原样保留，损坏字段给默认值，绝不因类型问题崩掉 */
+function isPlainObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+function numOr(x, dflt) { return (typeof x === "number" && isFinite(x)) ? x : dflt; }
+function sanitizeSave() {
+  ["coins", "wins", "totalGames", "hintCards", "shieldCards", "shadowCount", "translateViews", "campDone"].forEach(function (k) {
+    save[k] = Math.max(0, Math.floor(numOr(save[k], k === "hintCards" ? 1 : 0)));
+  });
+  if (typeof save.sound !== "boolean") save.sound = true;
+  if (typeof save.vibrate !== "boolean") save.vibrate = true;
+  ["stars", "starsMath", "starsZh", "wrong", "sentWrong", "wordStats", "unitStats",
+   "mathStats", "zhStats", "mathWrong", "zhWrong", "intel", "scenariosDone",
+   "sentStats", "patternStats", "seenPatterns"].forEach(function (k) {
+    if (!isPlainObj(save[k])) save[k] = {};
+  });
+  ["stars", "starsMath", "starsZh"].forEach(function (k) {
+    Object.keys(save[k]).forEach(function (i) {
+      var v = Math.floor(numOr(save[k][i], 0));
+      if (v <= 0) delete save[k][i]; else save[k][i] = Math.min(3, v);
+    });
+  });
+  Object.keys(save.wrong).forEach(function (en) {
+    var w = save.wrong[en];
+    if (!isPlainObj(w)) { delete save.wrong[en]; return; }
+    w.zh = typeof w.zh === "string" ? w.zh : "";
+    w.count = Math.max(1, Math.floor(numOr(w.count, 1)));
+  });
+  Object.keys(save.sentWrong).forEach(function (en) {
+    var w = save.sentWrong[en];
+    if (!isPlainObj(w)) { delete save.sentWrong[en]; return; }
+    w.zh = typeof w.zh === "string" ? w.zh : "";
+    w.pattern = typeof w.pattern === "string" ? w.pattern : "";
+    w.count = Math.max(1, Math.floor(numOr(w.count, 1)));
+  });
+  ["mathWrong", "zhWrong"].forEach(function (k) {
+    Object.keys(save[k]).forEach(function (key) {
+      var w = save[k][key];
+      if (!isPlainObj(w) || typeof w.kind !== "string" || typeof w.prompt !== "string") { delete save[k][key]; return; }
+      w.unit = Math.min(5, Math.max(0, Math.floor(numOr(w.unit, 0))));
+      w.answer = typeof w.answer === "string" ? w.answer : String(w.answer == null ? "" : w.answer);
+      w.count = Math.max(1, Math.floor(numOr(w.count, 1)));
+      w.streak = Math.max(0, Math.floor(numOr(w.streak, 0)));
+    });
+  });
+  ["wordStats", "sentStats"].forEach(function (k) {
+    Object.keys(save[k]).forEach(function (key) {
+      var w = save[k][key];
+      if (!isPlainObj(w)) { delete save[k][key]; return; }
+      w.r = Math.max(0, Math.floor(numOr(w.r, 0)));
+      w.w = Math.max(0, Math.floor(numOr(w.w, 0)));
+      w.streak = Math.max(0, Math.floor(numOr(w.streak, 0)));
+    });
+  });
+  ["unitStats", "mathStats", "zhStats"].forEach(function (k) {
+    Object.keys(save[k]).forEach(function (key) {
+      var w = save[k][key];
+      if (!isPlainObj(w)) { delete save[k][key]; return; }
+      w.r = Math.max(0, Math.floor(numOr(w.r, 0)));
+      w.t = Math.max(w.r, Math.floor(numOr(w.t, 0)));
+    });
+  });
+  if (!isPlainObj(save.typeStats)) save.typeStats = {};
+  ["word", "listen", "spell", "sentence", "dialogue"].forEach(function (k) {
+    if (!isPlainObj(save.typeStats[k])) save.typeStats[k] = { r: 0, t: 0, ms: 0 };
+    var ts = save.typeStats[k];
+    ts.r = Math.max(0, Math.floor(numOr(ts.r, 0)));
+    ts.t = Math.max(ts.r, Math.floor(numOr(ts.t, 0)));
+    ts.ms = Math.max(0, numOr(ts.ms, 0));
+  });
+  if (!Array.isArray(save.inventory)) save.inventory = ["w0", "h0", "b0"];
+  save.inventory = save.inventory.filter(function (id) {
+    return typeof id === "string" && GEAR.some(function (g) { return g.id === id; });
+  });
+  ["w0", "h0", "b0"].forEach(function (id) { if (save.inventory.indexOf(id) < 0) save.inventory.push(id); });
+  if (!isPlainObj(save.equipped)) save.equipped = { weapon: "w0", helmet: "h0", backpack: "b0" };
+  [["weapon", "w0"], ["helmet", "h0"], ["backpack", "b0"]].forEach(function (pair) {
+    var g = null;
+    GEAR.forEach(function (x) { if (x.id === save.equipped[pair[0]]) g = x; });
+    if (!g || g.kind !== pair[0]) save.equipped[pair[0]] = pair[1];
+    if (save.inventory.indexOf(save.equipped[pair[0]]) < 0) save.inventory.push(save.equipped[pair[0]]);
+  });
+  if (["en", "math", "zh"].indexOf(save.subject) < 0) save.subject = "en";
+  if (!isPlainObj(save.tutor)) save.tutor = {};
+  ["hints", "hintEn", "hintMath", "hintZh", "explains", "retryR", "retryT"].forEach(function (k) {
+    save.tutor[k] = Math.max(0, Math.floor(numOr(save.tutor[k], 0)));
+  });
+  if (!isPlainObj(save.daily) || save.daily.date !== todayStr()) save.daily = freshDaily();
+  ["games", "listen", "spell", "talk", "shadow", "rec", "enGames", "mathGames", "zhGames"].forEach(function (k) {
+    save.daily[k] = Math.max(0, Math.floor(numOr(save.daily[k], 0)));
+  });
+  if (!isPlainObj(save.daily.claimed)) save.daily.claimed = {};
+}
+sanitizeSave();
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
-persist();
+if (!saveLoadFailed) persist();
+
+/* ---------- 进度码：导出/导入（家长备份，防微信清缓存） ---------- */
+function progressChecksum(str) {
+  var h = 5381;
+  for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return h.toString(36);
+}
+function encodeProgress() {
+  var json = JSON.stringify(save);
+  var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return "全科吃鸡进度码v7:" + b64 + "." + progressChecksum(b64);
+}
+function decodeProgress(text) {
+  var t = String(text || "").replace(/\s+/g, "");
+  var m = t.match(/进度码v7:([A-Za-z0-9_-]+)\.([a-z0-9]+)/) || t.match(/^([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);
+  if (!m) throw new Error("format");
+  if (progressChecksum(m[1]) !== m[2]) throw new Error("checksum");
+  var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+  var obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("format");
+  return obj;
+}
 
 /* ============ 小工具 ============ */
 function $(id) { return document.getElementById(id); }
@@ -1052,7 +1159,7 @@ function zhOf(en) {
   return save.wrong[en] ? save.wrong[en].zh : "";
 }
 
-/* ============ 离线状态（v6） ============ */
+/* ============ 离线状态（v7） ============ */
 function isOffline() { return navigator.onLine === false; }
 function updateOfflineBar() {
   var bar = $("offline-bar");
@@ -1061,16 +1168,25 @@ function updateOfflineBar() {
 /* 英语听力题离线兜底：自动显示首字母+中文提示（复用 hintFor），不卡关 */
 function offlineHint(q) {
   if (!q || q.subject || !isOffline()) return;
-  var isListenQ = q.type === "listen"
+  var isListenQ = q.type === "listen" || q.type === "dialogue"
     || (q.type === "sentence" && q.sub === "listen")
     || (q.type === "spell" && q.sub === "listen");
   if (!isListenQ) return;
   var ht = $("hint-text");
   if (ht) ht.textContent = "离线提示：" + hintFor(q);
 }
+/* 情景对话 listen 轮次离线兜底：直接把 NPC 句子文字显示出来，不卡关 */
+function offlineTalkHint() {
+  if (!isOffline() || typeof T === "undefined" || !T || !T.sc) return;
+  var r = T.sc.rounds[T.idx];
+  if (!r || r[2] !== "listen" || T.meaningDone) return;
+  var ens = $("talk-log") ? $("talk-log").querySelectorAll(".b-en") : [];
+  if (ens.length) ens[ens.length - 1].textContent = r[0] + "（离线看文字）";
+}
 window.addEventListener("offline", function () {
   updateOfflineBar();
   if (typeof B !== "undefined" && B && !B.finished && B.queue) offlineHint(B.queue[B.idx]);
+  offlineTalkHint();
 });
 window.addEventListener("online", updateOfflineBar);
 
@@ -1089,12 +1205,20 @@ if ("speechSynthesis" in window) {
 }
 var audioEl = null;
 function speakByAudio(text) {
+  /* 在线发音失败（没网/被拦）时自动回退系统朗读，不让孩子干等 */
+  var fellBack = false;
+  function fallback() {
+    if (fellBack) return;
+    fellBack = true;
+    speakBySynth(text);
+  }
   try {
     if (!audioEl) audioEl = new Audio();
+    audioEl.onerror = fallback;
     audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
     var pr = audioEl.play();
-    if (pr && pr.catch) pr.catch(function () {});
-  } catch (e) {}
+    if (pr && pr.catch) pr.catch(fallback);
+  } catch (e) { fallback(); }
 }
 function speakBySynth(text) {
   try {
@@ -1114,6 +1238,7 @@ function speak(text) {
 }
 function speakAlt(text) {
   if (!save.sound) return;
+  /* 换个声音：和 speak 用相反的那条路，失败再自动回退另一条 */
   if (enVoice) speakByAudio(text);
   else if (!speakBySynth(text)) speakByAudio(text);
 }
@@ -1649,7 +1774,7 @@ function startBattle(unitIdx) {
     results: [], requeued: {}, locked: false, finished: false, aiming: false,
     airdropUsed: false, bossAnnounced: false, qStart: 0,
     zoneTimer: null, zoneLeft: 0, zoneTotal: 0, aim: null, rankBefore: currentRank().idx,
-    recUnit: recommendedUnit()
+    recUnit: recommendedUnit(), seenKeys: {}, mode: null
   };
   $("battle-title").textContent = "落点 " + (unitIdx + 1) + " · " + u.zh;
   $("monster-name").textContent = u.monster;
@@ -1873,7 +1998,7 @@ function autoHint(q) {
 function renderQuestion() {
   B.locked = false; B.aiming = false; B.hintLevel = 0;
   var desc = B.queue[B.idx];
-  if (desc && desc.gen) B.queue[B.idx] = materialize(desc);
+  if (desc && desc.gen) B.queue[B.idx] = materialize(desc, B.seenKeys);
   $("aim-layer").classList.remove("show");
   $("fire-bar").classList.remove("show");
   renderDots();
@@ -1898,10 +2023,12 @@ function renderQuestion() {
         + '<div class="q-main"><div class="q-word">' + esc(q.en) + '</div>'
         + '<div class="q-ask">这个单词是什么意思？</div>'
         + '<button type="button" class="btn-hint" id="btn-say">点我听发音</button>'
+        + '<button type="button" class="btn-hint" id="btn-say-alt">换个声音</button>'
         + '<div class="hint-text" id="hint-text"></div></div>'
         + optionsHTML(makeOptions(q, "zh"))
         + '<div class="feedback" id="feedback"></div>';
       $("btn-say").addEventListener("click", function () { speak(q.en); });
+      $("btn-say-alt").addEventListener("click", function () { speakAlt(q.en); });
       bindOptions(q, q.zh);
     } else {
       quiz.innerHTML = qHead(q, "单词题")
@@ -1995,6 +2122,7 @@ function renderSentenceQ(q) {
       + '<button type="button" class="btn-speaker pulsing" id="btn-listen-sent">' + speakerSVG() + '点我听整句</button>'
       + '<div class="q-ask" style="margin-top:12px;">听到的句子是什么意思？可以多听几遍</div>'
       + '<button type="button" class="btn-hint" id="btn-listen-sent-alt">听不到？换个声音听</button>'
+      + '<button type="button" class="btn-hint" id="btn-listen-sent-hint">还是没声音？看提示</button>'
       + '<div class="hint-text" id="hint-text"></div></div>'
       + '<div class="reply-opts">' + opts.map(function (o) {
           return '<button type="button" class="reply-opt" data-val="' + esc(o) + '">' + esc(o) + '</button>';
@@ -2002,6 +2130,10 @@ function renderSentenceQ(q) {
       + '<div class="feedback" id="feedback"></div>';
     $("btn-listen-sent").addEventListener("click", function () { this.classList.remove("pulsing"); speak(q.en); });
     $("btn-listen-sent-alt").addEventListener("click", function () { speakAlt(q.en); });
+    $("btn-listen-sent-hint").addEventListener("click", function () {
+      $("hint-text").textContent = hintFor(q);
+      this.style.display = "none";
+    });
     bindReplyOpts(q, q.zh);
     setTimeout(function () { if (B && !B.finished && B.queue[B.idx] === q && !B.locked) speak(q.en); }, 450);
     return;
@@ -2055,6 +2187,7 @@ function renderDialogueQ(q) {
     + '<div class="b-zh" id="dq-zh" style="display:none;font-size:18px;font-weight:700;color:#5a718c;">' + esc(q.npcZh) + '</div>'
     + '<div class="b-tools" style="display:flex;gap:8px;margin-top:10px;">'
     + '<button type="button" class="mini-btn" id="dq-speak">' + speakerSVG() + '听一听</button>'
+    + '<button type="button" class="mini-btn" id="dq-speak-alt">换个声音</button>'
     + '<button type="button" class="mini-btn" id="dq-zh-btn">看中文</button>'
     + '</div></div>'
     + '<div class="hint-text" id="hint-text"></div></div>';
@@ -2085,8 +2218,9 @@ function renderDialogueQ(q) {
       + '<div class="feedback" id="feedback"></div>';
     bindReplyOpts(q, q.en);
   }
-  var sp = $("dq-speak"), zb = $("dq-zh-btn");
+  var sp = $("dq-speak"), spa = $("dq-speak-alt"), zb = $("dq-zh-btn");
   if (sp) sp.addEventListener("click", function () { speak(q.npc); });
+  if (spa) spa.addEventListener("click", function () { speakAlt(q.npc); });
   if (zb) zb.addEventListener("click", function () {
     var el = $("dq-zh");
     var show = el.style.display === "none";
@@ -2127,6 +2261,8 @@ function renderSpell(q) {
         + '<div class="q-ask">点下面的字母，把这个单词拼出来')
     + (givenFirst ? "（第一个字母送给你）" : hard ? "（难度升级：不送首字母啦）" : "（这个词你已经会啦，不送首字母）") + '</div>'
     + (listenSpell ? "" : '<button type="button" class="btn-hint" id="btn-say">点我听发音</button>')
+    + '<button type="button" class="btn-hint" id="btn-say-alt">听不到？换个声音听</button>'
+    + (listenSpell ? '<button type="button" class="btn-hint" id="btn-say-hint">还是没声音？看提示</button>' : "")
     + '<div class="hint-text" id="hint-text"></div></div>'
     + '<div class="spell-slots" id="spell-slots">' + slots + '</div>'
     + '<div class="tiles" id="tiles">' + tiles.map(function (t, i) {
@@ -2135,6 +2271,12 @@ function renderSpell(q) {
     + '<div class="spell-tools"><button type="button" class="btn-undo" id="btn-undo">撤销一个字母</button></div>'
     + '<div class="feedback" id="feedback"></div>';
   $("btn-say").addEventListener("click", function () { this.classList.remove("pulsing"); speak(q.en); });
+  $("btn-say-alt").addEventListener("click", function () { speakAlt(q.en); });
+  var sayHint = $("btn-say-hint");
+  if (sayHint) sayHint.addEventListener("click", function () {
+    $("hint-text").textContent = hintFor(q);
+    this.style.display = "none";
+  });
   if (listenSpell) setTimeout(function () { if (B && !B.finished && B.queue[B.idx] === q && !B.locked) speak(q.en); }, 450);
   function refreshSlots(stateCls) {
     var slotEls = $("spell-slots").querySelectorAll(".slot:not(.given)");
@@ -2473,7 +2615,7 @@ function finishBattle(killed) {
   if (B.subject === "math") save.daily.mathGames++;
   else if (B.subject === "zh") save.daily.zhGames++;
   else save.daily.enGames++;
-  var recDone = B.subject === "en" && B.unitIdx === B.recUnit && save.daily.rec < 1;
+  var recDone = !B.mode && B.unitIdx === B.recUnit && save.daily.rec < 1;
   if (recDone) save.daily.rec = 1;
   persist();
   var u = B.unitObj;
@@ -2811,7 +2953,8 @@ function bubbleHTML(name, color, en, zh, opts) {
     + '<div class="b-en" id="' + id + '-en">' + esc(en) + '</div>'
     + '<div class="b-zh" id="' + id + '-zh" style="display:none;">' + esc(zh || "") + '</div>'
     + '<div class="b-tools">'
-    + (opts.noSpeak ? "" : '<button type="button" class="mini-btn" data-speak="' + esc(en) + '">' + speakerSVG() + '听一听</button>')
+    + (opts.noSpeak ? "" : '<button type="button" class="mini-btn" data-speak="' + esc(en) + '">' + speakerSVG() + '听一听</button>'
+      + '<button type="button" class="mini-btn" data-speak-alt="' + esc(en) + '">换个声音</button>')
     + (zh && !opts.noZh ? '<button type="button" class="mini-btn" data-zh="' + id + '">看中文</button>' : "")
     + (opts.shadow ? '<button type="button" class="mini-btn shadow" data-shadow="' + esc(en) + '">跟读这句 +5金币</button>' : "")
     + '</div></div></div>';
@@ -2821,6 +2964,10 @@ function bindBubbleTools(root, shadowMount) {
   root.querySelectorAll("[data-speak]").forEach(function (b) {
     if (b._bound) return; b._bound = true;
     b.addEventListener("click", function () { speak(b.getAttribute("data-speak")); });
+  });
+  root.querySelectorAll("[data-speak-alt]").forEach(function (b) {
+    if (b._bound) return; b._bound = true;
+    b.addEventListener("click", function () { speakAlt(b.getAttribute("data-speak-alt")); });
   });
   root.querySelectorAll("[data-zh]").forEach(function (b) {
     if (b._bound) return; b._bound = true;
@@ -2924,6 +3071,7 @@ function renderShadow(mount, text, onDone) {
     + '<div id="sh-audio"></div>'
     + '<div class="shadow-btns">'
     + '<button type="button" class="sh-btn sh-demo" id="sh-demo">听示范</button>'
+    + '<button type="button" class="sh-btn sh-plain" id="sh-demo-alt">换个声音</button>'
     + '<button type="button" class="sh-btn sh-rec" id="sh-rec">开始录音</button>'
     + (hasRecog ? '<button type="button" class="sh-btn sh-demo" id="sh-score">让电脑听我读打分</button>' : "")
     + '<button type="button" class="sh-btn sh-ok" id="sh-ok">我读对了</button>'
@@ -2941,6 +3089,7 @@ function renderShadow(mount, text, onDone) {
     if (ok) { ok.disabled = true; ok.textContent = "已得 5 金币"; }
   }
   mount.querySelector("#sh-demo").addEventListener("click", function () { speak(text); });
+  mount.querySelector("#sh-demo-alt").addEventListener("click", function () { speakAlt(text); });
   mount.querySelector("#sh-retry").addEventListener("click", function () { speak(text); msg("再听一遍示范，跟着大声读出来！"); });
   mount.querySelector("#sh-ok").addEventListener("click", function () { award("读得真棒，给自己点个赞！"); });
   var nextBtn = mount.querySelector("#sh-next");
@@ -3072,7 +3221,8 @@ function renderTalkRound() {
   T.locked = false; T.meaningDone = false; T.qStart = Date.now();
   $("intel-pill").textContent = "第 " + (T.idx + 1) + "/" + sc.rounds.length + " 轮";
   var isListen = r[2] === "listen";
-  talkAppend(bubbleHTML(sc.npc, sc.npcColor, isListen ? "（先听我说，再选意思）" : r[0], r[1], { noZh: isListen, noSpeak: isListen }));
+  var listenText = isListen && isOffline() ? r[0] + "（离线看文字）" : "（先听我说，再选意思）";
+  talkAppend(bubbleHTML(sc.npc, sc.npcColor, isListen ? listenText : r[0], r[1], { noZh: isListen, noSpeak: isListen }));
   setTimeout(function () { if (T && T.sc === sc) speak(r[0]); }, 420);
   if (isListen) renderListenMeaning(r);
   else if (r[2] === "build") renderTalkBuild(r);
@@ -3129,11 +3279,20 @@ function renderListenMeaning(r) {
   var opts = shuffle([{ zh: r[1], ok: true }].concat(others.map(function (x) { return { zh: x[1], ok: false }; })));
   $("talk-reply").innerHTML = '<div class="reply-area"><div class="reply-title">先听 ' + esc(T.sc.npc) + ' 说的话（可以多听几遍），它是什么意思？</div>'
     + '<div style="text-align:center;margin-bottom:14px;"><button type="button" class="btn-speaker pulsing" id="talk-listen-again">'
-    + speakerSVG() + '再听一遍</button></div>'
+    + speakerSVG() + '再听一遍</button>'
+    + '<div><button type="button" class="btn-hint" id="talk-listen-alt">听不到？换个声音听</button>'
+    + '<button type="button" class="btn-hint" id="talk-listen-hint">还是没声音？看文字</button></div></div>'
     + '<div class="reply-opts">' + opts.map(function (o) {
       return '<button type="button" class="reply-opt" data-ok="' + (o.ok ? "1" : "0") + '">' + esc(o.zh) + '</button>';
     }).join("") + '</div></div>';
   $("talk-listen-again").addEventListener("click", function () { this.classList.remove("pulsing"); speak(r[0]); });
+  $("talk-listen-alt").addEventListener("click", function () { speakAlt(r[0]); });
+  $("talk-listen-hint").addEventListener("click", function () {
+    var ens = $("talk-log").querySelectorAll(".b-en");
+    if (ens.length) ens[ens.length - 1].textContent = r[0];
+    this.style.display = "none";
+  });
+  offlineTalkHint();
   $("talk-reply").querySelectorAll(".reply-opt").forEach(function (btn) {
     btn.addEventListener("click", function () {
       if (T.locked || btn.disabled) return;
@@ -3353,86 +3512,6 @@ function unitMastery(i) {
   var total = Object.keys(uniq).length;
   return { mastered: mastered, seen: seen, total: total };
 }
-function reportText() {
-  var lines = [];
-  lines.push("【英语吃鸡闯关 · 学习战报】");
-  lines.push("段位：" + currentRank().rank.name + "；累计打关 " + save.totalGames + " 关，吃鸡 " + save.wins + " 次；星星 " + totalStars() + "/18；金币 " + save.coins + "。");
-  lines.push("各单元掌握（连对2次算掌握）：");
-  UNITS.forEach(function (u, i) {
-    var m = unitMastery(i), us = save.unitStats[i] || { r: 0, t: 0 };
-    lines.push("- " + u.en + "（" + u.zh + "）：掌握 " + m.mastered + "/" + m.total + " 词，练过 " + m.seen + " 词，答对率 " + pct(us.r, us.t) + "（" + us.r + "/" + us.t + "），星星 " + (save.stars[i] || 0) + "/3");
-  });
-  var typeName = { word: "单词题", listen: "听力题", spell: "拼写题", sentence: "句子题", dialogue: "对话题" };
-  lines.push("题型表现：");
-  ["word", "listen", "spell", "sentence", "dialogue"].forEach(function (k) {
-    var s = save.typeStats[k];
-    var avg = s.t > 0 ? (s.ms / s.t / 1000).toFixed(1) + " 秒/题" : "暂无";
-    lines.push("- " + typeName[k] + "：答对率 " + pct(s.r, s.t) + "（" + s.r + "/" + s.t + "），平均用时 " + avg);
-  });
-  var top = Object.keys(save.wrong).sort(function (a, b) { return save.wrong[b].count - save.wrong[a].count; }).slice(0, 10);
-  lines.push("错词 TOP：" + (top.length
-    ? top.map(function (en) { return en + "（" + save.wrong[en].zh + "，错" + save.wrong[en].count + "次）"; }).join("、")
-    : "暂无错词"));
-  var sceneDone = Object.keys(save.scenariosDone).length;
-  var sceneTimes = Object.keys(save.scenariosDone).reduce(function (a, k) { return a + save.scenariosDone[k]; }, 0);
-  lines.push("情景对话：完成 " + sceneDone + "/12 个场景（累计聊 " + sceneTimes + " 次），情报碎片 " + intelCount() + "/12；自由对话训练营完成 " + save.campDone + " 次。");
-  lines.push("跟读开口：累计跟读 " + save.shadowCount + " 句；看中文翻译 " + save.translateViews + " 次。");
-  lines.push("各单元句型掌握：");
-  UNITS.forEach(function (u, i) {
-    var pats = SCENARIOS.filter(function (s) { return s.unit === i; }).map(function (s) {
-      var ps = save.patternStats[s.pattern];
-      return s.pattern + "（" + (ps ? pct(ps.r, ps.t) + "，" + ps.r + "/" + ps.t : "还没练") + "）";
-    });
-    lines.push("- Unit " + (i + 1) + " " + u.zh + "：" + pats.join("；"));
-  });
-  var topSent = Object.keys(save.sentWrong).sort(function (a, b) { return save.sentWrong[b].count - save.sentWrong[a].count; }).slice(0, 8);
-  lines.push("错句 TOP：" + (topSent.length
-    ? topSent.map(function (en) { return en + "（错" + save.sentWrong[en].count + "次）"; }).join("、")
-    : "暂无错句"));
-  lines.push("本版调优说明（v4，据首份战报）：拼写占比升至约25%，长词/错词优先拼写，加入听音拼写、字母干扰项和分阶段首字母提示，always/shop/playground/hot/cloudy 未毕业前每关轮换复现2个（优先拼写）；单词题与单词听力各降至约10%，多听整句，句子+对话约55%；每关混入2道跨单元复习词，大厅「今日推荐落点」指向练得最少的单元；新增战神段位（积分64+星星17/18+情景对话8/12+句子正确率70%），毒圈随段位加速，干扰项改形近/音近词；金币产出下调约三成，补给箱60金币并加入稀有装备。");
-  lines.push("请根据这份战报，帮我调整下一版的词库、句型重点和难度。");
-  return lines.join("\n");
-}
-function renderParent() {
-  $("parent-summary").textContent = "段位「" + currentRank().rank.name + "」· 累计打关 " + save.totalGames
-    + " 关 · 吃鸡 " + save.wins + " 次 · 星星 " + totalStars() + "/18 · 金币 " + save.coins
-    + " · 情景对话 " + Object.keys(save.scenariosDone).length + "/12 场景 · 情报碎片 " + intelCount() + "/12"
-    + " · 自由对话 " + save.campDone + " 次 · 跟读 " + save.shadowCount + " 句";
-  $("parent-units").innerHTML = "<h3 style='font-size:24px;color:#173a6b;margin:6px 0 4px;'>各单元掌握率</h3>"
-    + UNITS.map(function (u, i) {
-      var m = unitMastery(i), us = save.unitStats[i] || { r: 0, t: 0 };
-      var rate = m.total ? Math.round(m.mastered / m.total * 100) : 0;
-      return '<div class="stat-row"><span class="stat-name">Unit ' + (i + 1) + ' ' + u.zh + '</span>'
-        + '<div class="stat-bar"><i style="width:' + rate + '%"></i></div>'
-        + '<span class="stat-val">掌握 ' + m.mastered + '/' + m.total + ' · 答对 ' + pct(us.r, us.t) + '</span></div>';
-    }).join("");
-  var typeName = { word: "单词题", listen: "听力题", spell: "拼写题", sentence: "句子题", dialogue: "对话题" };
-  $("parent-types").innerHTML = "<h3 style='font-size:24px;color:#173a6b;margin:6px 0 4px;'>五种题型正确率</h3>"
-    + ["word", "listen", "spell", "sentence", "dialogue"].map(function (k) {
-      var s = save.typeStats[k];
-      var rate = s.t ? Math.round(s.r / s.t * 100) : 0;
-      var avg = s.t ? (s.ms / s.t / 1000).toFixed(1) + "秒/题" : "暂无";
-      return '<div class="stat-row"><span class="stat-name">' + typeName[k] + '</span>'
-        + '<div class="stat-bar"><i style="width:' + rate + '%"></i></div>'
-        + '<span class="stat-val">' + pct(s.r, s.t) + '（' + s.r + '/' + s.t + '）· ' + avg + '</span></div>';
-    }).join("");
-  var top = Object.keys(save.wrong).sort(function (a, b) { return save.wrong[b].count - save.wrong[a].count; }).slice(0, 8);
-  $("parent-wrong").innerHTML = top.length
-    ? top.map(function (en, i) {
-        return '<div class="stat-row"><span class="stat-name">' + (i + 1) + '. ' + esc(en) + '（' + esc(save.wrong[en].zh) + '）</span>'
-          + '<span class="stat-val">错了 ' + save.wrong[en].count + ' 次</span></div>';
-      }).join("")
-    : '<div class="book-empty">错词本是空的，继续保持！</div>';
-  var topSent = Object.keys(save.sentWrong).sort(function (a, b) { return save.sentWrong[b].count - save.sentWrong[a].count; }).slice(0, 8);
-  $("parent-wrong").innerHTML += "<h3 style='font-size:24px;color:#173a6b;margin:22px 0 4px;'>错句 TOP 榜</h3>"
-    + (topSent.length
-      ? topSent.map(function (en, i) {
-          return '<div class="stat-row"><span class="stat-name">' + (i + 1) + '. ' + esc(en) + '</span>'
-            + '<span class="stat-val">错了 ' + save.sentWrong[en].count + ' 次</span></div>';
-        }).join("")
-      : '<div class="book-empty">错句本是空的，继续保持！</div>');
-  $("report-text").value = reportText();
-}
 $("btn-copy-report").addEventListener("click", function () {
   var text = $("report-text").value;
   function done() { toast("战报复制好啦！<br>粘贴发给 Muse 就能继续升级"); sfxCoin(); }
@@ -3445,6 +3524,44 @@ $("btn-copy-report").addEventListener("click", function () {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done, fallback);
   } else fallback();
+});
+
+$("btn-copy-progress").addEventListener("click", function () {
+  var ta = $("progress-code");
+  ta.value = encodeProgress();
+  function done() { toast("进度码复制好啦！<br>存到微信收藏或备忘录里备份", 3000); sfxCoin(); }
+  function fallback() {
+    ta.focus(); ta.select();
+    try { if (document.execCommand("copy")) { done(); return; } } catch (e) {}
+    toast("已经选中进度码，长按选「复制」就可以啦", 3200);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ta.value).then(done, fallback);
+  } else fallback();
+});
+$("btn-import-progress").addEventListener("click", function () {
+  var btn = $("btn-import-progress");
+  var text = $("progress-code").value;
+  var obj;
+  try { obj = decodeProgress(text); }
+  catch (e) {
+    toast("这段进度码不对或不完整<br>请把备份的整段进度码粘贴进来再试", 3400);
+    sfxWrong();
+    return;
+  }
+  if (btn.textContent.indexOf("真的") < 0) {
+    btn.textContent = "真的要用进度码覆盖现在进度吗？再点一次确认";
+    setTimeout(function () { btn.textContent = "用进度码恢复"; }, 4000);
+    return;
+  }
+  btn.textContent = "用进度码恢复";
+  save = Object.assign(save, obj);
+  sanitizeSave();
+  persist();
+  renderMap();
+  renderParent();
+  toast("进度恢复好啦！<br>金币、星星、装备都回来了", 3200);
+  sfxWin(); buzz([60, 60, 160]);
 });
 
 /* ============ 按钮事件 ============ */
@@ -3486,21 +3603,6 @@ $("btn-vibrate").addEventListener("click", function () {
 });
 $("btn-desktop").addEventListener("click", function () { sfxClick(); $("desktop-mask").classList.add("show"); });
 $("btn-desktop-close").addEventListener("click", function () { $("desktop-mask").classList.remove("show"); });
-$("btn-download").addEventListener("click", function () {
-  try {
-    var html = "<!doctype html>\n" + document.documentElement.outerHTML;
-    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "英语吃鸡闯关.html";
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-    toast("游戏文件下载好啦！<br>在浏览器里打开它就能玩", 3000);
-  } catch (e) {
-    toast("这台机器不让下载文件<br>用微信「收藏 + 置顶」打开最稳", 3200);
-  }
-});
 
 /* ============================================================
    v5 三科：数学（数字要塞）+ 语文（文字江湖）+ 对话式辅导
@@ -3639,10 +3741,13 @@ function genMath(unit, kind, diff) {
           "千位（或千万位）是 " + (Math.floor(n / (base / 10)) % 10) + "，" + ((Math.floor(n / (base / 10)) % 10) >= 5 ? "满 5 向前一位进 1" : "不满 5 直接舍去") + "。",
           "所以 " + fmtNum(n) + " ≈ " + ans + "。"] });
     }
-    /* place 数位 */
-    n = ri(100000, 99999999);
-    var pos = ri(1, String(n).length - 1);
-    var digit = String(n).charAt(String(n).length - 1 - pos);
+    /* place 数位（避开数字 0，否则选项会重复只剩 3 个） */
+    var pos, digit;
+    do {
+      n = ri(100000, 99999999);
+      pos = ri(1, String(n).length - 1);
+      digit = String(n).charAt(String(n).length - 1 - pos);
+    } while (digit === "0");
     var placeName = ["个", "十", "百", "千", "万", "十万", "百万", "千万"][pos];
     var val = Number(digit) * Math.pow(10, pos);
     return mq(unit, kind, diff, { label: "数位与计数单位",
@@ -3684,7 +3789,7 @@ function genMath(unit, kind, diff) {
     if (kind === "angle") {
       var deg = rpick([30, 45, 60, 85, 90, 100, 120, 150, 180, 360]);
       var name = deg < 90 ? "锐角" : deg === 90 ? "直角" : deg < 180 ? "钝角" : deg === 180 ? "平角" : deg === 360 ? "周角" : "钝角";
-      var svg = angleSVG(Math.min(deg, 350));
+      var svg = angleSVG(deg);
       return mq(unit, kind, diff, { label: "角的分类", figure: svg,
         prompt: "这个角是 " + deg + "°，它是什么角？",
         answer: name, options: strOpts(name, ["锐角", "直角", "钝角", "平角", "周角"].filter(function (x) { return x !== name; })),
@@ -3833,9 +3938,11 @@ function genMath(unit, kind, diff) {
         answer: String(c), options: numOpts(c, 1),
         hints: ["把除数 " + b + " 看成接近的整十数 " + Math.round(b / 10) * 10 + " 来试商。",
           "想：" + b + " × ? 最接近 " + a + " 又不超过它。",
-          b + " × " + c + " = " + b * c + "，比 " + a + " 小；再多 1 就超过了。"],
+          b + " × " + c + " = " + b * c + (a - b * c === 0 ? "，正好等于被除数。" : "，比 " + a + " 小；再多 1 就超过了。")],
         explain: ["试商：把 " + b + " 看成 " + Math.round(b / 10) * 10 + " 估一估。",
-          b + " × " + c + " = " + b * c + "，余数 " + (a - b * c) + " 比除数小，商 " + c + " 合适。"] });
+          a - b * c === 0
+            ? b + " × " + c + " = " + b * c + "，正好除尽，没有余数，商 " + c + " 合适。"
+            : b + " × " + c + " = " + b * c + "，余数 " + (a - b * c) + " 比除数小，商 " + c + " 合适。"] });
     }
     if (kind === "vertical") {
       b = ri(12, 49); c = ri(12, 39); a = b * c;
@@ -3862,18 +3969,24 @@ function genMath(unit, kind, diff) {
           b + " × " + c + " + " + rem + " = " + a + "，正好等于被除数，算对啦。"] });
     }
     b = diff >= 2 ? ri(21, 89) : ri(12, 40); c = diff >= 2 ? ri(15, 60) : ri(6, 25); a = b * c; ans = c;
+    var twoDigit = c >= 10;
     return mq(unit, kind, diff, { label: "笔算除法", input: "pad", prompt: a + " ÷ " + b + " = ?",
       answer: String(ans),
       hints: ["先看被除数前两位够不够除，不够就看前三位。",
         "试商：想 " + b + " × ? 最接近 " + a + "。",
-        b + " × " + Math.floor(c / 10) * 10 + " = " + fmtNum(b * Math.floor(c / 10) * 10) + "，剩下 " + fmtNum(a - b * Math.floor(c / 10) * 10) + " 再除以 " + b + "。"],
-      explain: ["试商得商是两位数 " + c + "。",
+        twoDigit
+          ? b + " × " + Math.floor(c / 10) * 10 + " = " + fmtNum(b * Math.floor(c / 10) * 10) + "，剩下 " + fmtNum(a - b * Math.floor(c / 10) * 10) + " 再除以 " + b + "。"
+          : "被除数前两位不够除，商是一位数：想 " + b + " × 几 = " + a + "。"],
+      explain: ["试商得商是" + (twoDigit ? "两位数 " : "一位数 ") + c + "。",
         "验算：" + b + " × " + c + " = " + fmtNum(a) + "，正好等于被除数，所以商是 " + c + "。"] });
   }
   /* ===== 单元6 条形统计图 + 优化 ===== */
   if (kind === "chart") {
     var items = ["足球", "篮球", "跳绳", "跑步"];
-    var vals = items.map(function () { return ri(4, 20); });
+    var vals;
+    do { vals = items.map(function () { return ri(4, 20); }); }
+    while (vals.filter(function (v) { return v === Math.max.apply(null, vals); }).length > 1);
+    /* 保证最高值唯一，避免并列最高时只有一个选项判对 */
     var ask = ri(0, 2), mx = Math.max.apply(null, vals), mi = vals.indexOf(mx);
     var prompt, answer, explain;
     if (ask === 0) { prompt = "喜欢哪种运动的人最多？"; answer = items[mi];
@@ -3898,7 +4011,10 @@ function genMath(unit, kind, diff) {
     ans = boil + tea;
     return mq(unit, kind, diff, { label: "数学广角 · 优化",
       prompt: "沏茶问题：烧水 " + boil + " 分钟，洗茶杯 " + wash + " 分钟，放茶叶 " + tea + " 分钟。怎样安排最省时间？最少需要几分钟？",
-      answer: ans + " 分钟", options: strOpts(ans + " 分钟", [(boil + wash + tea) + " 分钟", boil + " 分钟", (ans + 2) + " 分钟"]),
+      answer: ans + " 分钟", options: strOpts(ans + " 分钟",
+        [boil + wash + tea, boil, ans + 2, ans + 3, boil + wash].filter(function (v, i, arr) {
+          return v !== ans && arr.indexOf(v) === i;
+        }).slice(0, 3).map(function (v) { return v + " 分钟"; })),
       hints: ["能同时做的事情同时做，才省时间。",
         "烧水的同时可以洗茶杯，水烧开后再放茶叶。",
         "总时间 = 烧水 " + boil + " 分钟 + 放茶叶 " + tea + " 分钟。"],
@@ -3918,17 +4034,33 @@ function genMath(unit, kind, diff) {
         cakes + " 张饼共 " + cakes * 2 + " 面 ÷ 每次 2 面 = " + cakes + " 次，",
         "一共 " + cakes + " × " + per + " = " + ans + " 分钟。"] });
   }
-  /* 排队/顺序优化 */
-  var orderQ = [
-    ["小明、小红、小刚排队接水，接水时间分别是 3 分钟、1 分钟、2 分钟。怎样排队让大家等的时间总和最少？",
-      "小红 → 小刚 → 小明", ["小明 → 小刚 → 小红", "小刚 → 小红 → 小明", "小明 → 小红 → 小刚"],
-      "用时少的先接，后面的人等的时间才短。"]
-  ];
-  var oq = orderQ[0];
-  return mq(unit, kind, diff, { label: "数学广角 · 优化", prompt: oq[0],
-    answer: oq[1], options: strOpts(oq[1], oq[2]),
-    hints: ["想想怎样安排，大家等的时间最短。", "用时最少的先做。", "顺序是：1 分钟 → 2 分钟 → 3 分钟。"],
-    explain: [oq[3], "所以顺序是 " + oq[1] + "。"] });
+  /* 排队/顺序优化：人名与用时随机组合，生成多道变体，不再只有 1 道 */
+  var kidNames = shuffle(["小明", "小红", "小刚", "小丽", "小杰", "小芳"]).slice(0, 3);
+  var timeSet = rpick([[1, 2, 3], [1, 3, 5], [2, 3, 6], [1, 2, 4], [2, 4, 5], [1, 4, 6]]);
+  var assigned = shuffle(timeSet.slice());
+  var kids = kidNames.map(function (nm, i) { return { name: nm, t: assigned[i] }; });
+  var sortedKids = kids.slice().sort(function (x, y) { return x.t - y.t; });
+  var rightOrder = sortedKids.map(function (k) { return k.name; }).join(" → ");
+  var perms = [
+    [kids[0], kids[1], kids[2]], [kids[0], kids[2], kids[1]],
+    [kids[1], kids[0], kids[2]], [kids[1], kids[2], kids[0]],
+    [kids[2], kids[0], kids[1]], [kids[2], kids[1], kids[0]]
+  ].map(function (pp) { return pp.map(function (k) { return k.name; }).join(" → "); })
+   .filter(function (x) { return x !== rightOrder; });
+  var scene = rpick([
+    { act: "排队接水", verb: "接水" }, { act: "排队交作业", verb: "交作业" },
+    { act: "排队量身高", verb: "量身高" }, { act: "轮流用电脑查资料", verb: "查资料" }
+  ]);
+  return mq(unit, kind, diff, { label: "数学广角 · 优化",
+    prompt: kids.map(function (k) { return k.name; }).join("、") + " " + scene.act + "，"
+      + kids.map(function (k) { return k.name + "需要 " + k.t + " 分钟"; }).join("、")
+      + "。怎样排队让大家等的时间总和最少？",
+    answer: rightOrder, options: strOpts(rightOrder, shuffle(perms).slice(0, 3)),
+    hints: ["想想怎样安排，大家等的时间最短。",
+      "用时最少的先" + scene.verb + "，后面的人等的时间才短。",
+      "顺序按用时从少到多：" + sortedKids.map(function (k) { return k.t + " 分钟"; }).join(" → ") + "。"],
+    explain: ["用时少的先做，后面的人等的时间才短，所以按用时从少到多排。",
+      "顺序是 " + rightOrder + "（" + sortedKids.map(function (k) { return k.t + " 分钟"; }).join(" → ") + "）。"] });
 }
 
 /* 应用题分步对话：已知 → 方法 → 列式 → 计算 */
@@ -3994,7 +4126,17 @@ function mathWordProblem(diff) {
 
 /* SVG 图形 */
 function angleSVG(deg) {
-  var rad = deg * Math.PI / 180, cx = 60, cy = 110, r = 95;
+  var cx = 60, cy = 110, r = 95;
+  if (deg >= 360) {
+    /* 周角：两条边重合 + 一整圈弧线，图与 360° 一致 */
+    return '<svg width="240" height="140" viewBox="0 0 240 140" role="img" aria-label="周角">'
+      + '<circle cx="' + cx + '" cy="' + (cy - 42) + '" r="42" fill="none" stroke="#f0a500" stroke-width="4"/>'
+      + '<path d="M ' + (cx + 42) + ' ' + (cy - 42) + ' l -4 14 l 13 -6 z" fill="#f0a500"/>'
+      + '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r + 30) + '" y2="' + cy + '" stroke="#173a6b" stroke-width="6" stroke-linecap="round"/>'
+      + '<line x1="' + cx + '" y1="' + (cy - 7) + '" x2="' + (cx + r + 30) + '" y2="' + (cy - 7) + '" stroke="#e6531f" stroke-width="6" stroke-linecap="round"/>'
+      + '<circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#173a6b"/></svg>';
+  }
+  var rad = deg * Math.PI / 180;
   var x2 = cx + r * Math.cos(-rad), y2 = cy + r * Math.sin(-rad);
   var arcR = 42, ax = cx + arcR * Math.cos(-rad), ay = cy + arcR * Math.sin(-rad);
   var large = deg > 180 ? 1 : 0;
@@ -4106,8 +4248,8 @@ var ZH_CHARS = [
 ];
 var ZH_IDIOMS = [
   ["人山人海", "人", "形容人聚集得非常多", "国庆节的广场上真是_山人海。"],
-  ["风平浪静", "浪", "没有风浪，比喻平静无事", "湖面上_平浪静，像一面镜子。"],
-  ["山崩地裂", "崩", "山倒塌，地裂开，形容声势很大", "一声巨响，仿佛_崩地裂。"],
+  ["风平浪静", "风", "没有风浪，比喻平静无事", "湖面上_平浪静，像一面镜子。"],
+  ["山崩地裂", "山", "山倒塌，地裂开，形容声势很大", "一声巨响，仿佛_崩地裂。"],
   ["呼风唤雨", "唤", "能召唤风雨，比喻本领很大", "传说中的龙王能呼风_雨。"],
   ["腾云驾雾", "腾", "乘着云雾飞行", "孙悟空_云驾雾，一个跟头十万八千里。"],
   ["神机妙算", "妙", "惊人的机智，巧妙的谋划", "诸葛亮神机_算，料事如神。"],
@@ -4117,11 +4259,18 @@ var ZH_IDIOMS = [
   ["心花怒放", "怒", "形容内心高兴极了", "老师表扬了他，他心花_放。"],
   ["精疲力竭", "竭", "精神、力气都用完了", "跑完长跑，他已经精疲力_。"],
   ["自言自语", "语", "自己对自己说话", "他一边走一边自言自_。"],
-  ["无可奈何", "奈", "没有办法，只能这样", "雨下得太大，_可奈何只好取消活动。"],
-  ["提心吊胆", "吊", "形容非常担心、害怕", "走夜路时他_心吊胆。"],
-  ["左顾右盼", "盼", "向左右两边看", "过马路时要_顾右盼，注意车辆。"],
+  ["无可奈何", "无", "没有办法，只能这样", "雨下得太大，_可奈何只好取消活动。"],
+  ["提心吊胆", "提", "形容非常担心、害怕", "走夜路时他_心吊胆。"],
+  ["左顾右盼", "左", "向左右两边看", "过马路时要_顾右盼，注意车辆。"],
   ["窃窃私语", "窃", "小声地私下说话", "上课时不要_窃私语。"]
 ];
+/* 成语自检：例句填入答案字后必须含完整成语，否则自动按例句纠正答案字 */
+ZH_IDIOMS.forEach(function (id) {
+  if (id[3].replace("_", id[1]).indexOf(id[0]) >= 0) return;
+  for (var i = 0; i < id[0].length; i++) {
+    if (id[3].replace("_", id[0].charAt(i)).indexOf(id[0]) >= 0) { id[1] = id[0].charAt(i); break; }
+  }
+});
 var ZH_SYN = [
   ["近义词", "美丽", "漂亮", ["丑陋", "普通", "干净"]],
   ["近义词", "高兴", "快乐", ["难过", "生气", "害怕"]],
@@ -4160,13 +4309,21 @@ var ZH_SENT = [
   ["shrink", "缩句：「可爱的小猫在院子里追蝴蝶。」缩句后是？", "小猫追蝴蝶。", ["小猫在院子里。", "可爱的小猫追。", "小猫追。"], "缩句保留主干：谁做什么。"],
   ["shrink", "缩句：「勤劳的农民伯伯在田里收割稻子。」缩句后是？", "农民伯伯收割稻子。", ["农民伯伯在田里。", "勤劳的农民收割。", "伯伯收割。"], "去掉修饰词，留下主干。"],
   ["sick", "改病句：下面哪句没有语病？", "我们要养成认真读书的好习惯。", ["我们要养成认真读书的习惯好。", "通过努力，使他的成绩提高了。", "他大约用了一小时左右写完作业。"], "「大约」和「左右」重复；「通过……使……」缺主语。"],
-  ["sick", "改病句：下面哪句没有语病？", "他不但学习好，而且乐于助人。", ["他不但学习好，而且也乐于助人了。", "他因为努力，所以成绩提高了因为。", "我断定他大概是生病了。"], "「断定」和「大概」矛盾，不能同时用。"],
+  ["sick", "改病句：下面哪句没有语病？", "他不但学习好，而且乐于助人。", ["他不但学习好，而是乐于助人。", "他因为努力，所以成绩提高了因为。", "我断定他大概是生病了。"], "「断定」和「大概」矛盾；「不但」要和「而且」搭配，不能用「而是」。"],
   ["punct", "选标点：「你吃饭了吗」句末应该用哪个标点？", "？", ["。", "！", "，"], "有疑问语气的句子用问号。"],
   ["punct", "选标点：「太好了我们赢了」句末应该用哪个标点？", "！", ["？", "。", "、"], "表示强烈感情的句子用感叹号。"],
   ["punct", "选标点：列举「苹果、香蕉、葡萄」中间用的是什么标点？", "顿号", ["逗号", "句号", "分号"], "并列词语之间用顿号。"],
   ["ba", "把字句：「风吹倒了大树。」改成把字句是？", "风把大树吹倒了。", ["大树把风吹倒了。", "风被大树吹倒了。", "把风吹倒了大树。"], "把字句：谁 + 把 + 什么 + 怎么样。"],
   ["ba", "被字句：「小明打扫干净了教室。」改成被字句是？", "教室被小明打扫干净了。", ["小明被教室打扫干净了。", "教室把小明打扫干净了。", "被小明打扫干净了教室。"], "被字句：什么 + 被 + 谁 + 怎么样。"],
-  ["ba", "把字句：「妈妈洗干净了衣服。」改成把字句是？", "妈妈把衣服洗干净了。", ["衣服把妈妈洗干净了。", "妈妈被衣服洗干净了。", "把妈妈洗干净了衣服。"], "把字句把宾语提前到动词前面。"]
+  ["ba", "把字句：「妈妈洗干净了衣服。」改成把字句是？", "妈妈把衣服洗干净了。", ["衣服把妈妈洗干净了。", "妈妈被衣服洗干净了。", "把妈妈洗干净了衣服。"], "把字句把宾语提前到动词前面。"],
+  ["expand", "扩句：把「小狗跑步」扩写得更具体，哪句最好？", "小狗在草地上快乐地跑步。", ["小狗跑步跑步。", "跑步小狗在草地。", "小狗在跑步。"], "加上地点和神态，句子更具体。"],
+  ["expand", "扩句：把「雨下着」扩写得更具体，哪句最好？", "细细的雨丝在窗外静静地下着。", ["雨下着下着。", "下着雨在窗外细细的。", "雨在下着。"], "加上修饰词，画面就清楚了。"],
+  ["shrink", "缩句：「勤劳的蜜蜂在花丛中采蜜。」缩句后是？", "蜜蜂采蜜。", ["蜜蜂在花丛中。", "勤劳的蜜蜂采。", "蜜蜂采。"], "缩句保留主干：谁做什么。"],
+  ["shrink", "缩句：「勇敢的消防员叔叔冲进火场救人。」缩句后是？", "消防员叔叔救人。", ["消防员叔叔在火场。", "勇敢的消防员冲进。", "叔叔救人。"], "去掉修饰词，留下主干。"],
+  ["sick", "改病句：下面哪句没有语病？", "他每天坚持锻炼，身体越来越强壮。", ["通过这次活动，使我受到了教育。", "我估计他一定会来。", "同学们都到齐了，只有小明没来。"], "「通过……使……」缺主语；「估计」和「一定」矛盾；「都到齐」和「没来」矛盾。"],
+  ["sick", "改病句：下面哪句没有语病？", "秋天的枫叶红得像一团火。", ["我断定这件事大概是真的。", "枫叶在秋天里红得像火在烧枫叶。", "他不但学习好，而是乐于助人。"], "「断定」和「大概」矛盾；「不但」要和「而且」搭配。"],
+  ["punct", "选标点：「这本书真好看啊」句末应该用哪个标点？", "！", ["。", "？", "，"], "表示赞叹的句子用感叹号。"],
+  ["ba", "被字句：「大风刮断了树枝。」改成被字句是？", "树枝被大风刮断了。", ["大风被树枝刮断了。", "树枝把大风刮断了。", "被大风刮断了树枝。"], "被字句：什么 + 被 + 谁 + 怎么样。"]
 ];
 var ZH_PASSAGES = [
   { title: "小蚂蚁搬家", text: "夏天的一个下午，天空忽然阴沉下来。一只小蚂蚁发现了地上的一块饼干渣，它试着搬了搬，太重了，搬不动。它赶紧跑回洞里，不一会儿，一大群蚂蚁排着队出来了。它们有的在前面拉，有的在后面推，有的在旁边扶。饼干渣一点一点地向洞口移动。就在雨点落下来之前，蚂蚁们把饼干渣搬进了洞里。团结起来，力量真大呀！",
@@ -4204,7 +4361,13 @@ var ZH_TALK = [
   ["习作素材：作文开头写「我的好朋友」，哪句最吸引人？", "他个子不高，却跑得比风还快，他就是我的好朋友小杰。", ["我有一个好朋友。", "我的好朋友是小杰，他是男生。", "今天我写我的好朋友。"], "抓住特点开头，更吸引人。"],
   ["好词积累：「形容读书很认真」可以用哪个词？", "专心致志", ["三心二意", "东张西望", "粗心大意"], "专心致志就是非常专心。"],
   ["好词积累：「形容景色非常美」可以用哪个词？", "风景如画", ["乌烟瘴气", "乱七八糟", "冷冷清清"], "风景如画形容景色像画一样美。"],
-  ["好句积累：哪句是写春天的？", "春风拂面，柳树抽出了嫩绿的新芽。", ["雪花纷纷扬扬地飘落下来。", "知了在树上不停地叫着。", "枫叶红得像一团火。"], "柳树发芽是春天的景象。"]
+  ["好句积累：哪句是写春天的？", "春风拂面，柳树抽出了嫩绿的新芽。", ["雪花纷纷扬扬地飘落下来。", "知了在树上不停地叫着。", "枫叶红得像一团火。"], "柳树发芽是春天的景象。"],
+  ["口语交际：同学在比赛中得了第一名，你应该怎样祝贺？", "恭喜你得了第一名，你真厉害！", ["哼，我下次肯定超过你。", "第一名有什么了不起。", "你肯定是运气好。"], "真诚祝贺别人，是好朋友的表现。"],
+  ["口语交际：在外面迷路了，向路人问路应该怎样说？", "叔叔您好，请问去图书馆怎么走？", ["喂，图书馆在哪？", "快告诉我图书馆在哪！", "你带我去图书馆。"], "问路要有礼貌，用「请问」。"],
+  ["口语交际：上课没听懂，想请教老师，应该怎样说？", "老师，这道题我没听懂，您能再讲一遍吗？", ["老师你讲得太快了！", "这题我不会，你快讲。", "算了，我不听了。"], "请教问题要有礼貌，说清哪里不懂。"],
+  ["习作素材：写冬天的雪花，哪句描写最生动？", "雪花像一群小精灵，轻盈地从天上飘落下来。", ["冬天有雪花。", "雪花是白色的。", "雪花掉下来了。"], "用比喻，雪花就像活了一样。"],
+  ["好词积累：「形容速度非常快」可以用哪个词？", "风驰电掣", ["慢条斯理", "不慌不忙", "一步三摇"], "风驰电掣形容像风和闪电一样快。"],
+  ["好句积累：哪句是写月亮的？", "弯弯的月亮像小船，挂在夜空中。", ["太阳像个大火球。", "星星在天上眨眼睛。", "云朵像一群绵羊。"], "弯月像小船，是写月亮的句子。"]
 ];
 
 function zq(unit, kind, diff, o) {
@@ -4217,7 +4380,10 @@ function genZh(unit, kind, diff) {
   if (unit === 0) {
     var ch = rpick(ZH_CHARS);
     if (kind === "pinyin") {
-      var wrongs = shuffle(ZH_CHARS.filter(function (x) { return x[1] !== ch[1]; })).slice(0, 3).map(function (x) { return x[1]; });
+      var wrongs = [];
+      shuffle(ZH_CHARS).forEach(function (x) {
+        if (wrongs.length < 3 && x[1] !== ch[1] && wrongs.indexOf(x[1]) < 0) wrongs.push(x[1]);
+      });
       return zq(unit, kind, diff, { label: "生字读音", speakText: ch[0],
         prompt: "「<b>" + ch[0] + "</b>」的正确读音是？（组词：" + ch[2] + "）",
         answer: ch[1], options: strOpts(ch[1], wrongs),
@@ -4228,8 +4394,10 @@ function genZh(unit, kind, diff) {
           "它是" + ch[5] + "，记住偏旁能帮你记读音和意思。"] });
     }
     if (kind === "word") {
-      var others = shuffle(ZH_CHARS.filter(function (x) { return x[0] !== ch[0] && x[0] !== ch[3]; })).slice(0, 2);
-      var wrongWords = [ch[3] + ch[2].slice(1)].concat(others.map(function (x) { return x[2]; }));
+      var wrongWords = [ch[3] + ch[2].slice(1)];
+      shuffle(ZH_CHARS).forEach(function (x) {
+        if (wrongWords.length < 3 && x[2] !== ch[2] && wrongWords.indexOf(x[2]) < 0) wrongWords.push(x[2]);
+      });
       return zq(unit, kind, diff, { label: "生字组词", speakText: ch[2],
         prompt: "用「<b>" + ch[0] + "</b>」组词，哪个正确？",
         answer: ch[2], options: strOpts(ch[2], wrongWords),
@@ -4243,7 +4411,13 @@ function genZh(unit, kind, diff) {
     var sentence = ch[4].replace("_", '<span class="blank">?</span>');
     return zq(unit, kind, diff, { label: "形近字辨析", speakText: ch[4].replace("_", ch[0]),
       prompt: sentence + "<br>空里应该填哪个字？",
-      answer: ch[0], options: strOpts(ch[0], [ch[3]].concat(shuffle(ZH_CHARS).slice(0, 2).map(function (x) { return x[0]; }))),
+      answer: ch[0], options: strOpts(ch[0], (function () {
+        var pool = [ch[3]];
+        shuffle(ZH_CHARS).forEach(function (x) {
+          if (pool.length < 3 && x[0] !== ch[0] && pool.indexOf(x[0]) < 0) pool.push(x[0]);
+        });
+        return pool;
+      })()),
       hints: ["读一读整句话，想想这里需要什么意思的字。",
         "这个字是" + ch[5] + "。",
         "它和「" + ch[3] + "」长得很像，但偏旁不一样。"],
@@ -4264,7 +4438,13 @@ function genZh(unit, kind, diff) {
     if (kind === "idiomfill") {
       return zq(unit, kind, diff, { label: "成语填空", speakText: id[0],
         prompt: id[3].replace("_", '<span class="blank">?</span>') + "<br>空里填哪个字？",
-        answer: id[1], options: strOpts(id[1], shuffle(ZH_CHARS).slice(0, 3).map(function (x) { return x[0]; })),
+        answer: id[1], options: strOpts(id[1], (function () {
+          var pool = [];
+          shuffle(ZH_CHARS.concat(ZH_IDIOMS.map(function (x) { return [x[1]]; }))).forEach(function (x) {
+            if (pool.length < 3 && x[0] !== id[1] && pool.indexOf(x[0]) < 0) pool.push(x[0]);
+          });
+          return pool;
+        })()),
         hints: ["先想想这个成语的意思：" + id[2] + "。",
           "成语是「" + id[0].replace(id[1], "？") + "」，读一读顺不顺。",
           "这个字读作成语里缺的那个音。"],
@@ -4369,12 +4549,26 @@ var ZH_KINDS = [
 
 
 /* ---------- 三科战斗引擎 ---------- */
-function materialize(desc) {
+function questionKey(q) {
+  return [q.subject, q.unit, q.kind,
+    String(q.prompt || "").replace(/<[^>]+>/g, ""),
+    String(q.figure || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "),
+    /* 题面相同但答案不同的是不同题（如认图形、改病句），答案也进键 */
+    String(q.answerText || q.answer || ""),
+    q.passage ? q.passage.title : ""].join("|");
+}
+function materialize(desc, seen) {
   var diff = desc.diff || curDiff();
-  var q;
-  if (desc.subject === "math") q = genMath(desc.unit, desc.kind, diff);
-  else if (desc.kind === "reading") q = genReading(diff, desc.pIdx, desc.qIdx);
-  else q = genZh(desc.unit, desc.kind, diff);
+  var q = null, tries = 0;
+  /* 同一关内题面去重：抽到重复题面就重抽（换数字/换问法自然产生变体），
+     题池小的关卡靠扩充题池 + 多次重抽把重复率压到接近 0 */
+  do {
+    if (desc.subject === "math") q = genMath(desc.unit, desc.kind, diff);
+    else if (desc.kind === "reading") q = genReading(diff, desc.pIdx, desc.qIdx);
+    else q = genZh(desc.unit, desc.kind, diff);
+    tries++;
+  } while (seen && seen[questionKey(q)] && tries < 240);
+  if (seen) seen[questionKey(q)] = 1;
   q.isVariant = !!desc.isVariant;
   q.variantDepth = desc.variantDepth || 0;
   q.wrongKey = desc.wrongKey || null;
@@ -4398,7 +4592,8 @@ function subjectQueue(subj, unitIdx, mode) {
     });
     q.push({ gen: 1, subject: "zh", unit: 0, kind: "shape" });
     q.push({ gen: 1, subject: "zh", unit: 1, kind: "meaning" });
-    q.push({ gen: 1, subject: "zh", unit: 4, kind: "reading", pIdx: (p2 + 1) % ZH_PASSAGES.length, qIdx: 2 });
+    var rest = ZH_PASSAGES.map(function (_, i) { return i; }).filter(function (i) { return i !== p1 && i !== p2; });
+    q.push({ gen: 1, subject: "zh", unit: 4, kind: "reading", pIdx: rpick(rest), qIdx: ri(0, 2) });
     return q;
   }
   var kinds = subj === "math" ? MATH_KINDS[unitIdx] : ZH_KINDS[unitIdx];
@@ -4428,7 +4623,7 @@ function startSubjectBattle(subj, unitIdx, mode, customQueue) {
     results: [], requeued: {}, locked: false, finished: false, aiming: false,
     airdropUsed: false, bossAnnounced: false, qStart: 0, hintLevel: 0,
     zoneTimer: null, zoneLeft: 0, zoneTotal: 0, aim: null, rankBefore: currentRank().idx,
-    recUnit: recUnitFor(subj)
+    recUnit: recUnitFor(subj), seenKeys: {}, mode: mode || null
   };
   $("battle-title").textContent = SUBJECT_META[subj].name + SUBJECT_META[subj].place + " " + (unitIdx + 1) + " · " + u.en;
   $("monster-name").textContent = u.monster;
@@ -4839,7 +5034,7 @@ function reportText() {
   lines.push("【对话辅导】点「我不会」求助 " + t.hints + " 次（英语 " + t.hintEn + "、数学 " + t.hintMath
     + "、语文 " + t.hintZh + "）；听讲解 " + t.explains + " 次；讲解后同类题重试正确率 "
     + pct(t.retryR, t.retryT) + "（" + t.retryR + "/" + t.retryT + "）。");
-  lines.push("本版说明（v6 离线缓存版）：在三科版基础上加离线缓存——第一次联网打开后，没网也能从微信收藏打开继续玩，离线时大厅有提示条、英语听力题自动给首字母+中文文字提示兜底；玩法与存档不变。三科内容：数学 6 要塞（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化，题目随机生成、数字键盘答题、应用题分步对话）与语文 6 关卡（生字词、成语、古诗六首、句子、阅读、口语交际）；三科可切换，金币装备段位共享，星星错题分科统计；每题可点「我不会」获得三级递进提示（不扣血），答错先分步讲解再做同类变式题；错题本分学科，战报含三科数据与辅导统计。");
+  lines.push("本版说明（v7 修复版）：修复语文成语填空 5 条答案字与空位对不上的问题并加程序自检；数学统计图保证最高值唯一；同一关内题面去重，数学排队优化、语文句子与口语交际题池扩充，不再同关重复原题；在线发音失败自动回退系统朗读，听音拼写/对话/情景对话加「换个声音/看提示」，离线时情景对话直接显示句子文字；存档损坏先备份原数据、类型损坏字段自动修复，家长战报页新增「进度码」导出/导入备份恢复；改病句干扰项、除法讲解位数文案、周角图、选项个数、自由对话金币文案、数学语文推荐关任务等一并修正。玩法与旧存档不变。");
   lines.push("请根据这份战报，帮我调整下一版三科的重点和难度。");
   return lines.join("\n");
 }
@@ -4905,6 +5100,8 @@ function renderParent() {
         : '<div class="book-empty">错题本是空的，继续保持！</div>');
   });
   $("report-text").value = reportText();
+  var pc = $("progress-code");
+  if (pc) pc.value = encodeProgress();
 }
 
 document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
@@ -4919,14 +5116,16 @@ document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
 renderMap();
 updateOfflineBar();
 
-/* ============ 离线缓存（v6）：注册 Service Worker ============
+/* ============ 离线缓存（v7）：注册 Service Worker ============
    sw.js 与 index.html 同级（仓库根目录），scope 为当前目录。
    缓存策略（sw.js 须与此对齐）：
-   - 缓存名带版本号，如 monster-game-v6；发新版时改版本号。
+   - 缓存名带版本号：monster-game-v7；发新版时改版本号。
    - install：预缓存 ./ 和 ./index.html，并 skipWaiting。
    - activate：删除旧版本缓存，并 clients.claim()。
-   - fetch：导航请求 network-first，失败回退缓存的 index.html（断网也能打开大厅）；
+   - fetch：导航请求 network-first 并加 3 秒超时，超时或失败回退缓存的
+            index.html（弱网/断网也能打开大厅，不会一直白屏等）；
             同源静态资源 cache-first 并后台更新（stale-while-revalidate）；
+            只有响应状态码为 200 时才写入缓存，避免把错误页缓存下来；
             跨域请求（如在线发音）不拦截，离线时由页面文字提示兜底。
    注册失败静默（本地文件打开、无 sw.js 的环境都不报错、不影响游戏）。 */
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
