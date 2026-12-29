@@ -283,6 +283,8 @@
   .btn-speaker:active { transform: translateY(4px); box-shadow: 0 2px 0 #1470b3; }
   .btn-speaker svg { width: 34px; height: 34px; flex: none; }
   .btn-speaker.pulsing { animation: pulse 1s ease infinite; }
+  button.playing { background: linear-gradient(180deg, #ffb03c, #f2761d) !important; color: #fff !important; border-color: #c75a10 !important; animation: pulse .7s ease infinite; }
+  .wrong-row.playing { background: #fff3e0 !important; }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
   .btn-hint { display: inline-block; margin: 12px 5px 0; background: #fff4d6; color: #9a6a00; font-size: 18px; font-weight: 800; padding: 10px 22px; border-radius: 999px; border: 2px dashed #e8b93c; min-height: 48px; }
   .hint-text { text-align: center; font-size: 30px; font-weight: 900; color: #9a6a00; letter-spacing: 5px; margin-top: 10px; min-height: 40px; }
@@ -364,17 +366,65 @@
   .book-empty { text-align: center; font-size: 23px; font-weight: 800; color: #0d9a4c; padding: 26px 0; line-height: 1.6; }
   .btn-clear { background: #fff1ee; color: #c23a26; border: 3px solid #ffc9bf; font-size: 19px; font-weight: 800; padding: 12px 28px; border-radius: 999px; min-height: 54px; }
 
-  .gear-group h3 { font-size: 24px; color: #173a6b; margin: 20px 0 10px; }
-  .gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
-  .gear-item { border: 4px solid #e2ecf6; background: #f7fbff; border-radius: 20px; padding: 14px; text-align: center; }
-  .gear-item.equipped { border-color: #2fd673; background: #eafbf1; }
-  .gear-item.locked { opacity: .55; }
+  .gear-group h3 { font-size: 24px; color: #173a6b; margin: 22px 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+  .gear-item { border: 4px solid #c3d4e6; background: #f7fbff; border-radius: 20px; padding: 12px 10px 14px; text-align: center; position: relative; cursor: pointer; }
+  .gear-item.r-rare { border-color: #2f9bff; background: #eef7ff; }
+  .gear-item.r-epic { border-color: #a855f7; background: #f7efff; box-shadow: 0 0 14px rgba(168,85,247,.35); }
+  .gear-item.r-legend { border-color: #ffb400; background: linear-gradient(180deg, #fff8dd, #ffedb3); box-shadow: 0 0 18px rgba(255,180,0,.55); }
+  .gear-item.equipped { outline: 4px solid #2fd673; outline-offset: -9px; }
+  .gear-item.locked { opacity: .62; cursor: default; }
+  .gear-item.locked .gear-icon { filter: grayscale(1); opacity: .55; }
+  .gear-icon { width: 84px; height: 64px; margin: 2px auto 4px; display: flex; align-items: center; justify-content: center; }
+  .gear-icon svg { width: 84px; height: 64px; }
   .gear-swatch { width: 58px; height: 58px; border-radius: 18px; margin: 0 auto 8px; border: 4px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.18); }
-  .gear-name { font-size: 21px; font-weight: 900; color: #173a6b; }
-  .gear-desc { font-size: 15px; font-weight: 700; color: #5a718c; min-height: 22px; }
-  .btn-equip { margin-top: 8px; background: linear-gradient(180deg, #35b6ff, #1c8fe0); color: #fff; font-size: 18px; font-weight: 900; padding: 10px 26px; border-radius: 999px; min-height: 48px; box-shadow: 0 4px 0 #1470b3; }
+  .gear-name { font-size: 20px; font-weight: 900; color: #173a6b; line-height: 1.3; }
+  .gear-rarity { display: inline-block; font-size: 15px; font-weight: 900; color: #fff; padding: 2px 12px; border-radius: 999px; margin: 3px 0; }
+  .gear-lv { font-size: 17px; font-weight: 900; color: #d98e00; letter-spacing: 1px; }
+  .gear-lv .off { color: #d5dee9; }
+  .gear-desc { font-size: 15px; font-weight: 700; color: #5a718c; line-height: 1.45; }
+  .gear-stat { font-size: 16px; font-weight: 900; color: #0d7a3e; line-height: 1.45; margin-top: 2px; }
+  .gear-count { position: absolute; top: 8px; right: 8px; background: #173a6b; color: #fff; font-size: 15px; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
+  .gear-eq-tag { position: absolute; top: 8px; left: 8px; background: #2fd673; color: #fff; font-size: 15px; font-weight: 900; padding: 2px 10px; border-radius: 999px; }
+  .btn-equip { margin-top: 8px; background: linear-gradient(180deg, #35b6ff, #1c8fe0); color: #fff; font-size: 17px; font-weight: 900; padding: 10px 18px; border-radius: 999px; min-height: 48px; box-shadow: 0 4px 0 #1470b3; }
   .btn-equip.on { background: #2fd673; box-shadow: 0 4px 0 #1a7a38; }
   .btn-equip:disabled { background: #c9d8e8; box-shadow: none; }
+  .btn-synth { margin-top: 8px; margin-left: 6px; background: linear-gradient(180deg, #ffb03c, #f2761d); color: #fff; font-size: 17px; font-weight: 900; padding: 10px 18px; border-radius: 999px; min-height: 48px; box-shadow: 0 4px 0 #c75a10; animation: synthPulse 1s ease-in-out infinite; }
+  @keyframes synthPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  .btn-best { background: linear-gradient(180deg, #8b5cf6, #6d3fd4); color: #fff; font-size: 16px; font-weight: 900; padding: 8px 18px; border-radius: 999px; min-height: 44px; box-shadow: 0 4px 0 #532aa8; }
+  .crate-panel { background: linear-gradient(160deg, #173a6b, #1f5aa8); color: #fff; border-radius: 24px; padding: 18px 20px; margin-bottom: 6px; text-align: center; }
+  .crate-panel h3 { margin: 0 0 6px; font-size: 27px; }
+  .crate-panel .cp-sub { font-size: 17px; font-weight: 700; opacity: .94; line-height: 1.6; }
+  .prob-bar { display: flex; height: 30px; border-radius: 999px; overflow: hidden; margin: 12px 0 6px; border: 3px solid rgba(255,255,255,.7); font-size: 15px; font-weight: 900; color: #fff; }
+  .prob-bar span { display: flex; align-items: center; justify-content: center; min-width: 0; white-space: nowrap; overflow: hidden; }
+  .pity-line { font-size: 18px; font-weight: 900; color: #ffd94d; line-height: 1.6; }
+  .bonus-line { background: #eafbf1; border: 3px solid #b8ecc9; color: #0d5c31; border-radius: 18px; padding: 12px 16px; font-size: 18px; font-weight: 900; line-height: 1.65; text-align: center; margin-top: 14px; }
+  .collect-line { font-size: 18px; font-weight: 800; color: #3c5a7d; text-align: center; line-height: 1.65; margin-top: 10px; }
+  .hud-gear { font-size: 16px; font-weight: 800; opacity: .96; line-height: 1.55; margin-top: 6px; }
+  .med-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .med-bar .med-title { font-size: 17px; font-weight: 900; color: #173a6b; background: rgba(255,255,255,.9); padding: 8px 14px; border-radius: 999px; }
+  .btn-med { background: linear-gradient(180deg, #ff7a9e, #e0336b); color: #fff; font-size: 17px; font-weight: 900; padding: 10px 18px; border-radius: 999px; min-height: 48px; box-shadow: 0 4px 0 #a81f4a; }
+  .btn-med:disabled { background: #c9d8e8; box-shadow: none; }
+  .gear-bonus-bar { font-size: 16px; font-weight: 900; color: #0d5c31; background: rgba(234,251,241,.95); border-radius: 14px; padding: 8px 14px; margin-bottom: 10px; line-height: 1.55; }
+  .crate-glow-rare { box-shadow: 0 0 34px 8px rgba(47,155,255,.75); }
+  .crate-glow-epic { box-shadow: 0 0 42px 12px rgba(168,85,247,.85); }
+  .crate-glow-legend { box-shadow: 0 0 52px 16px rgba(255,180,0,.95); }
+  .crate-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 14px 0; }
+  .crate-result { border: 4px solid #c3d4e6; border-radius: 18px; padding: 10px 6px; background: #f7fbff; animation: starPop .5s ease both; }
+  .crate-result.r-rare { border-color: #2f9bff; } .crate-result.r-epic { border-color: #a855f7; background: #f7efff; }
+  .crate-result.r-legend { border-color: #ffb400; background: #fff8dd; }
+  .crate-result .gear-icon { width: 68px; height: 52px; } .crate-result .gear-icon svg { width: 68px; height: 52px; }
+  .lv-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #f2f8ff; border: 3px solid #dbeafe; border-radius: 18px; padding: 10px 14px; margin-bottom: 10px; text-align: left; }
+  .lv-row .lv-name { font-size: 20px; font-weight: 900; color: #173a6b; min-width: 118px; }
+  .lv-row .lv-stat { font-size: 16px; font-weight: 800; color: #0d7a3e; flex: 1; min-width: 130px; line-height: 1.45; }
+  .btn-mini { font-size: 16px; font-weight: 900; padding: 9px 16px; border-radius: 999px; min-height: 46px; color: #fff; background: linear-gradient(180deg, #35b6ff, #1c8fe0); box-shadow: 0 3px 0 #1470b3; }
+  .btn-mini.synth { background: linear-gradient(180deg, #ffb03c, #f2761d); box-shadow: 0 3px 0 #c75a10; }
+  .btn-mini.frag { background: linear-gradient(180deg, #19b8a6, #0d9488); box-shadow: 0 3px 0 #0a6e64; }
+  .btn-mini.decomp { background: #fff1ee; color: #c23a26; box-shadow: 0 3px 0 #ffc9bf; }
+  .btn-mini:disabled { background: #e6eef7; color: #8aa0b8; box-shadow: none; }
+  .synth-anim { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 12px 0; animation: starPop .6s ease both; }
+  .synth-anim .gear-icon { margin: 0; }
+  .synth-arrow { font-size: 36px; font-weight: 900; color: #f2761d; }
 
   .stat-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 2px dashed #e2ecf6; flex-wrap: wrap; }
   .stat-name { font-size: 20px; font-weight: 900; color: #173a6b; min-width: 230px; }
@@ -390,7 +440,7 @@
   .modal { background: #fff; border-radius: 30px; max-width: 640px; width: 100%; padding: 26px 28px 30px; text-align: center; box-shadow: 0 18px 50px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
   .modal h2 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 38px); color: #173a6b; }
   .modal p { font-size: 20px; font-weight: 700; color: #3c5a7d; line-height: 1.65; margin: 6px 0 16px; }
-  .drop-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .drop-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 14px; }
   .drop-choice { border: 4px solid #ffe1b8; background: #fff8ec; border-radius: 22px; padding: 18px 8px; min-height: 150px; }
   .drop-choice:active { transform: scale(.96); }
   .drop-choice .dc-ico { font-size: 46px; font-weight: 900; line-height: 1.1; }
@@ -576,7 +626,9 @@
     .level-card .monster-box { height: 104px; } .level-card .monster-box svg { height: 104px; }
     .options { grid-template-columns: 1fr; }
     .quiz { padding: 16px 16px 20px; } .arena { padding: 14px 12px 4px; }
-    .fighter .name { font-size: 16px; } .drop-choices { grid-template-columns: 1fr; }
+    .fighter .name { font-size: 16px; } .drop-choices { grid-template-columns: repeat(2, 1fr); }
+    .gear-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .page-card { padding: 20px 14px 24px; } .crate-results { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
     .drop-choice { min-height: 0; } .stat-name { min-width: 0; width: 100%; }
     .hud-soldier { display: none; } .result-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cards-line { display: none; } #zone-label { white-space: nowrap; } .zone-bar { font-size: 17px; padding: 9px 12px; }
@@ -612,6 +664,7 @@
         </div>
         <div class="rank-progress"><i id="rank-progress-fill" style="width:0%"></i></div>
         <div class="rank-next" id="rank-next"></div>
+        <div class="hud-gear" id="hud-gear"></div>
       </div>
       <div class="hud-stats">
         <span class="pill"><span class="coin-ico">金</span><span id="total-coins">0</span></span>
@@ -628,6 +681,7 @@
       <button class="tool-btn tb-parent" id="btn-parent" type="button">家长战报</button>
       <button class="tool-btn tb-desktop" id="btn-desktop" type="button">装到桌面</button>
       <button class="tool-btn tb-toggle" id="btn-sound" type="button">声音：开</button>
+      <button class="tool-btn tb-toggle" data-sound-test type="button">声音测试</button>
       <button class="tool-btn tb-toggle" id="btn-vibrate" type="button">震动：开</button>
     </div>
 
@@ -651,7 +705,7 @@
     </div>
 
     <div class="map" id="map"></div>
-    <p class="parent-tip">家长提示：现在是 v7 修复版（三科）——第一次要联网打开，之后没网也能从微信收藏打开试试；听力没声音时可换个声音或看文字提示兜底。进度存在这台学习机上，微信清缓存可能会清掉，家长请偶尔到「家长战报」复制一段「进度码」存到微信里备份，丢了能粘贴恢复。顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
+    <p class="parent-tip">家长提示：现在是 v8 装备版（三科）——补给箱 60 金币必出装备还附带金币，永不亏；装备分头盔/防弹衣/背包/武器/配件/医疗/收藏皮肤，3 件同级可合成升级，效果在战斗中真实生效但不影响答题对错。旧金币、装备、段位、星星自动保留——第一次要联网打开，之后没网也能从微信收藏打开试试；听力没声音时点「换个声音」会自动换一条发音链路，两条都不通会自动显示中文；大厅和家长战报里有「声音测试」，一键测哪条通并自动设为默认。进度存在这台学习机上，微信清缓存可能会清掉，家长请偶尔到「家长战报」复制一段「进度码」存到微信里备份，丢了能粘贴恢复。顶部切换英语 / 数学 / 语文，金币、装备、段位三科共享，星星和错题按学科分开。建议每天三科各打 1 关轮换着玩，约 15 分钟。每道题都有「我不会」按钮：点一次队友小杰给一级提示，再点给更细的提示，用提示不扣血、只少得一点金币，鼓励他求助而不是乱猜；答错后小杰会先一步步讲解，再给一道同类题立刻重试。数学按人教版四年级上册（大数、公顷与角、三位数乘两位数、平行四边形和梯形、除数是两位数的除法、条形统计图与优化），语文含生字词、成语、古诗、句子、阅读和口语交际。点「家长战报」可以复制三科学习报告。</p>
   </section>
 
   <!-- ===== 战斗 ===== -->
@@ -667,6 +721,8 @@
       <span id="zone-time"></span>
       <span class="cards-line" id="cards-line"></span>
     </div>
+    <div class="gear-bonus-bar" id="gear-bonus-bar"></div>
+    <div class="med-bar" id="med-bar"></div>
 
     <div class="arena" id="arena">
       <div class="ground"></div>
@@ -795,9 +851,12 @@
       <span class="pill" style="margin-left:auto;"><span class="coin-ico">金</span><span id="armory-coins">0</span></span>
     </div>
     <div class="page-card">
-      <h2>我的装备</h2>
-      <div class="page-sub">开补给箱能抽到新装备（60 金币一次，有机会抽到稀有装备）。装备只换样子和特效，不影响答题，公平对决！</div>
-      <div style="text-align:center;"><button class="tool-btn tb-crate" id="btn-crate2" type="button">开补给箱 · 60金币</button></div>
+      <h2>我的装备库</h2>
+      <div class="page-sub">头盔、防弹衣、背包、武器、配件、医疗、收藏皮肤都在这里。点装备卡看详情：3 件同名同等级能合成升一级，多余的能分解成碎片，碎片也能升级。装备会真实加防御、伤害和金币，但答题对错还是看你自己！</div>
+      <div class="crate-panel" id="crate-panel"></div>
+      <div class="bonus-line" id="armory-bonus"></div>
+      <div class="collect-line" id="collect-line"></div>
+      <div style="text-align:center;margin-top:12px;"><button class="btn-best" id="btn-equip-all-best" type="button">一键装备全部最强</button></div>
       <div id="gear-list"></div>
     </div>
   </section>
@@ -820,6 +879,9 @@
       <div class="btn-row" style="margin-top:16px;">
         <button class="btn-big btn-next" id="btn-copy-report" type="button">一键复制战报</button>
       </div>
+      <h3 style="font-size:24px;color:#173a6b;margin:26px 0 8px;">声音测试</h3>
+      <p style="font-size:17px;font-weight:700;color:#5a718c;line-height:1.65;margin:0 0 10px;">听力没声音时点这里，一键测系统朗读和在线音频哪条通，结果用中文显示，能用的那种会自动设为默认。</p>
+      <div class="btn-row"><button class="btn-big btn-map" data-sound-test type="button">开始声音测试</button></div>
       <h3 style="font-size:24px;color:#173a6b;margin:26px 0 8px;">进度码备份 / 恢复</h3>
       <p style="font-size:17px;font-weight:700;color:#5a718c;line-height:1.65;margin:0 0 10px;">进度存在这台机器上，微信清缓存可能会清掉。家长偶尔复制下面这段进度码，存到微信收藏或备忘录里；进度丢了时，把进度码粘贴回这里点「用进度码恢复」就能找回。</p>
       <textarea class="report-box" id="progress-code" style="min-height:110px;" placeholder="这里是当前进度码；恢复时把以前备份的进度码粘贴到这里"></textarea>
@@ -850,6 +912,10 @@
         <div class="dc-ico" style="color:#1c8fe0;">盾</div>
         <div class="dc-name">免错卡</div><div class="dc-desc">下次答错不掉血</div>
       </button>
+      <button class="drop-choice" data-drop="coins" id="drop-coins" type="button" style="display:none;">
+        <div class="dc-ico" style="color:#d98e00;">金</div>
+        <div class="dc-name">金币袋</div><div class="dc-desc">二级以上背包专属：马上 +30 金币</div>
+      </button>
     </div>
   </div>
 </div>
@@ -857,6 +923,16 @@
 <!-- 补给箱 -->
 <div class="modal-mask" id="crate-mask">
   <div class="modal" id="crate-modal"></div>
+</div>
+
+<!-- 装备详情 / 合成 -->
+<div class="modal-mask" id="gear-mask">
+  <div class="modal" id="gear-modal"></div>
+</div>
+
+<!-- 声音测试 -->
+<div class="modal-mask" id="sound-mask">
+  <div class="modal" id="sound-modal"></div>
 </div>
 
 <!-- 装到桌面 -->
@@ -910,29 +986,225 @@ var UNITS = [
     words: [["whose","谁的"],["sweater","毛衣"],["sock","袜子"],["mine","我的（东西）"],["wear","穿；戴"],["shirt","衬衫"],["coat","外套"],["dress","连衣裙"],["season","季节"],["winter","冬天"],["spring","春天"],["summer","夏天"],["autumn","秋天"],["glove","手套"],["leaf","树叶"]] }
 ];
 
-/* ============ 装备库（纯装饰） ============ */
-var GEAR = [
-  { id: "w0", kind: "weapon", name: "能量炮", color: "#35b6ff", dark: "#1c8fe0", desc: "初始武器，蓝光闪闪" },
-  { id: "w1", kind: "weapon", name: "火焰喷射器", color: "#ff7a3c", dark: "#e6531f", desc: "开火像喷火一样帅" },
-  { id: "w2", kind: "weapon", name: "冰霜炮", color: "#5fe3e0", dark: "#14b8b0", desc: "冰蓝色的冷酷武器" },
-  { id: "w3", kind: "weapon", name: "闪电枪", color: "#a78bfa", dark: "#7c4dff", desc: "紫色电光，噼里啪啦" },
-  { id: "w4", kind: "weapon", name: "彩虹炮", color: "#ff5da8", dark: "#e0338a", desc: "粉色彩虹能量弹" },
-  { id: "w5", kind: "weapon", name: "黄金炮", color: "#ffc93c", dark: "#d98e00", desc: "金光闪闪的王牌武器" },
-  { id: "h0", kind: "helmet", name: "迷彩头盔", color: "#4a7a41", dark: "#3f6636", desc: "经典三级头造型" },
-  { id: "h1", kind: "helmet", name: "火焰头盔", color: "#e6531f", dark: "#b33c10", desc: "红红火火" },
-  { id: "h2", kind: "helmet", name: "海洋头盔", color: "#1c8fe0", dark: "#1470b3", desc: "大海的颜色" },
-  { id: "h3", kind: "helmet", name: "黄金头盔", color: "#f0a500", dark: "#c47f00", desc: "冠军才配戴" },
-  { id: "b0", kind: "backpack", name: "军绿背包", color: "#3f7a3a", dark: "#2f5e2c", desc: "能装很多补给" },
-  { id: "b1", kind: "backpack", name: "橙色背包", color: "#f2761d", dark: "#c75a10", desc: "空投同款配色" },
-  { id: "b2", kind: "backpack", name: "紫色背包", color: "#8b5cf6", dark: "#6d3fd4", desc: "神秘紫" },
-  { id: "b3", kind: "backpack", name: "粉色背包", color: "#ef5da8", dark: "#d13d8a", desc: "可爱又能装" },
-  /* 稀有档（v4 新增，补给箱小概率抽到） */
-  { id: "w6", kind: "weapon", name: "战神炮", rare: true, color: "#e0336b", dark: "#7c1d3f", desc: "稀有！战神专属，红金双色" },
-  { id: "h4", kind: "helmet", name: "钻石头盔", rare: true, color: "#7dd7ff", dark: "#2f7bff", desc: "稀有！钻石一样闪亮" },
-  { id: "b4", kind: "backpack", name: "空投背包", rare: true, color: "#ffc93c", dark: "#f2761d", desc: "稀有！金色空投同款" }
+/* ============ v8 装备体系：补给箱 / 合成 / 升级（纯逻辑，可模拟测试） ============
+   部位：头盔 / 防弹衣 / 背包 / 武器 / 配件 / 医疗 / 收藏皮肤，通用名，不用任何游戏商标与真实枪械品牌。
+   每件装备 Lv.1-5：3 件同名同等级合成 1 件高一级；多余装备可分解成碎片，碎片也能升级。
+   库存结构 save.gear[id] = [Lv1件数, Lv2件数, Lv3件数, Lv4件数, Lv5件数]（含已装备的那件）。
+   已装备 save.equipped[部位] = { id: 装备id, lv: 等级 } 或 null。 */
+var RARITIES = [
+  { key: "common", name: "普通", prob: 70, color: "#8fa3b8", coinBack: 20, frag: 2 },
+  { key: "rare", name: "稀有", prob: 22, color: "#2f9bff", coinBack: 30, frag: 5 },
+  { key: "epic", name: "史诗", prob: 6, color: "#a855f7", coinBack: 50, frag: 12 },
+  { key: "legend", name: "传说", prob: 2, color: "#f0a500", coinBack: 80, frag: 30 }
 ];
-function gearById(id) { for (var i = 0; i < GEAR.length; i++) if (GEAR[i].id === id) return GEAR[i]; return GEAR[0]; }
-var KIND_NAME = { weapon: "武器", helmet: "头盔", backpack: "背包" };
+function rarityIdx(key) { for (var i = 0; i < RARITIES.length; i++) if (RARITIES[i].key === key) return i; return 0; }
+var GEAR_SLOTS = ["helmet", "armor", "backpack", "weapon", "attachment", "medical", "collect"];
+var KIND_NAME = { helmet: "头盔", armor: "防弹衣", backpack: "背包", weapon: "武器", attachment: "配件", medical: "医疗", collect: "收藏皮肤" };
+/* stats: 每项 [Lv.1数值, 每升一级增加]；def防御点 dmg开火伤害 critR弱点判定范围 critCh暴击率% coin金币加成% heal回血 */
+function gearDef(id, slot, name, rarity, color, dark, desc, stats, extra) {
+  var g = { id: id, slot: slot, name: name, rarity: rarity, color: color, dark: dark, desc: desc, stats: stats };
+  if (extra) for (var k in extra) g[k] = extra[k];
+  return g;
+}
+var GEAR = [
+  /* 普通 */
+  gearDef("helmet1", "helmet", "一级头盔", "common", "#4a7a41", "#3f6636", "迷彩小头盔，先护住脑袋", { def: [1, 0.5] }, { tier: 1 }),
+  gearDef("armor1", "armor", "一级防弹衣", "common", "#5d8f52", "#41663a", "轻便小背心，挡一点伤害", { def: [1, 0.5] }, { tier: 1 }),
+  gearDef("pack1", "backpack", "一级背包", "common", "#3f7a3a", "#2f5e2c", "能装补给，金币多带一点", { coin: [5, 2] }, { tier: 1 }),
+  gearDef("rifle_camo", "weapon", "迷彩步枪", "common", "#4a7a41", "#2f4d2a", "稳扎稳打的经典步枪", { dmg: [2, 1], critCh: [3, 1] }, { wtype: "rifle" }),
+  gearDef("shotgun_plain", "weapon", "经典霰弹枪", "common", "#8a6a45", "#5b4636", "近距离一喷一大片", { dmg: [3, 1], critCh: [2, 1] }, { wtype: "shotgun" }),
+  gearDef("reddot", "attachment", "红点瞄准镜", "common", "#e0331f", "#8f1d10", "红点对准弱点，更容易暴击", { critR: [10, 3] }, { atype: "scope" }),
+  gearDef("grip", "attachment", "垂直握把", "common", "#3c5a7d", "#24405e", "握得稳，打得准", { dmg: [1, 0.5], critR: [4, 2] }, { atype: "grip" }),
+  gearDef("drink", "medical", "能量饮料", "common", "#35b6ff", "#1470b3", "战斗中点一下，喝了回血", { heal: [15, 5] }, { mtype: "drink" }),
+  gearDef("chute_camo", "collect", "迷彩降落伞", "common", "#5d8f52", "#3f6636", "跳伞时换上它，帅气落地", { coin: [1, 1] }, { ctype: "chute" }),
+  gearDef("car_plain", "collect", "越野车皮肤·沙漠", "common", "#d9a45b", "#a8763a", "沙漠配色的越野车", { coin: [1, 1] }, { ctype: "car" }),
+  /* 稀有 */
+  gearDef("helmet2", "helmet", "二级头盔", "rare", "#1c8fe0", "#1470b3", "带护耳，防护更上一层", { def: [2, 0.5] }, { tier: 2 }),
+  gearDef("armor2", "armor", "二级防弹衣", "rare", "#2f7bff", "#1c4fa8", "蓝色甲片，结实不少", { def: [2, 0.5] }, { tier: 2 }),
+  gearDef("pack2", "backpack", "二级背包", "rare", "#f2761d", "#c75a10", "空投同款橙，空投还能多选金币袋", { coin: [10, 2] }, { tier: 2 }),
+  gearDef("smg_fire", "weapon", "火焰冲锋枪", "rare", "#ff7a3c", "#e6531f", "开火像喷火一样帅", { dmg: [3, 1], critCh: [5, 1], critR: [6, 2] }, { wtype: "smg" }),
+  gearDef("shotgun_sea", "weapon", "海洋霰弹枪", "rare", "#5fe3e0", "#14b8b0", "冰蓝色的冷酷霰弹枪", { dmg: [4, 1], critCh: [3, 1] }, { wtype: "shotgun" }),
+  gearDef("rifle_rainbow", "weapon", "彩虹步枪", "rare", "#ff5da8", "#e0338a", "粉色彩虹能量弹", { dmg: [3, 1], critCh: [4, 1] }, { wtype: "rifle" }),
+  gearDef("scope4", "attachment", "四倍镜", "rare", "#24405e", "#12263d", "看得更远，弱点范围变大", { critR: [18, 4] }, { atype: "scope" }),
+  gearDef("silencer", "attachment", "消音器", "rare", "#5a718c", "#33475e", "悄悄开火，伤害更高", { dmg: [2, 1] }, { atype: "silencer" }),
+  gearDef("mag", "attachment", "快速弹匣", "rare", "#f0a500", "#c47f00", "换弹快，金币也多赚一点", { dmg: [1, 0.5], coin: [2, 1] }, { atype: "mag" }),
+  gearDef("aid", "medical", "急救包", "rare", "#ff7a9e", "#e0336b", "战斗中点一下，回复不少血", { heal: [30, 6] }, { mtype: "aid" }),
+  gearDef("chute_rainbow", "collect", "彩虹降落伞", "rare", "#ff5da8", "#8b5cf6", "天上最亮眼的那朵伞", { coin: [2, 1] }, { ctype: "chute" }),
+  /* 史诗 */
+  gearDef("helmet3", "helmet", "三级头盔", "epic", "#7dd7ff", "#2f7bff", "钻石一样闪亮的最高级头盔", { def: [3, 0.5] }, { tier: 3 }),
+  gearDef("armor3", "armor", "三级防弹衣", "epic", "#a855f7", "#6d28c9", "紫色重甲，怪兽都打不动", { def: [3, 0.5] }, { tier: 3 }),
+  gearDef("pack3", "backpack", "三级背包", "epic", "#8b5cf6", "#6d3fd4", "神秘紫大包，超能装", { coin: [15, 3] }, { tier: 3 }),
+  gearDef("rifle_lightning", "weapon", "闪电步枪", "epic", "#a78bfa", "#7c4dff", "紫色电光，噼里啪啦", { dmg: [5, 1], critCh: [6, 1] }, { wtype: "rifle" }),
+  gearDef("sniper_star", "weapon", "星空狙击枪", "epic", "#24405e", "#0f1f33", "一枪瞄准星星和弱点", { dmg: [4, 1], critCh: [8, 1], critR: [24, 4] }, { wtype: "sniper" }),
+  gearDef("scope8", "attachment", "八倍镜", "epic", "#6d28c9", "#3b1470", "弱点放大八倍，想不暴击都难", { critR: [30, 5] }, { atype: "scope" }),
+  gearDef("stock", "attachment", "战术枪托", "epic", "#33475e", "#1b2a3d", "抵肩稳稳的，又准又狠", { critR: [12, 3], dmg: [1, 0.5] }, { atype: "stock" }),
+  gearDef("medkit", "medical", "医疗箱", "epic", "#e0336b", "#a81f4a", "大医疗箱，血量大回复", { heal: [55, 8] }, { mtype: "medkit" }),
+  gearDef("car_fire", "collect", "越野车皮肤·火焰", "epic", "#ff7a3c", "#b33c10", "火焰纹越野车，风驰电掣", { coin: [4, 1] }, { ctype: "car" }),
+  /* 传说 */
+  gearDef("helmet_gold", "helmet", "黄金三级头盔", "legend", "#ffc93c", "#d98e00", "冠军才配戴的黄金头盔", { def: [4, 0.5] }, { tier: 3 }),
+  gearDef("armor_gold", "armor", "黄金三级甲", "legend", "#ffb400", "#c47f00", "金光闪闪的王牌防弹衣", { def: [4, 0.5] }, { tier: 3 }),
+  gearDef("pack_airdrop", "backpack", "空投三级包", "legend", "#ffc93c", "#f2761d", "金色空投同款，装满金币", { coin: [20, 3] }, { tier: 3 }),
+  gearDef("rifle_gold", "weapon", "黄金步枪", "legend", "#ffc93c", "#d98e00", "金光闪闪的王牌武器", { dmg: [7, 1], critCh: [8, 1] }, { wtype: "rifle" }),
+  gearDef("sniper_ace", "weapon", "王牌狙击枪", "legend", "#e0336b", "#7c1d3f", "王牌专属，红金双色", { dmg: [6, 1], critCh: [12, 2], critR: [36, 5] }, { wtype: "sniper" }),
+  gearDef("scope_gold", "attachment", "黄金八倍镜", "legend", "#ffb400", "#8a5a00", "传说瞄准镜，弱点无处可藏", { critR: [42, 6] }, { atype: "scope" }),
+  gearDef("medkit_gold", "medical", "黄金医疗箱", "legend", "#ffd94d", "#d98e00", "传说医疗箱，几乎回满血", { heal: [80, 5] }, { mtype: "medkit" }),
+  gearDef("car_gold", "collect", "黄金跑车皮肤", "legend", "#ffc93c", "#b8860b", "全场最闪的黄金跑车", { coin: [6, 2] }, { ctype: "car" })
+];
+function gearById(id) { for (var i = 0; i < GEAR.length; i++) if (GEAR[i].id === id) return GEAR[i]; return null; }
+function gearStatAt(g, lv) {
+  var out = {};
+  for (var k in g.stats) out[k] = g.stats[k][0] + g.stats[k][1] * (lv - 1);
+  return out;
+}
+function fmtStatNum(n) { return (Math.round(n * 10) / 10).toString().replace(/\.0$/, ""); }
+function gearStatText(g, lv) {
+  var s = gearStatAt(g, lv), parts = [];
+  if (s.def) parts.push("防御 +" + fmtStatNum(s.def));
+  if (s.dmg) parts.push("伤害 +" + fmtStatNum(s.dmg));
+  if (s.critR) parts.push("弱点范围 +" + fmtStatNum(s.critR));
+  if (s.critCh) parts.push("暴击率 +" + fmtStatNum(s.critCh) + "%");
+  if (s.coin) parts.push("金币 +" + fmtStatNum(s.coin) + "%");
+  if (s.heal) parts.push("回血 +" + fmtStatNum(s.heal));
+  return parts.join(" · ");
+}
+function gearPower(g, lv) {
+  var s = gearStatAt(g, lv);
+  return (s.def || 0) * 3 + (s.dmg || 0) * 3 + (s.critR || 0) * 0.2 + (s.critCh || 0) * 0.6
+    + (s.coin || 0) + (s.heal || 0) * 0.12 + rarityIdx(g.rarity) * 2;
+}
+function gearCounts(gearState, id) {
+  var c = gearState && gearState[id];
+  if (!Array.isArray(c)) return [0, 0, 0, 0, 0];
+  var out = [0, 0, 0, 0, 0];
+  for (var i = 0; i < 5; i++) out[i] = Math.max(0, Math.floor(typeof c[i] === "number" && isFinite(c[i]) ? c[i] : 0));
+  return out;
+}
+function gearTotal(gearState, id) { return gearCounts(gearState, id).reduce(function (a, b) { return a + b; }, 0); }
+function gearBestLv(gearState, id) {
+  var c = gearCounts(gearState, id);
+  for (var lv = 5; lv >= 1; lv--) if (c[lv - 1] > 0) return lv;
+  return 0;
+}
+function gearDistinctOwned(gearState) {
+  return GEAR.filter(function (g) { return gearTotal(gearState, g.id) > 0; }).length;
+}
+/* 已装备总加成（医疗不计入常驻加成，战斗中点用回血） */
+function gearBonuses(equipped) {
+  var b = { def: 0, dmg: 0, critR: 0, critCh: 0, coin: 0 };
+  GEAR_SLOTS.forEach(function (slot) {
+    if (slot === "medical") return;
+    var eq = equipped && equipped[slot];
+    if (!eq) return;
+    var g = gearById(eq.id);
+    if (!g) return;
+    var s = gearStatAt(g, eq.lv);
+    ["def", "dmg", "critR", "critCh", "coin"].forEach(function (k) { if (s[k]) b[k] += s[k]; });
+  });
+  b.critR = Math.min(90, b.critR);
+  b.critCh = Math.min(25, b.critCh);
+  return b;
+}
+/* 防御换算：答错基础掉 16 血，防御每 1 点少掉 1 血（最多少 7）；毒圈基础掉 8 血，最多少 4 */
+function wrongDamage(defTotal) { return 16 - Math.min(7, Math.round(defTotal || 0)); }
+function zoneDamage(defTotal) { return 8 - Math.min(4, Math.ceil((defTotal || 0) / 2)); }
+/* 补给箱抽取：60 金币必出 1 件装备 + 附带金币，永不纯金币、永不亏。
+   概率明示 普通70/稀有22/史诗6/传说2；保底：连续 5 箱没稀有+则第 6 箱必稀有+，
+   连续 19 箱没史诗+则第 20 箱必史诗+（保底档内按原概率比例抽）。pity 会被原地更新。 */
+var CRATE_PRICE = 60;
+function rollCrateRarity(pity, rng) {
+  rng = rng || Math.random;
+  var weights = RARITIES.map(function (r) { return r.prob; });
+  if (pity.epic >= 19) weights = [0, 0, 6, 2];
+  else if (pity.rare >= 5) weights = [0, 22, 6, 2];
+  var sum = weights.reduce(function (a, b) { return a + b; }, 0);
+  var roll = rng() * sum, idx = 0;
+  for (var i = 0; i < weights.length; i++) { roll -= weights[i]; if (roll < 0) { idx = i; break; } idx = i; }
+  if (idx >= 1) pity.rare = 0; else pity.rare++;
+  if (idx >= 2) pity.epic = 0; else pity.epic++;
+  pity.total = (pity.total || 0) + 1;
+  return RARITIES[idx].key;
+}
+function pickGearByRarity(rarityKey, rng) {
+  rng = rng || Math.random;
+  var pool = GEAR.filter(function (g) { return g.rarity === rarityKey; });
+  return pool[Math.floor(rng() * pool.length)];
+}
+/* 合成：3 件同名同等级 -> 1 件高一级。返回 true/false，不够材料不扣任何东西 */
+function synthGear(gearState, id, lv) {
+  if (lv < 1 || lv >= 5) return false;
+  var c = gearCounts(gearState, id);
+  if (c[lv - 1] < 3) return false;
+  c[lv - 1] -= 3; c[lv] += 1;
+  gearState[id] = c;
+  return true;
+}
+/* 分解得碎片 / 碎片升级：碎片价值按稀有度与等级（Lv 每高一级价值 x3，因为合成用了 3 件）；
+   碎片升级花费 = 2 件同级装备的碎片价值（自己留 1 件，再补 2 件的量） */
+function fragValue(g, lv) { return RARITIES[rarityIdx(g.rarity)].frag * Math.pow(3, lv - 1); }
+function fragUpgradeCost(g, lv) { return fragValue(g, lv) * 2; }
+function decomposeGear(gearState, id, lv) {
+  var g = gearById(id);
+  if (!g || lv < 1 || lv > 5) return 0;
+  var c = gearCounts(gearState, id);
+  if (c[lv - 1] < 1) return 0;
+  c[lv - 1] -= 1;
+  gearState[id] = c;
+  return fragValue(g, lv);
+}
+function fragUpgradeGear(gearState, id, lv, frags) {
+  var g = gearById(id);
+  if (!g || lv < 1 || lv >= 5) return -1;
+  var cost = fragUpgradeCost(g, lv);
+  if (frags < cost) return -1;
+  var c = gearCounts(gearState, id);
+  if (c[lv - 1] < 1) return -1;
+  c[lv - 1] -= 1; c[lv] += 1;
+  gearState[id] = c;
+  return frags - cost;
+}
+/* 旧版装备 -> 新装备映射（旧 inventory/equipped 迁移，旧装备一件不丢，重复的变合成材料） */
+var OLD_GEAR_MAP = {
+  w0: "rifle_camo", w1: "smg_fire", w2: "shotgun_sea", w3: "rifle_lightning",
+  w4: "rifle_rainbow", w5: "rifle_gold", w6: "sniper_ace",
+  h0: "helmet1", h1: "helmet2", h2: "helmet2", h3: "helmet_gold", h4: "helmet3",
+  b0: "pack1", b1: "pack2", b2: "pack3", b3: "pack2", b4: "pack_airdrop"
+};
+function migrateOldGear(oldInventory, oldEquipped) {
+  var gear = {};
+  function add(id, n) {
+    if (!gearById(id)) return;
+    if (!gear[id]) gear[id] = [0, 0, 0, 0, 0];
+    gear[id][0] += (n || 1);
+  }
+  (Array.isArray(oldInventory) ? oldInventory : []).forEach(function (oldId) {
+    if (OLD_GEAR_MAP[oldId]) add(OLD_GEAR_MAP[oldId]);
+    else if (gearById(oldId)) add(oldId);
+  });
+  /* v8 新手礼包：新部位防弹衣 + 红点 + 医疗，老玩家新玩家都有 */
+  add("armor1"); add("reddot"); add("drink", 2); add("aid", 1);
+  if (!gear.helmet1) add("helmet1");
+  if (!gear.pack1) add("pack1");
+  if (!gear.rifle_camo) add("rifle_camo");
+  var equipped = { helmet: null, armor: null, backpack: null, weapon: null, attachment: null, medical: null, collect: null };
+  function equipNew(slot, id) { if (id && gearById(id) && gearById(id).slot === slot) equipped[slot] = { id: id, lv: 1 }; }
+  if (oldEquipped && typeof oldEquipped === "object") {
+    equipNew("weapon", OLD_GEAR_MAP[oldEquipped.weapon] || oldEquipped.weapon);
+    equipNew("helmet", OLD_GEAR_MAP[oldEquipped.helmet] || oldEquipped.helmet);
+    equipNew("backpack", OLD_GEAR_MAP[oldEquipped.backpack] || oldEquipped.backpack);
+  }
+  if (!equipped.helmet) equipNew("helmet", "helmet1");
+  if (!equipped.backpack) equipNew("backpack", "pack1");
+  if (!equipped.weapon) equipNew("weapon", "rifle_camo");
+  equipNew("armor", "armor1");
+  equipNew("attachment", "reddot");
+  equipNew("medical", "drink");
+  return { gear: gear, equipped: equipped };
+}
+/* 图鉴成就：集齐不同装备件数奖励金币（每档只领一次） */
+var COLLECTION_REWARDS = [
+  { need: 10, coins: 100 }, { need: 20, coins: 200 },
+  { need: 30, coins: 300 }, { need: GEAR.length, coins: 500 }
+];
 
 var RANKS = [
   { name: "青铜", cls: "", need: 0 }, { name: "白银", cls: "silver", need: 5 },
@@ -950,6 +1222,8 @@ var save = {
   coins: 0, stars: {}, wrong: {}, sound: true, vibrate: true,
   wins: 0, totalGames: 0, inventory: ["w0", "h0", "b0"],
   equipped: { weapon: "w0", helmet: "h0", backpack: "b0" },
+  gearV8: false, gear: null, fragments: 0, voiceChannel: null,
+  cratePity: { rare: 0, epic: 0, total: 0 }, collectionClaimed: {},
   hintCards: 1, shieldCards: 0,
   wordStats: {}, unitStats: {},
   typeStats: { word: { r: 0, t: 0, ms: 0 }, listen: { r: 0, t: 0, ms: 0 }, spell: { r: 0, t: 0, ms: 0 }, sentence: { r: 0, t: 0, ms: 0 }, dialogue: { r: 0, t: 0, ms: 0 } },
@@ -1047,18 +1321,37 @@ function sanitizeSave() {
     ts.t = Math.max(ts.r, Math.floor(numOr(ts.t, 0)));
     ts.ms = Math.max(0, numOr(ts.ms, 0));
   });
-  if (!Array.isArray(save.inventory)) save.inventory = ["w0", "h0", "b0"];
-  save.inventory = save.inventory.filter(function (id) {
-    return typeof id === "string" && GEAR.some(function (g) { return g.id === id; });
+  /* v8 装备迁移：旧 inventory/equipped 按名称映射到新装备 Lv.1，重复旧装备变合成材料，一件不丢 */
+  if (!save.gearV8 || !isPlainObj(save.gear)) {
+    var migrated = migrateOldGear(save.inventory, save.equipped);
+    save.gear = migrated.gear;
+    save.equipped = migrated.equipped;
+    save.gearV8 = true;
+  }
+  Object.keys(save.gear).forEach(function (id) {
+    if (!gearById(id)) { delete save.gear[id]; return; }
+    save.gear[id] = gearCounts(save.gear, id).map(function (n) { return Math.min(999, n); });
+    if (gearTotal(save.gear, id) <= 0) delete save.gear[id];
   });
-  ["w0", "h0", "b0"].forEach(function (id) { if (save.inventory.indexOf(id) < 0) save.inventory.push(id); });
-  if (!isPlainObj(save.equipped)) save.equipped = { weapon: "w0", helmet: "h0", backpack: "b0" };
-  [["weapon", "w0"], ["helmet", "h0"], ["backpack", "b0"]].forEach(function (pair) {
-    var g = null;
-    GEAR.forEach(function (x) { if (x.id === save.equipped[pair[0]]) g = x; });
-    if (!g || g.kind !== pair[0]) save.equipped[pair[0]] = pair[1];
-    if (save.inventory.indexOf(save.equipped[pair[0]]) < 0) save.inventory.push(save.equipped[pair[0]]);
+  if (!isPlainObj(save.equipped)) save.equipped = {};
+  GEAR_SLOTS.forEach(function (slot) {
+    var eq = save.equipped[slot];
+    if (!isPlainObj(eq) || !gearById(eq.id) || gearById(eq.id).slot !== slot) { save.equipped[slot] = null; return; }
+    eq.lv = Math.min(5, Math.max(1, Math.floor(numOr(eq.lv, 1))));
+    if (gearCounts(save.gear, eq.id)[eq.lv - 1] <= 0) {
+      var best = gearBestLv(save.gear, eq.id);
+      save.equipped[slot] = best > 0 ? { id: eq.id, lv: best } : null;
+    }
   });
+  save.inventory = GEAR.filter(function (g) { return gearTotal(save.gear, g.id) > 0; })
+    .map(function (g) { return g.id; });
+  save.fragments = Math.max(0, Math.floor(numOr(save.fragments, 0)));
+  if (!isPlainObj(save.cratePity)) save.cratePity = { rare: 0, epic: 0, total: 0 };
+  save.cratePity.rare = Math.min(5, Math.max(0, Math.floor(numOr(save.cratePity.rare, 0))));
+  save.cratePity.epic = Math.min(19, Math.max(0, Math.floor(numOr(save.cratePity.epic, 0))));
+  save.cratePity.total = Math.max(0, Math.floor(numOr(save.cratePity.total, 0)));
+  if (!isPlainObj(save.collectionClaimed)) save.collectionClaimed = {};
+  if (save.voiceChannel !== "synth" && save.voiceChannel !== "audio") save.voiceChannel = null;
   if (["en", "math", "zh"].indexOf(save.subject) < 0) save.subject = "en";
   if (!isPlainObj(save.tutor)) save.tutor = {};
   ["hints", "hintEn", "hintMath", "hintZh", "explains", "retryR", "retryT"].forEach(function (k) {
@@ -1083,11 +1376,11 @@ function progressChecksum(str) {
 function encodeProgress() {
   var json = JSON.stringify(save);
   var b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return "全科吃鸡进度码v7:" + b64 + "." + progressChecksum(b64);
+  return "全科吃鸡进度码v8:" + b64 + "." + progressChecksum(b64);
 }
 function decodeProgress(text) {
   var t = String(text || "").replace(/\s+/g, "");
-  var m = t.match(/进度码v7:([A-Za-z0-9_-]+)\.([a-z0-9]+)/) || t.match(/^([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);
+  var m = t.match(/进度码v[78]:([A-Za-z0-9_-]+)\.([a-z0-9]+)/) || t.match(/^([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);
   if (!m) throw new Error("format");
   if (progressChecksum(m[1]) !== m[2]) throw new Error("checksum");
   var b64 = m[1].replace(/-/g, "+").replace(/_/g, "/");
@@ -1159,7 +1452,7 @@ function zhOf(en) {
   return save.wrong[en] ? save.wrong[en].zh : "";
 }
 
-/* ============ 离线状态（v7） ============ */
+/* ============ 离线状态 ============ */
 function isOffline() { return navigator.onLine === false; }
 function updateOfflineBar() {
   var bar = $("offline-bar");
@@ -1190,82 +1483,282 @@ window.addEventListener("offline", function () {
 });
 window.addEventListener("online", updateOfflineBar);
 
-/* ============ 朗读（双保险，保留原逻辑） ============ */
-var enVoice = null;
-function findVoice() {
+/* ============ 朗读（v8 修复：双链路兜底 + 按钮必有反馈，绝不静默） ============
+   链路：系统 speechSynthesis（优先英文语音包，没有就用任意可用语音读英文，
+   绝不因 enVoice=null 跳过）→ 在线词典音频。任一链路以 onstart/onplaying
+   确认真的出声才算成功并记住为默认；超时没出声/报错立刻换下一条；
+   两条都失败弹提示并自动显示中文。换个声音 = 先走另一条链路。 */
+var enVoice = null, zhVoice = null;
+function refreshVoices() {
   try {
+    if (!("speechSynthesis" in window)) return [];
     var vs = window.speechSynthesis.getVoices() || [];
-    for (var i = 0; i < vs.length; i++) if (/^en[-_]US/i.test(vs[i].lang)) { enVoice = vs[i]; return; }
-    for (var k = 0; k < vs.length; k++) if (/^en/i.test(vs[k].lang)) { enVoice = vs[k]; return; }
-  } catch (e) {}
+    enVoice = null; zhVoice = null;
+    for (var i = 0; i < vs.length; i++) if (/^en[-_]US/i.test(vs[i].lang)) { enVoice = vs[i]; break; }
+    if (!enVoice) for (var k = 0; k < vs.length; k++) if (/^en/i.test(vs[k].lang)) { enVoice = vs[k]; break; }
+    for (var j = 0; j < vs.length; j++) if (/^zh/i.test(vs[j].lang)) { zhVoice = vs[j]; break; }
+    return vs;
+  } catch (e) { return []; }
 }
 if ("speechSynthesis" in window) {
-  findVoice();
-  try { window.speechSynthesis.onvoiceschanged = findVoice; } catch (e) {}
+  refreshVoices();
+  try {
+    window.speechSynthesis.onvoiceschanged = function () { refreshVoices(); };
+    if (window.speechSynthesis.addEventListener)
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+  } catch (e) {}
+}
+function splitSpeakText(text) {
+  var parts = String(text).match(/[^.!?。！？]+[.!?。！？]*/g) || [String(text)];
+  var chunks = [];
+  parts.forEach(function (part) {
+    part = part.trim();
+    while (part.length > 80) {
+      var cut = part.lastIndexOf(" ", 80);
+      if (cut < 30) cut = 80;
+      chunks.push(part.slice(0, cut).trim());
+      part = part.slice(cut).trim();
+    }
+    if (part) chunks.push(part);
+  });
+  return chunks.length ? chunks : [String(text)];
 }
 var audioEl = null;
-function speakByAudio(text) {
-  /* 在线发音失败（没网/被拦）时自动回退系统朗读，不让孩子干等 */
-  var fellBack = false;
-  function fallback() {
-    if (fellBack) return;
-    fellBack = true;
-    speakBySynth(text);
+var speakToken = 0;
+var lastSpeakChannel = null;
+/* 系统朗读尝试：cb(ok) 只回调一次；cb.onStart 在真的开始出声时回调 */
+function synthAttempt(text, lang, cb) {
+  var done = false;
+  function finish(ok) { if (!done) { done = true; cb(ok); } }
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+    finish(false); return;
   }
+  var vs = refreshVoices();
+  var voice = lang === "zh-CN" ? (zhVoice || vs[0] || null) : (enVoice || vs[0] || null);
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  var chunks = splitSpeakText(text), idx = 0, started = false;
+  var startTimer = setTimeout(function () {
+    if (!started) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      finish(false);
+    }
+  }, 1800);
+  var watchdog = setTimeout(function () { if (started) finish(true); },
+    Math.max(7000, String(text).length * 500));
+  function next() {
+    if (done) return;
+    if (idx >= chunks.length) { clearTimeout(startTimer); clearTimeout(watchdog); finish(true); return; }
+    var u;
+    try { u = new SpeechSynthesisUtterance(chunks[idx]); } catch (e) { clearTimeout(startTimer); finish(false); return; }
+    u.lang = lang;
+    u.rate = lang === "zh-CN" ? 0.82 : 0.85;
+    if (voice) { try { u.voice = voice; } catch (e) {} }
+    u.onstart = function () {
+      if (!started) { started = true; clearTimeout(startTimer); if (cb.onStart) cb.onStart(); }
+    };
+    u.onend = function () {
+      if (!started) { started = true; clearTimeout(startTimer); if (cb.onStart) cb.onStart(); }
+      idx++; next();
+    };
+    u.onerror = function () { clearTimeout(startTimer); clearTimeout(watchdog); finish(false); };
+    try { window.speechSynthesis.speak(u); }
+    catch (e) { clearTimeout(startTimer); clearTimeout(watchdog); finish(false); }
+  }
+  /* cancel 后立刻 speak 在部分安卓 WebView 会被吞掉，稍等一下再读 */
+  setTimeout(next, 80);
+}
+/* 在线词典音频尝试：play() 被拒/加载失败/超时没出声都立刻算失败 */
+function audioAttempt(text, cb) {
+  var done = false, started = false;
+  function finish(ok) { if (!done) { done = true; clearInterval(progTimer); cb(ok); } }
+  var a;
+  try { a = new Audio(); } catch (e) { finish(false); return; }
+  audioEl = a;
+  var startTimer = setTimeout(function () {
+    if (!started) { try { a.pause(); } catch (e) {} finish(false); }
+  }, 4500);
+  var watchdog = setTimeout(function () { if (started) finish(true); },
+    Math.max(7000, String(text).length * 500));
+  var progTimer = setInterval(function () {
+    if (!started && a.currentTime > 0) {
+      started = true; clearTimeout(startTimer); if (cb.onStart) cb.onStart();
+    }
+  }, 200);
+  a.onplaying = function () {
+    if (!started) { started = true; clearTimeout(startTimer); if (cb.onStart) cb.onStart(); }
+  };
+  a.onended = function () { clearTimeout(startTimer); clearTimeout(watchdog); finish(true); };
+  a.onerror = function () { clearTimeout(startTimer); clearTimeout(watchdog); finish(false); };
   try {
-    if (!audioEl) audioEl = new Audio();
-    audioEl.onerror = fallback;
-    audioEl.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
-    var pr = audioEl.play();
-    if (pr && pr.catch) pr.catch(fallback);
-  } catch (e) { fallback(); }
+    a.src = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(text) + "&type=2";
+    var pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { clearTimeout(startTimer); clearTimeout(watchdog); finish(false); });
+  } catch (e) { clearTimeout(startTimer); clearTimeout(watchdog); finish(false); }
 }
-function speakBySynth(text) {
-  try {
-    if (!("speechSynthesis" in window)) return false;
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US"; u.rate = 0.85;
-    if (enVoice) u.voice = enVoice;
-    window.speechSynthesis.speak(u);
-    return true;
-  } catch (e) { return false; }
+function attemptChannel(channel, text, lang, cb) {
+  if (channel === "audio") audioAttempt(text, cb);
+  else synthAttempt(text, lang, cb);
 }
-function speak(text) {
-  if (!save.sound) return;
-  if (enVoice && speakBySynth(text)) return;
-  speakByAudio(text);
+function rememberChannel(channel) {
+  lastSpeakChannel = channel;
+  if (save.voiceChannel !== channel) { save.voiceChannel = channel; persist(); }
 }
-function speakAlt(text) {
-  if (!save.sound) return;
-  /* 换个声音：和 speak 用相反的那条路，失败再自动回退另一条 */
-  if (enVoice) speakByAudio(text);
-  else if (!speakBySynth(text)) speakByAudio(text);
+/* 按钮播放中反馈：变色 + 显示「播放中…」，播完/失败恢复原文 */
+var lastSpeakBtn = null, lastSpeakBtnAt = 0;
+document.addEventListener("click", function (e) {
+  var b = e.target && e.target.closest ? e.target.closest("button") : null;
+  if (!b) return;
+  var cls = b.className || "", id = b.id || "";
+  if (/mini-btn|btn-hint|btn-speaker|wrong-row|sh-btn/.test(cls)
+      || /speak|listen|say|demo/.test(id) || b.hasAttribute("data-speak") || b.hasAttribute("data-speak-alt")) {
+    lastSpeakBtn = b; lastSpeakBtnAt = Date.now();
+  }
+}, true);
+function setBtnPlaying(btn, token) {
+  if (!btn || !btn.isConnected) return;
+  if (btn._speakOrig == null) btn._speakOrig = btn.innerHTML;
+  btn.classList.add("playing");
+  btn.setAttribute("data-speak-token", token);
+  if (btn.classList.contains("wrong-row")) {
+    var c = btn.querySelector(".w-count");
+    if (c) { if (c._orig == null) c._orig = c.textContent; c.textContent = "播放中…"; }
+  } else {
+    btn.innerHTML = "播放中…";
+  }
 }
-var zhVoice = null;
-function findZhVoice() {
-  try {
-    var vs = window.speechSynthesis.getVoices() || [];
-    for (var i = 0; i < vs.length; i++) if (/^zh/i.test(vs[i].lang)) { zhVoice = vs[i]; return; }
-  } catch (e) {}
+function clearBtnPlaying(btn, token) {
+  if (!btn) return;
+  if (token != null && btn.getAttribute("data-speak-token") !== String(token)) return;
+  btn.classList.remove("playing");
+  if (btn.classList.contains("wrong-row")) {
+    var c = btn.querySelector(".w-count");
+    if (c && c._orig != null) { c.textContent = c._orig; c._orig = null; }
+  } else if (btn._speakOrig != null) {
+    btn.innerHTML = btn._speakOrig;
+  }
+  btn._speakOrig = null;
 }
-if ("speechSynthesis" in window) {
-  findZhVoice();
-  try {
-    var prevVC = window.speechSynthesis.onvoiceschanged;
-    window.speechSynthesis.onvoiceschanged = function () { findVoice(); findZhVoice(); if (prevVC) prevVC(); };
-  } catch (e) {}
+function pickSpeakBtn(opts) {
+  if (opts && opts.btn) return opts.btn;
+  if (lastSpeakBtn && Date.now() - lastSpeakBtnAt < 400) return lastSpeakBtn;
+  return null;
 }
-function speakChinese(text) {
-  if (!save.sound) return;
-  try {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = "zh-CN"; u.rate = 0.82;
-    if (zhVoice) u.voice = zhVoice;
-    window.speechSynthesis.speak(u);
-  } catch (e) {}
+function revealChineseFor(btn, text) {
+  var zh = "";
+  try { zh = zhOf(String(text).trim()) || ""; } catch (e) {}
+  if (btn && btn.closest) {
+    var bubble = btn.closest(".bubble");
+    if (bubble) {
+      var zhEl = bubble.querySelector(".b-zh");
+      if (zhEl && zhEl.textContent) {
+        zhEl.style.display = "block";
+        zh = zhEl.textContent;
+        var zhBtn = bubble.querySelector("[data-zh]");
+        if (zhBtn) zhBtn.textContent = "藏中文";
+      }
+    }
+  }
+  var dq = $("dq-zh");
+  if (dq && dq.style.display === "none" && dq.textContent) { dq.style.display = "block"; zh = dq.textContent; }
+  return zh;
+}
+function speakFailFeedback(btn, text, userInitiated) {
+  clearBtnPlaying(btn);
+  var zh = revealChineseFor(btn, text);
+  if (userInitiated) {
+    toast("这台学习机暂时没声音，先看中文继续" + (zh ? "<br>中文意思：" + esc(zh) : "<br>点「看中文」或「看提示」继续答题"), 3600);
+    buzz([60, 40, 60]);
+  }
+}
+function speakInternal(text, alt, opts) {
+  opts = opts || {};
+  var btn = pickSpeakBtn(opts);
+  var userInitiated = !!btn || !!opts.user;
+  if (!save.sound) {
+    if (userInitiated) toast("声音开关关着呢<br>回大厅点「声音：关」把它打开", 3000);
+    return;
+  }
+  var token = ++speakToken;
+  try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  try { if (audioEl) audioEl.pause(); } catch (e) {}
+  setBtnPlaying(btn, token);
+  var preferred = save.voiceChannel || lastSpeakChannel || "synth";
+  var first = alt ? (preferred === "synth" ? "audio" : "synth") : preferred;
+  var second = first === "synth" ? "audio" : "synth";
+  function tryChannel(channel, isSecond) {
+    var cb = function (ok) {
+      if (token !== speakToken) return;
+      if (ok) { clearBtnPlaying(btn, token); return; }
+      if (!isSecond) { tryChannel(second, true); return; }
+      speakFailFeedback(btn, text, userInitiated);
+    };
+    cb.onStart = function () { if (token === speakToken) rememberChannel(channel); };
+    attemptChannel(channel, text, "en-US", cb);
+  }
+  tryChannel(first, false);
+}
+function speak(text, opts) { speakInternal(text, false, opts); }
+function speakAlt(text, opts) { speakInternal(text, true, opts); }
+function speakChinese(text, opts) {
+  opts = opts || {};
+  var btn = pickSpeakBtn(opts);
+  var userInitiated = !!btn || !!opts.user;
+  if (!save.sound) {
+    if (userInitiated) toast("声音开关关着呢<br>回大厅点「声音：关」把它打开", 3000);
+    return;
+  }
+  var token = ++speakToken;
+  try { if (audioEl) audioEl.pause(); } catch (e) {}
+  setBtnPlaying(btn, token);
+  var cb = function (ok) {
+    if (token !== speakToken) return;
+    clearBtnPlaying(btn, token);
+    if (!ok && userInitiated) {
+      toast("这台学习机暂时没声音，先看文字继续", 3200);
+      buzz([60, 40, 60]);
+    }
+  };
+  synthAttempt(text, "zh-CN", cb);
+}
+/* 声音测试（家长排查）：分别测系统朗读与在线音频哪条通 */
+function runSoundTest() {
+  var m = $("sound-modal");
+  var vs = refreshVoices();
+  var voiceInfo = "系统语音包：" + vs.length + " 个"
+    + (enVoice ? "，英文语音「" + enVoice.name + "」" : "，没有英文语音包（会用任意语音读英文）")
+    + (zhVoice ? "，中文语音「" + zhVoice.name + "」" : "，没有中文语音包");
+  m.innerHTML = "<h2>声音测试</h2>"
+    + "<p>" + esc(voiceInfo) + "<br>当前默认发音方式："
+    + (save.voiceChannel === "audio" ? "在线音频" : save.voiceChannel === "synth" ? "系统朗读" : "还没测出来，先试系统朗读")
+    + (save.sound ? "" : "<br><b>注意：游戏声音开关是关着的</b>，回大厅点「声音：关」打开") + "</p>"
+    + '<p id="sound-test-synth">1. 系统朗读：测试中…（应该听到英文）</p>'
+    + '<p id="sound-test-audio">2. 在线音频：等待中…</p>'
+    + '<p id="sound-test-result"></p>'
+    + '<div class="btn-row"><button type="button" class="btn-big btn-next" id="sound-test-again">再测一次</button>'
+    + '<button type="button" class="btn-big btn-map" id="sound-test-close">关闭</button></div>';
+  $("sound-mask").classList.add("show");
+  $("sound-test-close").addEventListener("click", function () { $("sound-mask").classList.remove("show"); });
+  $("sound-test-again").addEventListener("click", runSoundTest);
+  var token = ++speakToken;
+  synthAttempt("Hello! I can speak English.", "en-US", function (synthOk) {
+    if (token !== speakToken) return;
+    var el1 = $("sound-test-synth");
+    if (el1) el1.innerHTML = "1. 系统朗读：" + (synthOk ? "<b style='color:#0d7a3e;'>通了，能出声</b>" : "<b style='color:#c23a26;'>没出声</b>（这台机器可能没有英文语音包）");
+    var el2 = $("sound-test-audio");
+    if (el2) el2.textContent = "2. 在线音频：测试中…（应该听到 hello）";
+    audioAttempt("hello", function (audioOk) {
+      if (token !== speakToken) return;
+      var el3 = $("sound-test-audio"), res = $("sound-test-result");
+      if (el3) el3.innerHTML = "2. 在线音频：" + (audioOk ? "<b style='color:#0d7a3e;'>通了，能出声</b>" : "<b style='color:#c23a26;'>没出声</b>（可能没联网或被微信拦住）");
+      if (synthOk) rememberChannel("synth");
+      else if (audioOk) rememberChannel("audio");
+      if (res) res.innerHTML = synthOk && audioOk
+        ? "两条都通！默认用系统朗读（没网也能读），点「换个声音」可用在线音频。"
+        : synthOk ? "系统朗读能用，已经设为默认，没网也能听发音。"
+        : audioOk ? "在线音频能用，已经设为默认；请保持学习机联网听发音。"
+        : "<b>两条都没出声：</b>请检查学习机音量、是否联网，并把微信音量开大；暂时没声音时游戏会自动显示中文，不会卡关。";
+    });
+  });
 }
 
 /* ============ 音效（WebAudio 合成） ============ */
@@ -1321,21 +1814,156 @@ function sfxWind() { noiseBurst(1.4, 0.10); beep(300, 1.2, "sine", 0.05, 700); }
 function sfxZone() { beep(880, 0.14, "square", 0.08); beep(880, 0.14, "square", 0.08, null, 0.2); }
 
 /* ============ SVG 造型 ============ */
+/* 已装备查询与加成文案 */
+function equippedGear(slot) {
+  var eq = save.equipped && save.equipped[slot];
+  if (!eq) return null;
+  var g = gearById(eq.id);
+  return g ? { g: g, lv: eq.lv } : null;
+}
+function equippedLabel(slot) {
+  var e = equippedGear(slot);
+  return e ? e.g.name + " Lv." + e.lv : "未装备";
+}
+function bonusSummaryText() {
+  var b = gearBonuses(save.equipped);
+  return "防御 +" + fmtStatNum(b.def) + "（答错少掉 " + Math.min(7, Math.round(b.def))
+    + " 血 · 毒圈少掉 " + Math.min(4, Math.ceil(b.def / 2)) + " 血）"
+    + " · 伤害 +" + fmtStatNum(b.dmg) + " · 弱点范围 +" + fmtStatNum(b.critR)
+    + " · 暴击率 +" + fmtStatNum(b.critCh) + "% · 金币 +" + fmtStatNum(b.coin) + "%";
+}
+/* 装备图标：纯 SVG 按部位绘制，不引外部图片 */
+function gearIconSVG(g) {
+  var c = g.color, d = g.dark, s = '<svg viewBox="0 0 100 76" aria-hidden="true">';
+  if (g.slot === "helmet") {
+    s += '<path d="M18 52 a32 30 0 0 1 64 0 z" fill="' + c + '"/>'
+      + '<rect x="12" y="50" width="76" height="10" rx="5" fill="' + d + '"/>'
+      + '<circle cx="38" cy="34" r="7" fill="' + d + '" opacity=".5"/><circle cx="62" cy="28" r="6" fill="' + d + '" opacity=".5"/>';
+    if (g.tier >= 2) s += '<rect x="16" y="56" width="12" height="16" rx="5" fill="' + d + '"/><rect x="72" y="56" width="12" height="16" rx="5" fill="' + d + '"/>';
+    if (g.tier >= 3) s += '<rect x="34" y="40" width="32" height="8" rx="4" fill="#21304a" opacity=".75"/>'
+      + '<path d="M50 8 l3 6.4 7 .8 -5.2 4.8 1.4 6.9 -6.2-3.5 -6.2 3.5 1.4-6.9 -5.2-4.8 7-.8 z" fill="#ffc93c"/>';
+  } else if (g.slot === "armor") {
+    s += '<path d="M32 8 h14 v10 h8 V8 h14 l8 16 -6 6 v36 h-40 V30 l-6-6 z" fill="' + c + '"/>'
+      + '<rect x="36" y="34" width="28" height="10" rx="3" fill="' + d + '"/>'
+      + '<rect x="36" y="48" width="28" height="10" rx="3" fill="' + d + '" opacity=".75"/>'
+      + '<rect x="44" y="20" width="12" height="8" rx="2" fill="#ffc93c"/>';
+    if (g.tier >= 3) s += '<path d="M50 12 l3 6.4 7 .8 -5.2 4.8 1.4 6.9 -6.2-3.5 -6.2 3.5 1.4-6.9 -5.2-4.8 7-.8 z" fill="#ffc93c"/>';
+  } else if (g.slot === "backpack") {
+    var w = g.tier >= 3 ? 52 : g.tier === 2 ? 46 : 40, x = 50 - w / 2;
+    s += '<rect x="' + (x - 8) + '" y="18" width="10" height="40" rx="5" fill="' + d + '"/>'
+      + '<rect x="' + (x + w - 2) + '" y="18" width="10" height="40" rx="5" fill="' + d + '"/>'
+      + '<rect x="' + x + '" y="10" width="' + w + '" height="58" rx="14" fill="' + c + '"/>'
+      + '<rect x="' + x + '" y="10" width="' + w + '" height="18" rx="9" fill="' + d + '"/>'
+      + '<rect x="' + (50 - 13) + '" y="38" width="26" height="20" rx="7" fill="' + d + '"/>'
+      + '<circle cx="50" cy="19" r="4" fill="#ffc93c"/>';
+  } else if (g.slot === "weapon") {
+    if (g.wtype === "sniper") {
+      s += '<rect x="6" y="34" width="18" height="14" rx="5" fill="' + d + '"/>'
+        + '<rect x="20" y="30" width="46" height="13" rx="6" fill="' + c + '"/>'
+        + '<rect x="64" y="35" width="32" height="5" rx="2.5" fill="' + d + '"/>'
+        + '<rect x="38" y="18" width="20" height="9" rx="4.5" fill="' + d + '"/><circle cx="58" cy="22.5" r="4" fill="#7dd7ff"/>'
+        + '<rect x="34" y="43" width="9" height="17" rx="4" fill="' + d + '" transform="rotate(12 38 43)"/>'
+        + '<path d="M66 43 l10 16 M76 43 l-4 16" stroke="' + d + '" stroke-width="4" stroke-linecap="round"/>';
+    } else if (g.wtype === "smg") {
+      s += '<rect x="10" y="28" width="16" height="15" rx="5" fill="' + d + '"/>'
+        + '<rect x="24" y="24" width="42" height="17" rx="8" fill="' + c + '"/>'
+        + '<rect x="64" y="29" width="22" height="7" rx="3.5" fill="' + d + '"/>'
+        + '<circle cx="88" cy="32.5" r="5" fill="#fff3c4"/>'
+        + '<rect x="42" y="41" width="11" height="24" rx="5" fill="' + d + '" transform="rotate(8 47 41)"/>'
+        + '<rect x="28" y="41" width="9" height="16" rx="4" fill="' + d + '"/>'
+        + '<circle cx="38" cy="32.5" r="5" fill="#fff" opacity=".85"/>';
+    } else if (g.wtype === "shotgun") {
+      s += '<rect x="6" y="30" width="18" height="15" rx="5" fill="' + d + '"/>'
+        + '<rect x="22" y="27" width="38" height="16" rx="8" fill="' + c + '"/>'
+        + '<rect x="58" y="30" width="34" height="10" rx="5" fill="' + d + '"/>'
+        + '<circle cx="93" cy="35" r="5.5" fill="#21304a"/>'
+        + '<rect x="48" y="43" width="18" height="9" rx="4.5" fill="' + d + '"/>'
+        + '<rect x="30" y="43" width="9" height="17" rx="4" fill="' + d + '" transform="rotate(12 34 43)"/>';
+    } else {
+      s += '<rect x="6" y="29" width="18" height="15" rx="5" fill="' + d + '"/>'
+        + '<rect x="22" y="26" width="44" height="16" rx="8" fill="' + c + '"/>'
+        + '<rect x="64" y="31" width="28" height="6" rx="3" fill="' + d + '"/>'
+        + '<circle cx="93" cy="34" r="4.5" fill="#fff3c4"/>'
+        + '<rect x="44" y="42" width="10" height="20" rx="5" fill="' + d + '" transform="rotate(14 49 42)"/>'
+        + '<rect x="30" y="42" width="9" height="15" rx="4" fill="' + d + '"/>'
+        + '<circle cx="36" cy="34" r="5" fill="#fff" opacity=".85"/>';
+    }
+  } else if (g.slot === "attachment") {
+    if (g.atype === "scope") {
+      s += '<circle cx="50" cy="34" r="24" fill="#12263d"/><circle cx="50" cy="34" r="19" fill="#7dd7ff" opacity=".55"/>'
+        + '<path d="M50 14 v40 M30 34 h40" stroke="' + c + '" stroke-width="3.5"/>'
+        + '<circle cx="50" cy="34" r="4" fill="' + c + '"/>'
+        + '<rect x="42" y="58" width="16" height="10" rx="3" fill="' + d + '"/>';
+    } else if (g.atype === "silencer") {
+      s += '<rect x="14" y="28" width="64" height="20" rx="10" fill="' + c + '"/>'
+        + '<rect x="26" y="28" width="7" height="20" fill="' + d + '"/><rect x="42" y="28" width="7" height="20" fill="' + d + '"/>'
+        + '<rect x="58" y="28" width="7" height="20" fill="' + d + '"/><circle cx="80" cy="38" r="5" fill="#21304a"/>';
+    } else if (g.atype === "grip") {
+      s += '<rect x="30" y="10" width="40" height="13" rx="6" fill="' + d + '"/>'
+        + '<rect x="42" y="22" width="17" height="42" rx="8" fill="' + c + '" transform="rotate(10 50 22)"/>'
+        + '<path d="M42 38 h18 M44 50 h18" stroke="' + d + '" stroke-width="4" stroke-linecap="round"/>';
+    } else if (g.atype === "mag") {
+      s += '<path d="M38 8 h26 l-4 52 a8 8 0 0 1 -16 2 l-8-46 z" fill="' + c + '"/>'
+        + '<path d="M38 24 h24 M40 40 h22" stroke="' + d + '" stroke-width="5" stroke-linecap="round"/>'
+        + '<rect x="36" y="4" width="30" height="10" rx="4" fill="' + d + '"/>';
+    } else {
+      s += '<path d="M22 18 h34 v14 h22 v16 H44 l-6 14 H24 l4-20 -8-8 z" fill="' + c + '"/>'
+        + '<rect x="22" y="18" width="12" height="30" rx="6" fill="' + d + '"/>';
+    }
+  } else if (g.slot === "medical") {
+    if (g.mtype === "drink") {
+      s += '<rect x="42" y="6" width="16" height="10" rx="3" fill="' + d + '"/>'
+        + '<path d="M40 16 h20 l4 12 v36 a6 6 0 0 1 -6 6 H42 a6 6 0 0 1 -6-6 V28 z" fill="' + c + '"/>'
+        + '<path d="M50 34 l-7 14 h6 l-3 12 12-16 h-7 l4-10 z" fill="#ffc93c"/>';
+    } else {
+      s += '<rect x="38" y="8" width="24" height="12" rx="6" fill="none" stroke="' + d + '" stroke-width="6"/>'
+        + '<rect x="16" y="22" width="68" height="44" rx="10" fill="#fff" stroke="' + c + '" stroke-width="6"/>'
+        + '<path d="M44 32 h12 v9 h9 v12 h-9 v9 H44 v-9 h-9 V41 h9 z" fill="' + c + '"/>';
+    }
+  } else if (g.ctype === "car") {
+    s += '<path d="M12 48 l8-18 a8 8 0 0 1 8-5 h34 a10 10 0 0 1 8 4 l12 13 6 6 v10 H12 z" fill="' + c + '"/>'
+      + '<path d="M30 30 h14 v12 H24 z M48 30 h13 l9 12 H48 z" fill="#bfe9ff"/>'
+      + '<circle cx="30" cy="58" r="10" fill="#21304a"/><circle cx="30" cy="58" r="4.5" fill="#c7d6e6"/>'
+      + '<circle cx="72" cy="58" r="10" fill="#21304a"/><circle cx="72" cy="58" r="4.5" fill="#c7d6e6"/>'
+      + '<rect x="12" y="48" width="76" height="6" fill="' + d + '"/>';
+  } else {
+    s += '<path d="M8 36 a42 30 0 0 1 84 0 z" fill="' + c + '"/>'
+      + '<path d="M29 36 a21 30 0 0 1 42 0 z" fill="' + d + '" opacity=".65"/>'
+      + '<path d="M14 36 L42 62 M50 36 V62 M86 36 L58 62" stroke="#3c5a7d" stroke-width="3.5" stroke-linecap="round"/>'
+      + '<circle cx="50" cy="66" r="6" fill="#ffcf9e"/>';
+  }
+  return s + "</svg>";
+}
 function soldierSVG() {
-  var gun = gearById(save.equipped.weapon), helm = gearById(save.equipped.helmet), pack = gearById(save.equipped.backpack);
-  return '<svg viewBox="0 0 200 230" role="img" aria-label="小小特种兵">'
-    + '<ellipse cx="100" cy="220" rx="58" ry="9" fill="rgba(33,48,74,.18)"/>'
-    + '<rect x="34" y="104" width="30" height="58" rx="12" fill="' + pack.color + '"/>'
-    + '<rect x="40" y="116" width="18" height="20" rx="6" fill="' + pack.dark + '"/>'
-    + '<rect x="76" y="168" width="20" height="38" rx="8" fill="#4a6b45"/>'
+  var gunE = equippedGear("weapon"), helmE = equippedGear("helmet"),
+      packE = equippedGear("backpack"), armorE = equippedGear("armor"), attE = equippedGear("attachment");
+  var gun = gunE ? gunE.g : { color: "#8fa3b8", dark: "#5a718c", wtype: "rifle" };
+  var helm = helmE ? helmE.g : { color: "#5d8f52", dark: "#41663a", tier: 0 };
+  var pack = packE ? packE.g : null;
+  var armor = armorE ? armorE.g : null;
+  var s = '<svg viewBox="0 0 200 230" role="img" aria-label="小小特种兵">'
+    + '<ellipse cx="100" cy="220" rx="58" ry="9" fill="rgba(33,48,74,.18)"/>';
+  if (pack) {
+    var pw = pack.tier >= 3 ? 38 : pack.tier === 2 ? 34 : 30;
+    s += '<rect x="' + (66 - pw) + '" y="100" width="' + pw + '" height="64" rx="13" fill="' + pack.color + '"/>'
+      + '<rect x="' + (72 - pw) + '" y="114" width="' + (pw - 12) + '" height="22" rx="7" fill="' + pack.dark + '"/>'
+      + '<rect x="' + (66 - pw) + '" y="100" width="' + pw + '" height="14" rx="7" fill="' + pack.dark + '"/>';
+  }
+  s += '<rect x="76" y="168" width="20" height="38" rx="8" fill="#4a6b45"/>'
     + '<rect x="104" y="168" width="20" height="38" rx="8" fill="#4a6b45"/>'
     + '<rect x="70" y="200" width="30" height="14" rx="7" fill="#5b4636"/>'
     + '<rect x="100" y="200" width="30" height="14" rx="7" fill="#5b4636"/>'
     + '<rect x="64" y="98" width="74" height="78" rx="22" fill="#5d8f52"/>'
     + '<circle cx="84" cy="122" r="10" fill="#4a7a41"/><circle cx="116" cy="142" r="12" fill="#4a7a41"/>'
-    + '<circle cx="122" cy="114" r="8" fill="#6fa562"/><circle cx="82" cy="152" r="8" fill="#6fa562"/>'
-    + '<rect x="64" y="150" width="74" height="12" fill="#3f6636"/>'
-    + '<rect x="94" y="150" width="16" height="12" rx="3" fill="#ffc93c"/>'
+    + '<circle cx="122" cy="114" r="8" fill="#6fa562"/><circle cx="82" cy="152" r="8" fill="#6fa562"/>';
+  if (armor) {
+    s += '<path d="M72 102 h20 v8 h18 v-8 h20 l6 14 -4 6 v44 a10 10 0 0 1 -10 10 H80 a10 10 0 0 1 -10-10 v-44 l-4-6 z" fill="' + armor.color + '"/>'
+      + '<rect x="80" y="126" width="42" height="11" rx="4" fill="' + armor.dark + '"/>'
+      + '<rect x="80" y="143" width="42" height="11" rx="4" fill="' + armor.dark + '" opacity=".78"/>'
+      + '<rect x="94" y="112" width="14" height="9" rx="3" fill="#ffc93c"/>';
+  }
+  s += '<rect x="64" y="164" width="74" height="12" fill="#3f6636"/>'
+    + '<rect x="94" y="164" width="16" height="12" rx="3" fill="#ffc93c"/>'
     + '<rect x="46" y="106" width="22" height="52" rx="11" fill="#5d8f52" transform="rotate(14 57 110)"/>'
     + '<circle cx="50" cy="160" r="11" fill="#ffcf9e"/>'
     + '<circle cx="101" cy="66" r="36" fill="#ffcf9e"/>'
@@ -1344,18 +1972,41 @@ function soldierSVG() {
     + '<circle cx="76" cy="79" r="6" fill="#ffb08a" opacity=".8"/><circle cx="126" cy="79" r="6" fill="#ffb08a" opacity=".8"/>'
     + '<path d="M60 62 a41 41 0 0 1 82 0 z" fill="' + helm.color + '"/>'
     + '<rect x="54" y="58" width="94" height="13" rx="6.5" fill="' + helm.dark + '"/>'
-    + '<circle cx="84" cy="42" r="8" fill="' + helm.dark + '" opacity=".55"/><circle cx="112" cy="34" r="7" fill="' + helm.dark + '" opacity=".55"/>'
-    + '<path d="M101 26 l4.5 9 10 1.4 -7.2 7 1.7 9.9 -9 -4.7 -9 4.7 1.7 -9.9 -7.2 -7 10 -1.4 z" fill="#ffc93c"/>'
-    + '<rect x="128" y="106" width="22" height="48" rx="11" fill="#5d8f52" transform="rotate(-52 139 110)"/>'
-    + '<g transform="rotate(-8 158 118)">'
-    + '<rect x="132" y="104" width="58" height="26" rx="13" fill="' + gun.color + '"/>'
-    + '<rect x="176" y="98" width="18" height="38" rx="9" fill="' + gun.dark + '"/>'
-    + '<circle cx="196" cy="117" r="9" fill="#fff3c4"/>'
-    + '<rect x="146" y="128" width="14" height="20" rx="6" fill="' + gun.dark + '"/>'
-    + '<circle cx="150" cy="117" r="6" fill="#fff"/>'
-    + '</g>'
-    + '<circle cx="152" cy="140" r="11" fill="#ffcf9e"/>'
-    + '</svg>';
+    + '<circle cx="84" cy="42" r="8" fill="' + helm.dark + '" opacity=".55"/><circle cx="112" cy="34" r="7" fill="' + helm.dark + '" opacity=".55"/>';
+  if (helm.tier >= 2) s += '<rect x="58" y="68" width="13" height="24" rx="6" fill="' + helm.dark + '"/>'
+    + '<rect x="131" y="68" width="13" height="24" rx="6" fill="' + helm.dark + '"/>';
+  if (helm.tier >= 3) s += '<path d="M101 24 l4.5 9 10 1.4 -7.2 7 1.7 9.9 -9 -4.7 -9 4.7 1.7 -9.9 -7.2 -7 10 -1.4 z" fill="#ffc93c"/>';
+  s += '<rect x="128" y="106" width="22" height="48" rx="11" fill="#5d8f52" transform="rotate(-52 139 110)"/>'
+    + '<g transform="rotate(-8 158 118)">';
+  if (gun.wtype === "sniper") {
+    s += '<rect x="126" y="108" width="40" height="18" rx="9" fill="' + gun.color + '"/>'
+      + '<rect x="164" y="114" width="34" height="6" rx="3" fill="' + gun.dark + '"/>'
+      + '<rect x="140" y="96" width="22" height="10" rx="5" fill="' + gun.dark + '"/><circle cx="163" cy="101" r="5" fill="#7dd7ff"/>'
+      + '<rect x="140" y="126" width="12" height="18" rx="5" fill="' + gun.dark + '"/>';
+  } else if (gun.wtype === "smg") {
+    s += '<rect x="130" y="102" width="48" height="26" rx="13" fill="' + gun.color + '"/>'
+      + '<rect x="174" y="110" width="20" height="9" rx="4.5" fill="' + gun.dark + '"/>'
+      + '<rect x="148" y="128" width="14" height="26" rx="6" fill="' + gun.dark + '"/>'
+      + '<circle cx="146" cy="115" r="6" fill="#fff"/>';
+  } else if (gun.wtype === "shotgun") {
+    s += '<rect x="128" y="104" width="44" height="24" rx="12" fill="' + gun.color + '"/>'
+      + '<rect x="168" y="108" width="28" height="14" rx="7" fill="' + gun.dark + '"/>'
+      + '<rect x="154" y="128" width="18" height="10" rx="5" fill="' + gun.dark + '"/>';
+  } else {
+    s += '<rect x="128" y="104" width="52" height="24" rx="12" fill="' + gun.color + '"/>'
+      + '<rect x="176" y="110" width="20" height="8" rx="4" fill="' + gun.dark + '"/>'
+      + '<rect x="146" y="128" width="13" height="20" rx="6" fill="' + gun.dark + '"/>'
+      + '<circle cx="144" cy="116" r="6" fill="#fff"/>';
+  }
+  if (attE && attE.g.atype === "scope" && gun.wtype !== "sniper") {
+    s += '<rect x="146" y="92" width="20" height="10" rx="5" fill="' + attE.g.dark + '"/>'
+      + '<circle cx="167" cy="97" r="5" fill="' + attE.g.color + '"/>';
+  }
+  if (attE && attE.g.atype === "silencer") {
+    s += '<rect x="188" y="107" width="12" height="14" rx="6" fill="' + attE.g.color + '"/>';
+  }
+  s += '</g><circle cx="152" cy="140" r="11" fill="#ffcf9e"/></svg>';
+  return s;
 }
 function monsterSVG(u) {
   var c = u.color, d = u.dark;
@@ -1517,7 +2168,11 @@ document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
   var badge = $("rank-badge");
   badge.textContent = r.rank.name + "段位";
   badge.className = "rank-badge " + r.rank.cls;
-  $("hud-weapon").textContent = "当前武器：" + gearById(save.equipped.weapon).name;
+  $("hud-weapon").textContent = "武器：" + equippedLabel("weapon");
+  $("hud-gear").textContent = "头盔 " + equippedLabel("helmet") + " · 防弹衣 " + equippedLabel("armor")
+    + " · 背包 " + equippedLabel("backpack") + " · 配件 " + equippedLabel("attachment")
+    + (equippedGear("collect") ? " · " + equippedLabel("collect") : "")
+    + "｜" + bonusSummaryText();
   if (r.next && r.next.name === "战神") {
     var g = warlordGates();
     var parts = [];
@@ -1568,6 +2223,13 @@ document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
 }
 function parachuteTo(text, done) {
   $("para-soldier").innerHTML = soldierSVG();
+  var chute = equippedGear("collect");
+  var canopy = document.querySelector(".para-canopy");
+  if (canopy) {
+    canopy.style.background = (chute && chute.g.ctype === "chute")
+      ? "radial-gradient(circle at 50% 110%, " + chute.g.color + " 0 40%, " + chute.g.dark + " 41% 100%)"
+      : "";
+  }
   $("para-text").textContent = text;
   var mask = $("parachute-mask");
   mask.classList.remove("show"); void mask.offsetWidth; mask.classList.add("show");
@@ -1791,6 +2453,60 @@ function startBattle(unitIdx) {
 }
 function updateCardsLine() {
   $("cards-line").textContent = "提示卡 " + save.hintCards + " · 免错卡 " + save.shieldCards;
+  renderBattleGear();
+}
+/* 战斗界面：已装备总加成 + 医疗道具（点用回血，消耗 1 件） */
+function renderBattleGear() {
+  var bar = $("gear-bonus-bar"), med = $("med-bar");
+  if (!bar || !med) return;
+  bar.textContent = "装备加成：" + bonusSummaryText()
+    + "｜" + equippedLabel("helmet") + " · " + equippedLabel("armor") + " · " + equippedLabel("weapon");
+  var eqMed = equippedGear("medical");
+  var opts = GEAR.filter(function (g) { return g.slot === "medical" && gearTotal(save.gear, g.id) > 0; });
+  if (!opts.length) {
+    med.innerHTML = '<span class="med-title">医疗：暂无，开补给箱抽急救包</span>';
+    return;
+  }
+  med.innerHTML = '<span class="med-title">医疗（点用回血）</span>' + opts.map(function (g) {
+    var useLv = (eqMed && eqMed.g.id === g.id) ? eqMed.lv : gearCounts(save.gear, g.id).findIndex(function (n) { return n > 0; }) + 1;
+    var heal = gearStatAt(g, useLv).heal;
+    return '<button type="button" class="btn-med" data-med="' + g.id + '">'
+      + g.name + " Lv." + useLv + " 回血 +" + fmtStatNum(heal)
+      + " ×" + gearTotal(save.gear, g.id)
+      + ((eqMed && eqMed.g.id === g.id) ? "（已装备）" : "") + "</button>";
+  }).join("");
+  med.querySelectorAll("[data-med]").forEach(function (btn) {
+    btn.addEventListener("click", function () { useMedical(btn.getAttribute("data-med")); });
+  });
+}
+function useMedical(id) {
+  if (!B || B.finished) return;
+  var g = gearById(id);
+  if (!g || gearTotal(save.gear, id) <= 0) return;
+  if (B.kidHP >= 100) { toast("血量已经满啦，先留着医疗道具！"); return; }
+  var eqMed = equippedGear("medical");
+  var useLv = (eqMed && eqMed.g.id === id && gearCounts(save.gear, id)[eqMed.lv - 1] > 0)
+    ? eqMed.lv
+    : gearCounts(save.gear, id).findIndex(function (n) { return n > 0; }) + 1;
+  var counts = gearCounts(save.gear, id);
+  counts[useLv - 1] -= 1;
+  save.gear[id] = counts;
+  if (gearTotal(save.gear, id) <= 0) delete save.gear[id];
+  /* 已装备的医疗用完了：自动换上背包里最好的医疗，没有就卸下 */
+  if (eqMed && gearCounts(save.gear, eqMed.g.id)[eqMed.lv - 1] <= 0) {
+    var best = null;
+    GEAR.filter(function (x) { return x.slot === "medical"; }).forEach(function (x) {
+      var lv = gearBestLv(save.gear, x.id);
+      if (lv > 0 && (!best || gearStatAt(x, lv).heal > gearStatAt(best.g, best.lv).heal)) best = { g: x, lv: lv };
+    });
+    save.equipped.medical = best ? { id: best.g.id, lv: best.lv } : null;
+  }
+  var heal = gearStatAt(g, useLv).heal;
+  B.kidHP = Math.min(100, B.kidHP + heal);
+  persist(); updateHP(); updateCardsLine();
+  floatText($("kid-art"), g.name + " +" + fmtStatNum(heal) + " 血", "good");
+  toast("用了「" + g.name + " Lv." + useLv + "」，回复 " + fmtStatNum(heal) + " 点血！");
+  sfxCoin(); buzz(50);
 }
 function updateHP() {
   $("hp-kid").style.width = Math.max(0, B.kidHP) + "%";
@@ -1864,10 +2580,11 @@ function zoneSafe() {
 }
 function zoneTimeout(q) {
   stopZone();
-  B.kidHP -= 8;
+  var zdmg = zoneDamage(gearBonuses(save.equipped).def);
+  B.kidHP -= zdmg;
   updateHP();
   buzz([80, 60, 80]); sfxWrong();
-  floatText($("kid-art"), "毒圈 -8");
+  floatText($("kid-art"), "毒圈 -" + zdmg + (zdmg < 8 ? "（装备挡了 " + (8 - zdmg) + "）" : ""));
   hitReact($("kid-art"));
   toast("毒圈追上来啦，掉了一点血！<br>快答题跑进安全区！", 2100);
   if (B.kidHP <= 0) { revive(); }
@@ -2481,8 +3198,9 @@ $("btn-fire").addEventListener("click", function () {
   var aim = B.aim, q = aim.q;
   var dx = aim.cross.x - aim.weak.x, dy = aim.cross.y - aim.weak.y;
   var dist = Math.sqrt(dx * dx + dy * dy);
-  var critRadius = 62 + (intelCount() >= 12 ? 30 : intelCount() >= 6 ? 18 : intelCount() * 2);
-  var crit = dist <= critRadius;
+  var gearB = gearBonuses(save.equipped);
+  var critRadius = 62 + (intelCount() >= 12 ? 30 : intelCount() >= 6 ? 18 : intelCount() * 2) + gearB.critR;
+  var crit = dist <= critRadius || Math.random() * 100 < gearB.critCh;
   var boss = isBossQ();
   sfxShoot(); buzz(crit ? [50, 40, 90] : 55); screenShake();
   $("aim-layer").classList.remove("show");
@@ -2494,7 +3212,8 @@ $("btn-fire").addEventListener("click", function () {
     var dmg = 9 + Math.min(B.streak, 5) + (crit ? 10 : 0)
       + ((q.type === "sentence" || q.type === "dialogue") ? 7 : 0)
       + (q.type === "spell" ? 5 : 0)
-      + (q.subject ? (q.diff || 1) * 3 : 0);
+      + (q.subject ? (q.diff || 1) * 3 : 0)
+      + Math.round(gearBonuses(save.equipped).dmg);
     if (boss) dmg = Math.max(dmg, B.monHP);
     else dmg = Math.min(dmg, Math.max(0, B.monHP - 8));
     if (crit) { B.crits++; sfxCrit(); } else sfxHit();
@@ -2555,7 +3274,11 @@ function onWrong(q) {
   }
   flyProjectile(arenaPoint($("mon-art"), 0.2, 0.45), arenaPoint($("kid-art"), 0.5, 0.45), "claw", function () {
     hitReact($("kid-art")); screenShake();
-    if (!shielded) { B.kidHP -= 16; floatText($("kid-art"), "-16"); }
+    if (!shielded) {
+      var wdmg = wrongDamage(gearBonuses(save.equipped).def);
+      B.kidHP -= wdmg;
+      floatText($("kid-art"), "-" + wdmg + (wdmg < 16 ? "（装备减伤 " + (16 - wdmg) + "）" : ""));
+    }
     else floatText($("kid-art"), "免错卡抵挡！", "good");
     updateHP();
   });
@@ -2575,6 +3298,10 @@ function onWrong(q) {
   }, 1600);
 }
 function showAirdrop() {
+  /* 二级以上背包（或 Lv.3 以上背包）：空投多一个「金币袋」选项 */
+  var pack = equippedGear("backpack");
+  var extra = pack && ((pack.g.tier || 1) >= 2 || pack.lv >= 3);
+  $("drop-coins").style.display = extra ? "" : "none";
   $("airdrop-mask").classList.add("show");
   sfxLevelUp(); buzz([40, 60, 40]);
 }
@@ -2585,6 +3312,7 @@ document.querySelectorAll("[data-drop]").forEach(function (btn) {
     if (kind === "heal") { B.kidHP = Math.min(100, B.kidHP + 35); updateHP(); toast("医疗包：回复 35 点血！"); floatText($("kid-art"), "+35 血", "good"); }
     if (kind === "hint") { save.hintCards++; toast("拿到提示卡！难题时点「用提示卡」"); }
     if (kind === "shield") { save.shieldCards++; toast("拿到免错卡！下次答错不掉血"); }
+    if (kind === "coins") { save.coins += 30; toast("金币袋：+30 金币！大背包就是能装"); }
     persist(); updateCardsLine(); sfxCoin(); buzz(50);
     var myB = B;
     setTimeout(function () { if (B === myB && !B.finished) nextQuestion(); }, 650);
@@ -2608,6 +3336,10 @@ function finishBattle(killed) {
   if (stars > prev) starsSrc[B.unitIdx] = stars;
   var intelBonus = (killed && intelCount() >= 12) ? 20 : 0;
   B.coinsGain += intelBonus;
+  /* 背包/收藏皮肤金币加成：按本关赚的金币百分比多给 */
+  var coinPct = gearBonuses(save.equipped).coin;
+  var packBonus = Math.floor(B.coinsGain * coinPct / 100);
+  B.coinsGain += packBonus;
   save.coins += B.coinsGain;
   save.totalGames++;
   if (killed) save.wins++;
@@ -2647,6 +3379,7 @@ function finishBattle(killed) {
     : stars === 2 ? "很棒！差一点就全对啦，错题已经记进错题本。"
     : "过关啦！错题会在后面的关卡里再出现，打败它们就能毕业。";
   if (intelBonus) note += "<br>情报碎片集齐加成：决赛圈额外 +" + intelBonus + " 金币！";
+  if (packBonus > 0) note += "<br>背包金币加成 +" + fmtStatNum(coinPct) + "%：额外 +" + packBonus + " 金币！";
   if (recDone) note += "<br>今日推荐落点打完啦！回大厅在今日任务里领额外金币。";
   if (currentRank().idx > B.rankBefore) note += "<br>段位晋升到「" + currentRank().rank.name + "」啦！";
   $("result-note").innerHTML = note;
@@ -2689,82 +3422,388 @@ function renderBook() {
   };
 }
 
-/* ============ 装备库 / 补给箱 ============ */
-function renderArmory() {
-  $("armory-coins").textContent = save.coins;
-  $("gear-list").innerHTML = ["weapon", "helmet", "backpack"].map(function (kind) {
-    var items = GEAR.filter(function (g) { return g.kind === kind; }).map(function (g) {
-      var owned = save.inventory.indexOf(g.id) >= 0;
-      var equipped = save.equipped[kind] === g.id;
-      return '<div class="gear-item' + (equipped ? " equipped" : "") + (owned ? "" : " locked") + '">'
-        + '<div class="gear-swatch" style="background:linear-gradient(135deg,' + g.color + ',' + g.dark + ')"></div>'
-        + '<div class="gear-name">' + g.name + (g.rare ? ' <span style="color:#e0336b;">★稀有</span>' : "") + '</div>'
-        + '<div class="gear-desc">' + (owned ? g.desc : "还没抽到，开补给箱试试") + '</div>'
-        + '<button type="button" class="btn-equip' + (equipped ? " on" : "") + '" data-gear="' + g.id + '"'
-        + ((!owned || equipped) ? " disabled" : "") + '>'
-        + (equipped ? "已装备" : owned ? "装备它" : "未拥有") + '</button></div>';
-    }).join("");
-    return '<div class="gear-group"><h3>' + KIND_NAME[kind] + '</h3><div class="gear-grid">' + items + '</div></div>';
-  }).join("");
-  $("gear-list").querySelectorAll("[data-gear]").forEach(function (btn) {
+/* ============ 装备库 / 补给箱 / 合成（v8） ============ */
+function rarityTag(g) {
+  var r = RARITIES[rarityIdx(g.rarity)];
+  return '<span class="gear-rarity" style="background:' + r.color + ';">' + r.name + "</span>";
+}
+function lvStars(lv) {
+  var h = "";
+  for (var i = 1; i <= 5; i++) h += '<span class="' + (i <= lv ? "" : "off") + '">★</span>';
+  return h;
+}
+function canSynthLv(id) {
+  var c = gearCounts(save.gear, id);
+  for (var lv = 1; lv < 5; lv++) if (c[lv - 1] >= 3) return lv;
+  return 0;
+}
+function checkCollectionRewards() {
+  var distinct = gearDistinctOwned(save.gear), granted = 0;
+  COLLECTION_REWARDS.forEach(function (r) {
+    if (distinct >= r.need && !save.collectionClaimed[r.need]) {
+      save.collectionClaimed[r.need] = true;
+      save.coins += r.coins;
+      granted += r.coins;
+    }
+  });
+  return granted;
+}
+function pityText() {
+  var rareLeft = 6 - save.cratePity.rare, epicLeft = 20 - save.cratePity.epic;
+  return (rareLeft <= 1 ? "下一箱必出稀有及以上！" : "还差 " + rareLeft + " 箱必出稀有及以上")
+    + " · " + (epicLeft <= 1 ? "下一箱必出史诗及以上！" : "还差 " + epicLeft + " 箱必出史诗及以上");
+}
+function probBarHTML() {
+  return '<div class="prob-bar">'
+    + '<span style="width:70%;background:#8fa3b8;">普通 70%</span>'
+    + '<span style="width:22%;background:#2f9bff;">稀有 22%</span>'
+    + '<span style="width:6%;background:#a855f7;"></span>'
+    + '<span style="width:2%;background:#f0a500;"></span></div>'
+    + '<div class="cp-sub">基础概率 普通 70% · 稀有 22% · 史诗 6% · 传说 2%；算上保底，实际约 普通 65% · 稀有 24% · 史诗 8% · 传说 3%</div>';
+}
+function cratePanelHTML() {
+  return "<h3>空投补给箱</h3>"
+    + '<div class="cp-sub">60 金币一箱，<b>每箱必出 1 件装备</b>，还附带金币（普通 +20 / 稀有 +30 / 史诗 +50 / 传说 +80），永远不亏！重复装备留着合成升级。</div>'
+    + probBarHTML()
+    + '<div class="pity-line">保底：' + pityText() + "</div>"
+    + '<div class="cp-sub">已开 ' + save.cratePity.total + " 箱 · 我的金币 " + save.coins + " · 装备碎片 " + save.fragments + "</div>"
+    + '<div class="btn-row" style="margin-top:12px;">'
+    + '<button type="button" class="btn-big btn-next" data-crate-open="1">开一箱 · 60金币</button>'
+    + '<button type="button" class="btn-big btn-map" data-crate-open="10">开十箱 · 600金币</button></div>';
+}
+function bindCrateButtons(root) {
+  root.querySelectorAll("[data-crate-open]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var g = gearById(btn.getAttribute("data-gear"));
-      save.equipped[g.kind] = g.id;
-      persist(); sfxClick(); buzz(30);
-      toast("已装备「" + g.name + "」！");
-      renderArmory();
+      doOpenCrates(parseInt(btn.getAttribute("data-crate-open"), 10));
     });
   });
 }
-var CRATE_PRICE = 60;
-function openCrate() {
-  if (save.coins < CRATE_PRICE) {
-    toast("金币不够啦，还差 " + (CRATE_PRICE - save.coins) + " 个<br>打一关或做今日任务就能赚回来");
+function equipGear(id, lv) {
+  var g = gearById(id);
+  if (!g || gearCounts(save.gear, id)[lv - 1] <= 0) return false;
+  save.equipped[g.slot] = { id: id, lv: lv };
+  return true;
+}
+function bestInSlot(slot) {
+  var best = null;
+  GEAR.filter(function (g) { return g.slot === slot; }).forEach(function (g) {
+    for (var lv = 5; lv >= 1; lv--) {
+      if (gearCounts(save.gear, g.id)[lv - 1] > 0) {
+        if (!best || gearPower(g, lv) > gearPower(best.g, best.lv)) best = { g: g, lv: lv };
+        break;
+      }
+    }
+  });
+  return best;
+}
+function equipBest(slot, silent) {
+  var best = bestInSlot(slot);
+  if (!best) { if (!silent) toast("这个部位还没有装备，开补给箱抽一件吧！"); return false; }
+  save.equipped[slot] = { id: best.g.id, lv: best.lv };
+  if (!silent) toast("已装备最强「" + best.g.name + " Lv." + best.lv + "」！");
+  return true;
+}
+/* 合成/分解/碎片升级后，已装备的那件被消耗掉时自动换上同款更高等级或卸下 */
+function fixEquippedAfterChange(id, fromLv, toLv) {
+  var g = gearById(id);
+  if (!g) return;
+  var eq = save.equipped[g.slot];
+  if (!eq || eq.id !== id || eq.lv !== fromLv) return;
+  if (gearCounts(save.gear, id)[fromLv - 1] > 0) return;
+  if (toLv && gearCounts(save.gear, id)[toLv - 1] > 0) { save.equipped[g.slot] = { id: id, lv: toLv }; return; }
+  var best = gearBestLv(save.gear, id);
+  save.equipped[g.slot] = best > 0 ? { id: id, lv: best } : null;
+}
+function renderArmory() {
+  var granted = checkCollectionRewards();
+  if (granted > 0) { persist(); setTimeout(function () { toast("图鉴成就达成！奖励 +" + granted + " 金币！", 3200); sfxWin(); }, 300); }
+  $("armory-coins").textContent = save.coins;
+  $("crate-panel").innerHTML = cratePanelHTML();
+  bindCrateButtons($("crate-panel"));
+  $("armory-bonus").innerHTML = "已装备总加成：" + bonusSummaryText()
+    + "<br>头盔 " + equippedLabel("helmet") + " · 防弹衣 " + equippedLabel("armor")
+    + " · 背包 " + equippedLabel("backpack") + " · 武器 " + equippedLabel("weapon")
+    + " · 配件 " + equippedLabel("attachment") + " · 医疗 " + equippedLabel("medical")
+    + (equippedGear("collect") ? " · 收藏 " + equippedLabel("collect") : "");
+  var distinct = gearDistinctOwned(save.gear);
+  var nextReward = COLLECTION_REWARDS.filter(function (r) { return !save.collectionClaimed[r.need]; })[0];
+  $("collect-line").innerHTML = "装备图鉴：" + distinct + " / " + GEAR.length + " 件"
+    + (nextReward
+      ? " · 再集齐 " + Math.max(0, nextReward.need - distinct) + " 件不同装备，奖励 " + nextReward.coins + " 金币"
+      : " · 图鉴全集齐，成就奖励已全部拿到！")
+    + "<br>装备碎片：" + save.fragments + "（分解多余装备得到，点装备卡用碎片升级）";
+  $("gear-list").innerHTML = GEAR_SLOTS.map(function (slot) {
+    var items = GEAR.filter(function (g) { return g.slot === slot; })
+      .sort(function (a, b) { return rarityIdx(b.rarity) - rarityIdx(a.rarity) || gearPower(b, 1) - gearPower(a, 1); })
+      .map(function (g) {
+        var total = gearTotal(save.gear, g.id);
+        var owned = total > 0;
+        var bestLv = owned ? gearBestLv(save.gear, g.id) : 1;
+        var eq = save.equipped[slot];
+        var equipped = !!(eq && eq.id === g.id);
+        var synthLv = owned ? canSynthLv(g.id) : 0;
+        return '<div class="gear-item r-' + g.rarity + (equipped ? " equipped" : "") + (owned ? "" : " locked") + '" data-gear-card="' + g.id + '">'
+          + (owned ? '<span class="gear-count">×' + total + "</span>" : "")
+          + (equipped ? '<span class="gear-eq-tag">已装备 Lv.' + eq.lv + "</span>" : "")
+          + '<div class="gear-icon">' + gearIconSVG(g) + "</div>"
+          + rarityTag(g)
+          + '<div class="gear-name">' + g.name + "</div>"
+          + '<div class="gear-lv">Lv.' + bestLv + " " + lvStars(bestLv) + "</div>"
+          + '<div class="gear-stat">' + gearStatText(g, bestLv) + "</div>"
+          + '<div class="gear-desc">' + (owned ? g.desc : "还没抽到 · 开补给箱获得") + "</div>"
+          + (owned
+            ? '<button type="button" class="btn-equip' + (equipped ? " on" : "") + '" data-equip="' + g.id + '">'
+              + (equipped ? "卸下" : "装备它") + "</button>"
+              + (synthLv ? '<button type="button" class="btn-synth" data-synth="' + g.id + ":" + synthLv + '">合成 Lv.' + (synthLv + 1) + "</button>" : "")
+            : '<button type="button" class="btn-equip" disabled>未拥有</button>')
+          + "</div>";
+      }).join("");
+    return '<div class="gear-group"><h3>' + KIND_NAME[slot]
+      + '<button type="button" class="btn-best" data-best-slot="' + slot + '">装备最强</button></h3>'
+      + '<div class="gear-grid">' + items + "</div></div>";
+  }).join("");
+  $("gear-list").querySelectorAll("[data-best-slot]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (equipBest(btn.getAttribute("data-best-slot"))) { persist(); sfxClick(); buzz(30); renderArmory(); renderMap(); }
+    });
+  });
+  $("gear-list").querySelectorAll("[data-equip]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var g = gearById(btn.getAttribute("data-equip"));
+      var eq = save.equipped[g.slot];
+      if (eq && eq.id === g.id) {
+        save.equipped[g.slot] = null;
+        toast("已卸下「" + g.name + "」");
+      } else {
+        equipGear(g.id, gearBestLv(save.gear, g.id));
+        toast("已装备「" + g.name + " Lv." + gearBestLv(save.gear, g.id) + "」！");
+      }
+      persist(); sfxClick(); buzz(30); renderArmory(); renderMap();
+    });
+  });
+  $("gear-list").querySelectorAll("[data-synth]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var parts = btn.getAttribute("data-synth").split(":");
+      doSynth(parts[0], parseInt(parts[1], 10));
+    });
+  });
+  $("gear-list").querySelectorAll("[data-gear-card]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var id = card.getAttribute("data-gear-card");
+      if (gearTotal(save.gear, id) > 0) { sfxClick(); openGearDetail(id); }
+      else toast("「" + gearById(id).name + "」还没抽到<br>开补给箱就有机会得到它！");
+    });
+  });
+}
+function doSynth(id, lv) {
+  var g = gearById(id);
+  if (!synthGear(save.gear, id, lv)) {
+    toast("材料不够：需要 3 件「" + g.name + " Lv." + lv + "」<br>去开补给箱再抽几件吧！");
     sfxWrong();
     return;
   }
-  save.coins -= CRATE_PRICE;
-  var notOwned = GEAR.filter(function (g) { return save.inventory.indexOf(g.id) < 0; });
-  var prize = null, coinBack = 0;
-  if (notOwned.length) {
-    /* 稀有装备小概率（约 18%），普通装备为主 */
-    var rares = notOwned.filter(function (g) { return g.rare; });
-    var normals = notOwned.filter(function (g) { return !g.rare; });
-    var pool = (rares.length && (!normals.length || Math.random() < 0.18)) ? rares : normals;
-    prize = pool[Math.floor(Math.random() * pool.length)];
-    save.inventory.push(prize.id);
-  } else {
-    coinBack = 40; save.coins += coinBack;
+  fixEquippedAfterChange(id, lv, lv + 1);
+  persist(); sfxLevelUp(); buzz([50, 50, 120]);
+  showSynthAnim(g, lv, "3 件 Lv." + lv + " 合成成功！");
+  renderArmory(); renderMap();
+}
+function showSynthAnim(g, fromLv, title) {
+  var m = $("gear-modal");
+  m.innerHTML = "<h2>" + title + "</h2>"
+    + '<div class="synth-anim"><div class="gear-icon">' + gearIconSVG(g) + "</div>"
+    + '<div class="gear-icon">' + gearIconSVG(g) + "</div>"
+    + '<div class="gear-icon">' + gearIconSVG(g) + "</div>"
+    + '<span class="synth-arrow">→</span>'
+    + '<div class="gear-icon" style="transform:scale(1.25);">' + gearIconSVG(g) + "</div></div>"
+    + rarityTag(g)
+    + '<div style="font-size:32px;font-weight:900;color:#173a6b;">' + g.name + " Lv." + (fromLv + 1) + "</div>"
+    + '<div class="gear-lv" style="font-size:22px;">' + lvStars(fromLv + 1) + "</div>"
+    + "<p>" + gearStatText(g, fromLv + 1) + "<br>属性变强啦" + (fromLv + 1 >= 5 ? "，已经满级！" : "，继续合成还能再升级") + "！</p>"
+    + '<div class="btn-row"><button type="button" class="btn-big btn-next" id="synth-ok">太棒了</button>'
+    + '<button type="button" class="btn-big btn-map" id="synth-detail">看详情</button></div>';
+  $("gear-mask").classList.add("show");
+  $("synth-ok").addEventListener("click", function () { $("gear-mask").classList.remove("show"); });
+  $("synth-detail").addEventListener("click", function () { openGearDetail(g.id); });
+}
+function openGearDetail(id) {
+  var g = gearById(id);
+  if (!g) return;
+  var counts = gearCounts(save.gear, id);
+  var eq = save.equipped[g.slot];
+  var rows = [1, 2, 3, 4, 5].map(function (lv) {
+    var n = counts[lv - 1];
+    var isEq = !!(eq && eq.id === id && eq.lv === lv);
+    var nextText = lv < 5 ? " → Lv." + (lv + 1) + "：" + gearStatText(g, lv + 1) : "（满级）";
+    var synthBtn = lv < 5
+      ? '<button type="button" class="btn-mini synth" data-detail-synth="' + lv + '"' + (n >= 3 ? "" : " disabled") + ">"
+        + (n >= 3 ? "合成升级 → Lv." + (lv + 1) : "合成还差 " + (3 - n) + " 件") + "</button>"
+      : "";
+    var fragBtn = lv < 5
+      ? '<button type="button" class="btn-mini frag" data-detail-frag="' + lv + '"'
+        + ((n >= 1 && save.fragments >= fragUpgradeCost(g, lv)) ? "" : " disabled") + ">"
+        + "碎片升级（" + fragUpgradeCost(g, lv) + " 碎片）</button>"
+      : "";
+    var decompBlocked = n <= 0 || (isEq && n <= 1);
+    return '<div class="lv-row"><span class="lv-name">Lv.' + lv + " " + lvStars(lv) + "</span>"
+      + '<span class="lv-stat">拥有 ×' + n + (isEq ? " · 已装备" : "") + "<br>" + gearStatText(g, lv) + nextText + "</span>"
+      + '<button type="button" class="btn-mini" data-detail-equip="' + lv + '"' + ((n >= 1 && !isEq) ? "" : " disabled") + ">"
+      + (isEq ? "已装备" : "装备此级") + "</button>"
+      + synthBtn + fragBtn
+      + '<button type="button" class="btn-mini decomp" data-detail-decomp="' + lv + '"' + (decompBlocked ? " disabled" : "") + ">"
+      + "分解1件 +" + fragValue(g, lv) + "碎片</button></div>";
+  }).join("");
+  var m = $("gear-modal");
+  m.innerHTML = '<div class="gear-icon" style="width:120px;height:92px;">' + gearIconSVG(g) + "</div>"
+    + rarityTag(g)
+    + "<h2>" + g.name + "</h2>"
+    + "<p>" + KIND_NAME[g.slot] + " · " + g.desc + "<br>共拥有 ×" + gearTotal(save.gear, id)
+    + " · 我的碎片 " + save.fragments + "<br>3 件同级合成升一级；碎片不够就分解多余装备，或去开补给箱。</p>"
+    + rows
+    + '<div class="btn-row"><button type="button" class="btn-big btn-next" id="gear-detail-close">关闭</button></div>';
+  $("gear-mask").classList.add("show");
+  $("gear-detail-close").addEventListener("click", function () { $("gear-mask").classList.remove("show"); });
+  m.querySelectorAll("[data-detail-equip]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lv = parseInt(btn.getAttribute("data-detail-equip"), 10);
+      if (equipGear(id, lv)) {
+        persist(); sfxClick(); buzz(30);
+        toast("已装备「" + g.name + " Lv." + lv + "」！");
+        renderArmory(); renderMap(); openGearDetail(id);
+      }
+    });
+  });
+  m.querySelectorAll("[data-detail-synth]").forEach(function (btn) {
+    btn.addEventListener("click", function () { doSynth(id, parseInt(btn.getAttribute("data-detail-synth"), 10)); });
+  });
+  m.querySelectorAll("[data-detail-frag]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lv = parseInt(btn.getAttribute("data-detail-frag"), 10);
+      var left = fragUpgradeGear(save.gear, id, lv, save.fragments);
+      if (left < 0) { toast("碎片不够啦，分解多余装备能得碎片"); sfxWrong(); return; }
+      save.fragments = left;
+      fixEquippedAfterChange(id, lv, lv + 1);
+      persist(); sfxLevelUp(); buzz([50, 50, 120]);
+      showSynthAnim(g, lv, "碎片升级成功！");
+      renderArmory(); renderMap();
+    });
+  });
+  m.querySelectorAll("[data-detail-decomp]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("data-confirm") !== "1") {
+        btn.setAttribute("data-confirm", "1");
+        btn.textContent = "真的分解吗？再点一次";
+        setTimeout(function () { openGearDetail(id); }, 3000);
+        return;
+      }
+      var lv = parseInt(btn.getAttribute("data-detail-decomp"), 10);
+      var got = decomposeGear(save.gear, id, lv);
+      if (got <= 0) return;
+      save.fragments += got;
+      fixEquippedAfterChange(id, lv, 0);
+      persist(); sfxCoin(); buzz(40);
+      toast("分解「" + g.name + " Lv." + lv + "」得 +" + got + " 碎片（共有 " + save.fragments + "）");
+      renderArmory(); renderMap(); openGearDetail(id);
+    });
+  });
+}
+/* 补给箱面板（大厅按钮打开）：概率与保底明示 */
+function openCratePanel() {
+  sfxClick();
+  var m = $("crate-modal");
+  m.innerHTML = "<h2>空投补给箱</h2>"
+    + "<p>60 金币一箱，<b>每箱必出 1 件装备</b>，还附带金币<br>（普通 +20 / 稀有 +30 / 史诗 +50 / 传说 +80），永远不亏！</p>"
+    + probBarHTML()
+    + '<p class="pity-line" style="color:#d98e00;">保底：' + pityText() + "</p>"
+    + "<p>我的金币：" + save.coins + " · 已开 " + save.cratePity.total + " 箱</p>"
+    + '<div class="btn-row"><button type="button" class="btn-big btn-next" data-crate-open="1">开一箱 · 60金币</button>'
+    + '<button type="button" class="btn-big btn-map" data-crate-open="10">开十箱 · 600金币</button>'
+    + '<button type="button" class="btn-big" id="crate-panel-close" style="background:#8fa3b8;">先不开了</button></div>';
+  $("crate-mask").classList.add("show");
+  bindCrateButtons(m);
+  $("crate-panel-close").addEventListener("click", function () { $("crate-mask").classList.remove("show"); });
+}
+function doOpenCrates(n) {
+  var cost = CRATE_PRICE * n;
+  if (save.coins < cost) {
+    toast("金币不够啦，还差 " + (cost - save.coins) + " 个<br>打一关或做今日任务就能赚回来");
+    sfxWrong();
+    return;
   }
+  save.coins -= cost;
+  var results = [], coinBackTotal = 0, newCount = 0;
+  for (var i = 0; i < n; i++) {
+    var rarity = rollCrateRarity(save.cratePity);
+    var prize = pickGearByRarity(rarity);
+    var isNew = gearTotal(save.gear, prize.id) <= 0;
+    var counts = gearCounts(save.gear, prize.id);
+    counts[0] += 1;
+    save.gear[prize.id] = counts;
+    var back = RARITIES[rarityIdx(rarity)].coinBack;
+    coinBackTotal += back;
+    if (isNew) newCount++;
+    results.push({ g: prize, rarity: rarity, isNew: isNew, back: back, total: gearTotal(save.gear, prize.id) });
+  }
+  save.coins += coinBackTotal;
+  var rewardCoins = checkCollectionRewards();
   persist();
   sfxCrate(); buzz([40, 60, 40, 60, 120]);
+  var bestRarity = results.reduce(function (a, r) { return Math.max(a, rarityIdx(r.rarity)); }, 0);
   var m = $("crate-modal");
-  m.innerHTML = '<h2>补给箱开启中…</h2>'
-    + '<div class="crate-box"><div class="cb-body"></div><div class="cb-lid"></div><div class="cb-star">★</div></div>'
-    + '<p>看看抽到了什么好装备！</p>';
+  m.innerHTML = "<h2>补给箱开启中…</h2>"
+    + '<div class="crate-box crate-glow-' + RARITIES[bestRarity].key + '"><div class="cb-body"></div><div class="cb-lid"></div><div class="cb-star">★</div></div>'
+    + "<p>" + (n > 1 ? n + " 箱一起开，看看有什么好装备！" : "看看抽到了什么好装备！") + "</p>";
   $("crate-mask").classList.add("show");
   setTimeout(function () {
-    if (prize) {
-      m.innerHTML = '<h2>' + (prize.rare ? "抽到稀有装备！！" : "抽到新装备！") + '</h2>'
-        + '<div class="crate-prize"><div class="gear-swatch" style="width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,' + prize.color + ',' + prize.dark + ')"></div>'
-        + '<div style="font-size:34px;font-weight:900;color:#173a6b;">' + prize.name + '</div>'
-        + '<p>' + KIND_NAME[prize.kind] + ' · ' + prize.desc + '</p></div>'
-        + '<div class="btn-row"><button class="btn-big btn-map" id="crate-close" type="button">收下</button>'
-        + '<button class="btn-big btn-next" id="crate-equip" type="button">马上装备</button></div>';
-      $("crate-equip").addEventListener("click", function () {
-        save.equipped[prize.kind] = prize.id; persist();
+    var summary = "附带金币 +" + coinBackTotal + "，已经放进钱包（共有 " + save.coins + " 金币）"
+      + (newCount ? "<br>新装备 " + newCount + " 件，图鉴 " + gearDistinctOwned(save.gear) + "/" + GEAR.length : "<br>都是重复装备，留着合成升级！")
+      + (rewardCoins ? "<br>图鉴成就奖励 +" + rewardCoins + " 金币！" : "")
+      + "<br>保底进度：" + pityText();
+    if (n === 1) {
+      var r = results[0], g = r.g;
+      var eq = save.equipped[g.slot];
+      var canEquip = !eq || eq.id !== g.id || gearPower(g, gearBestLv(save.gear, g.id)) > gearPower(g, eq.lv);
+      m.innerHTML = "<h2>" + (r.rarity === "legend" ? "传说装备！！！" : r.rarity === "epic" ? "史诗装备！！" : r.rarity === "rare" ? "稀有装备！" : "抽到装备！") + "</h2>"
+        + '<div class="crate-prize"><div class="gear-icon" style="width:130px;height:100px;">' + gearIconSVG(g) + "</div>"
+        + rarityTag(g)
+        + '<div style="font-size:34px;font-weight:900;color:#173a6b;">' + g.name + " Lv.1</div>"
+        + "<p>" + KIND_NAME[g.slot] + " · " + gearStatText(g, 1) + "<br>" + g.desc + "<br>"
+        + (r.isNew ? "<b>新装备！</b>图鉴又多一件" : "重复装备 +1（共有 ×" + r.total + "，3 件同级能合成升级）")
+        + "</p><p>" + summary + "</p></div>"
+        + '<div class="btn-row"><button type="button" class="btn-big btn-map" id="crate-close">收下</button>'
+        + (canEquip ? '<button type="button" class="btn-big btn-next" id="crate-equip">马上装备</button>' : "")
+        + '<button type="button" class="btn-big btn-next" data-crate-open="1">再开一箱 · 60金币</button></div>';
+      if (canEquip) $("crate-equip").addEventListener("click", function () {
+        equipGear(g.id, gearBestLv(save.gear, g.id));
+        persist();
         $("crate-mask").classList.remove("show");
-        toast("已装备「" + prize.name + "」，下一关就穿它！");
+        toast("已装备「" + g.name + " Lv." + gearBestLv(save.gear, g.id) + "」，下一关就穿它！");
         renderMap(); if ($("screen-armory").classList.contains("active")) renderArmory();
       });
     } else {
-      m.innerHTML = '<h2>装备全集齐啦！</h2><p>补给箱里是 ' + coinBack + ' 金币，已经放进你的钱包。</p>'
-        + '<div class="btn-row"><button class="btn-big btn-next" id="crate-close" type="button">收下</button></div>';
+      m.innerHTML = "<h2>十箱开完啦！</h2>"
+        + '<div class="crate-results">' + results.map(function (r, i) {
+            return '<div class="crate-result r-' + r.rarity + '" style="animation-delay:' + (i * 0.08) + 's;">'
+              + '<div class="gear-icon">' + gearIconSVG(r.g) + "</div>"
+              + rarityTag(r.g)
+              + '<div class="gear-name" style="font-size:17px;">' + r.g.name + "</div>"
+              + '<div class="gear-desc">' + (r.isNew ? "新装备！" : "重复 +1（×" + r.total + "）") + "</div></div>";
+          }).join("") + "</div>"
+        + "<p>" + summary + "</p>"
+        + '<div class="btn-row"><button type="button" class="btn-big btn-map" id="crate-close">收下</button>'
+        + '<button type="button" class="btn-big btn-next" id="crate-to-armory">去装备库合成</button></div>';
+      $("crate-to-armory").addEventListener("click", function () {
+        $("crate-mask").classList.remove("show");
+        renderArmory(); showScreen("screen-armory");
+      });
     }
+    bindCrateButtons(m);
     $("crate-close").addEventListener("click", function () {
       $("crate-mask").classList.remove("show");
       renderMap(); if ($("screen-armory").classList.contains("active")) renderArmory();
     });
+    renderMap(); if ($("screen-armory").classList.contains("active")) renderArmory();
   }, 1150);
   renderMap();
 }
@@ -3555,6 +4594,12 @@ $("btn-import-progress").addEventListener("click", function () {
     return;
   }
   btn.textContent = "用进度码恢复";
+  /* 旧版 v7 进度码没有新装备结构：先清掉当前 v8 装备字段，让 sanitizeSave 按旧 inventory 重新迁移，
+     否则会把现在这台机器的装备错留到恢复的进度里 */
+  if (!obj.gearV8 || !obj.gear) {
+    delete save.gear; delete save.gearV8; delete save.fragments;
+    delete save.cratePity; delete save.collectionClaimed;
+  }
   save = Object.assign(save, obj);
   sanitizeSave();
   persist();
@@ -3568,7 +4613,9 @@ $("btn-import-progress").addEventListener("click", function () {
 function goLobby() {
   if (B) { B.finished = true; stopZone(); }
   T = null; C = null; stopShadowMedia();
+  speakToken++;
   try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  try { if (audioEl) audioEl.pause(); } catch (e) {}
   $("airdrop-mask").classList.remove("show");
   renderMap(); showScreen("screen-map");
 }
@@ -3578,8 +4625,13 @@ $("btn-talk").addEventListener("click", function () { sfxClick(); renderTalkList
 $("btn-camp").addEventListener("click", function () { sfxClick(); showScreen("screen-camp"); startCamp(); });
 $("btn-armory").addEventListener("click", function () { sfxClick(); renderArmory(); showScreen("screen-armory"); });
 $("btn-parent").addEventListener("click", function () { sfxClick(); renderParent(); showScreen("screen-parent"); });
-$("btn-crate").addEventListener("click", openCrate);
-$("btn-crate2").addEventListener("click", openCrate);
+$("btn-crate").addEventListener("click", openCratePanel);
+$("btn-equip-all-best").addEventListener("click", function () {
+  GEAR_SLOTS.forEach(function (slot) { equipBest(slot, true); });
+  persist(); sfxLevelUp(); buzz(60);
+  toast("全部部位都换上最强装备啦！");
+  renderArmory(); renderMap();
+});
 $("btn-quit").addEventListener("click", function () { sfxClick(); goLobby(); });
 $("btn-result-map").addEventListener("click", function () { sfxClick(); goLobby(); });
 document.querySelectorAll("[data-back]").forEach(function (b) {
@@ -3590,9 +4642,16 @@ $("btn-result-next").addEventListener("click", function () {
   save.subject = B.subject; persist();
   dropTo((B.unitIdx + 1) % 6);
 });
+document.querySelectorAll("[data-sound-test]").forEach(function (b) {
+  b.addEventListener("click", function () { sfxClick(); runSoundTest(); });
+});
 $("btn-sound").addEventListener("click", function () {
   save.sound = !save.sound; persist();
-  if (!save.sound) { try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  if (!save.sound) {
+    speakToken++;
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (audioEl) audioEl.pause(); } catch (e) {}
+  }
   $("btn-sound").textContent = save.sound ? "声音：开" : "声音：关";
   if (save.sound) sfxClick();
 });
@@ -5034,7 +6093,11 @@ function reportText() {
   lines.push("【对话辅导】点「我不会」求助 " + t.hints + " 次（英语 " + t.hintEn + "、数学 " + t.hintMath
     + "、语文 " + t.hintZh + "）；听讲解 " + t.explains + " 次；讲解后同类题重试正确率 "
     + pct(t.retryR, t.retryT) + "（" + t.retryR + "/" + t.retryT + "）。");
-  lines.push("本版说明（v7 修复版）：修复语文成语填空 5 条答案字与空位对不上的问题并加程序自检；数学统计图保证最高值唯一；同一关内题面去重，数学排队优化、语文句子与口语交际题池扩充，不再同关重复原题；在线发音失败自动回退系统朗读，听音拼写/对话/情景对话加「换个声音/看提示」，离线时情景对话直接显示句子文字；存档损坏先备份原数据、类型损坏字段自动修复，家长战报页新增「进度码」导出/导入备份恢复；改病句干扰项、除法讲解位数文案、周角图、选项个数、自由对话金币文案、数学语文推荐关任务等一并修正。玩法与旧存档不变。");
+  lines.push("【装备】图鉴 " + gearDistinctOwned(save.gear) + "/" + GEAR.length + " 件；已开补给箱 "
+    + save.cratePity.total + " 箱；装备碎片 " + save.fragments + "；已装备：头盔 " + equippedLabel("helmet")
+    + "、防弹衣 " + equippedLabel("armor") + "、背包 " + equippedLabel("backpack")
+    + "、武器 " + equippedLabel("weapon") + "、配件 " + equippedLabel("attachment") + "。");
+  lines.push("本版说明（v8 装备版）：补给箱重做——60 金币必出 1 件装备并附带金币（普通+20/稀有+30/史诗+50/传说+80），永不纯金币亏损；稀有度概率明示（普通70/稀有22/史诗6/传说2），连续 5 箱没稀有+则第 6 箱保底、连续 19 箱没史诗+则第 20 箱保底；装备按头盔/防弹衣/背包/武器/配件/医疗/收藏皮肤分部位共 38 件，每件 Lv.1-5，3 件同名同级合成升一级，多余装备可分解碎片升级；防御减答错与毒圈扣血、武器加伤害与暴击、瞄准镜扩大弱点范围、背包加金币、医疗道具战斗中点用回血，答题对错仍看孩子自己。旧存档金币/装备/段位/星星自动迁移保留，旧进度码仍可导入恢复；三科玩法不变。发音修复：所有听一听/换个声音按钮按下必有「播放中」反馈，系统朗读（无英文包也用任意语音试）与在线音频双链路自动兜底并记住能用的那种，都失败自动显示中文，大厅/家长战报新增声音测试。");
   lines.push("请根据这份战报，帮我调整下一版三科的重点和难度。");
   return lines.join("\n");
 }
@@ -5116,10 +6179,10 @@ document.querySelectorAll("#subject-switch .subj-btn").forEach(function (b) {
 renderMap();
 updateOfflineBar();
 
-/* ============ 离线缓存（v7）：注册 Service Worker ============
+/* ============ 离线缓存（v8）：注册 Service Worker ============
    sw.js 与 index.html 同级（仓库根目录），scope 为当前目录。
    缓存策略（sw.js 须与此对齐）：
-   - 缓存名带版本号：monster-game-v7；发新版时改版本号。
+   - 缓存名带版本号：monster-game-v8；发新版时改版本号（sw.js 同步更新）。
    - install：预缓存 ./ 和 ./index.html，并 skipWaiting。
    - activate：删除旧版本缓存，并 clients.claim()。
    - fetch：导航请求 network-first 并加 3 秒超时，超时或失败回退缓存的

@@ -1,7 +1,7 @@
-// 英语怪兽大冒险离线缓存 v7
+// 英语怪兽大冒险离线缓存 v8
 // 策略：预缓存 ./ 与 ./index.html；导航 network-first，3 秒超时或失败回退缓存，
 // 仅状态码 200 的导航响应才写入缓存；同源静态资源 cache-first 后台更新；跨域不拦截。
-const CACHE = 'monster-game-v7';
+const CACHE = 'monster-game-v8';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {
